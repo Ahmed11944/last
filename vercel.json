@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/form", "destination": "/form.html" }
+  ],
   "crons": [{ "path": "/api/keepalive", "schedule": "0 9 * * 1" }],
   "headers": [
     {

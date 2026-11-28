@@ -8,32 +8,36 @@
 <style>
 * { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-body { margin: 0; background: #f4faf8; color: #1b2b27; font-family: Cairo, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; }
-.w { max-width: 720px; margin: 0 auto; padding: 16px; }
-h1 { font-size: 1.4rem; margin: 8px 0 4px; }
-h2 { font-size: 1.05rem; margin: 0 0 10px; color: #0f766e; }
-p.s { color: #62736e; margin: 0 0 14px; }
-.c { background: #fff; border: 1px solid #d8e2de; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-label { display: block; font-size: 0.92rem; margin: 10px 0 4px; }
-input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d8e2de; border-radius: 8px; background: #f6f8f7; color: #1b2b27; font: inherit; }
-.g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.ck { display: flex; flex-wrap: wrap; gap: 8px; }
-.ck label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: 1px solid #d8e2de; border-radius: 20px; cursor: pointer; }
+body { margin: 0; background: #f4faf8; color: #1b2b27; font-family: Cairo, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; overflow-x: hidden; }
+.w { max-width: 720px; margin: 0 auto; padding: 12px; width: 100%; }
+h1 { font-size: 1.4rem; margin: 8px 0 4px; text-align: right; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; color: #0f766e; text-align: right; }
+p.s { color: #62736e; margin: 0 0 14px; text-align: right; }
+.c { background: #fff; border: 1px solid #d8e2de; border-radius: 12px; padding: 14px; margin-bottom: 12px; width: 100%; }
+label { display: block; font-size: 0.92rem; margin: 10px 0 4px; text-align: right; }
+input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d8e2de; border-radius: 8px; background: #f6f8f7; color: #1b2b27; font: inherit; text-align: right; }
+.g { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+@media (min-width: 641px) {
+  .g { grid-template-columns: 1fr 1fr; }
+}
+.ck { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.ck label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: 1px solid #d8e2de; border-radius: 20px; cursor: pointer; text-align: right; }
 .ck input { width: auto; }
-button { background: #0f766e; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+button { background: #0f766e; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
 button.o { background: transparent; color: #0f766e; border: 1px solid #0f766e; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; width: 100%; justify-content: flex-end; }
 .ok { color: #15803d; font-weight: 600; }
 .it { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
 .it small { color: #62736e; }
-.kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font-size: 0.93rem; }
-.kv b { color: #62736e; font-weight: 500; }
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font-size: 0.93rem; width: 100%; }
+.kv b { color: #62736e; font-weight: 500; text-align: right; }
+.kv span { text-align: left; }
 .tag { display: inline-block; background: #f6f8f7; border: 1px solid #d8e2de; border-radius: 12px; padding: 1px 9px; margin: 2px; font-size: 0.85rem; }
 .hide { display: none !important; }
 .np { display: none; }
 @media print { body { background: #fff; } .np { display: inline-block !important; } .hide-print { display: none !important; } }
-.top { background: linear-gradient(135deg,#0f766e,#14b8a6); color: #fff; padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
-.top div { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.top { background: linear-gradient(135deg,#0f766e,#14b8a6); color: #fff; padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); width: 100%; }
+.top div { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
 .top b { font-weight: 800; }
 .top a { color: #fff; text-decoration: none; background: #ffffff2b; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; }
 </style>
@@ -64,7 +68,7 @@ const F = [
 ];
 
 const esc = function(s) {
-  return String(s ?? "").replace(/[&<>"']/g, function(c) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
 };

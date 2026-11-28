@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الدكتور</title>
+<style>
+* { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: #f6f8f7; color: #1b2b27; font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; }
+.w { max-width: 720px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; margin: 8px 0 4px; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; color: #0f766e; }
+p.s { color: #62736e; margin: 0 0 14px; }
+.c { background: #fff; border: 1px solid #d8e2de; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+label { display: block; font-size: 0.92rem; margin: 10px 0 4px; }
+input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d8e2de; border-radius: 8px; background: #f6f8f7; color: #1b2b27; font: inherit; }
+.g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ck { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: 1px solid #d8e2de; border-radius: 20px; cursor: pointer; }
+.ck input { width: auto; }
+button { background: #0f766e; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+button.o { background: transparent; color: #0f766e; border: 1px solid #0f766e; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ok { color: #15803d; font-weight: 600; }
+.it { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.it small { color: #62736e; }
+.del { background: transparent; color: #b91c1c; border: 1px solid #fecaca; padding: 8px; border-radius: 8px; display: flex; align-items: center; }
+.del:hover { background: #fef2f2; }
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font-size: 0.93rem; }
+.kv b { color: #62736e; font-weight: 500; }
+.tag { display: inline-block; background: #f6f8f7; border: 1px solid #d8e2de; border-radius: 12px; padding: 1px 9px; margin: 2px; font-size: 0.85rem; }
+.hide { display: none !important; }
+.np { display: none; }
+@media print { body { background: #fff; } .np { display: inline-block !important; } .hide-print { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="w"><div id="app"></div></div>
+<script>
+const esc = function(s) {
+  return String(s ?? "").replace(/[&<>"']/g, function(c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+};
+
+function tags(a) {
+  if (!a || a.length === 0) return "—";
+  var html = "";
+  for (var t = 0; t < a.length; t++) {
+    html += '<span class="tag">' + esc(a[t]) + '</span>';
+  }
+  return html;
+}
+
+function detail(r) {
+  var bmi = (r.height && r.weight) ? (r.weight / Math.pow(r.height / 100, 2)).toFixed(1) : "—";
+  var kv = function(k, v) {
+    return '<b>' + esc(k) + '</b><span>' + (v || "—") + '</span>';
+  };
+  var html = '<div class="c"><h2>' + esc(r.name) + '</h2><div class="kv">';
+  html += kv("التليفون", esc(r.phone));
+  html += kv("السن / النوع", esc(r.age) + " / " + esc(r.sex));
+  html += kv("الطول / الوزن", esc(r.height) + " سم / " + esc(r.weight) + " كجم");
+  html += kv("BMI", bmi);
+  html += kv("يعمل؟", esc(r.hasJob));
+  html += kv("الوظيفة", esc(r.job));
+  html += kv("طبيعة الشغل", esc(r.jobType));
+  html += kv("بيمشي للشغل", esc(r.walkWork));
+  html += kv("مدة المشي (ساعة)", esc(r.walkHours));
+  html += kv("الشكوى", esc(r.complaint));
+  html += kv("أمراض مزمنة", tags(r.dis));
+  html += kv("قياس الضغط", (r.bpSys && r.bpDia) ? esc(r.bpSys) + " / " + esc(r.bpDia) + " mmHg" : "");
+  html += kv("نوع السكر", esc(r.diabType));
+  html += kv("السكر التراكمي", r.hba1c ? esc(r.hba1c) + " %" : "");
+  html += kv("سكر صائم", r.fbs ? esc(r.fbs) + " mg/dL" : "");
+  html += kv("سكر فاطر", r.ppbs ? esc(r.ppbs) + " mg/dL" : "");
+  html += kv("تحليل الكوليسترول", (function() {
+    var parts = [];
+    if (r.cholT) parts.push("كلي: " + esc(r.cholT));
+    if (r.ldl) parts.push("LDL: " + esc(r.ldl));
+    if (r.hdl) parts.push("HDL: " + esc(r.hdl));
+    if (r.tg) parts.push("دهون ثلاثية: " + esc(r.tg));
+    return parts.join(" · ");
+  })());
+  html += kv("تحليل الغدة", (function() {
+    var parts = [];
+    if (r.tsh) parts.push("TSH: " + esc(r.tsh));
+    if (r.ft3) parts.push("FT3: " + esc(r.ft3));
+    if (r.ft4) parts.push("FT4: " + esc(r.ft4));
+    return parts.join(" · ");
+  })());
+  html += kv("تحليل الأنيميا", (function() {
+    var parts = [];
+    if (r.hb) parts.push("Hb: " + esc(r.hb));
+    if (r.ferr) parts.push("فيريتين: " + esc(r.ferr));
+    if (r.iron) parts.push("حديد: " + esc(r.iron));
+    if (r.b12) parts.push("B12: " + esc(r.b12));
+    return parts.join(" · ");
+  })());
+  html += kv("أمراض أخرى", esc(r.disOther));
+  html += kv("الأدوية", esc(r.meds));
+  html += kv("أمراض مزمنة في العائلة", r.famHas === "نعم" ? tags(r.famDis) : esc(r.famHas));
+  html += kv("القرابة", esc(r.famWho));
+  html += kv("عمليات/إصابات", esc(r.surg));
+  html += kv("حمل/رضاعة", esc(r.preg));
+  html += kv("حساسية الأكل", tags(r.alg));
+  if (r.algD) {
+    for (var d = 0; d < r.algD.length; d++) {
+      var item = r.algD[d];
+      html += kv("حساسية " + esc(item.a), (item.f && item.f.length ? tags(item.f) : "") + (item.s ? "<br>الأعراض: " + esc(item.s) : ""));
+    }
+  }
+  html += kv("يحب", esc(r.like));
+  html += kv("لا يحب", esc(r.dislike));
+  html += kv("عدد الوجبات", esc(r.meals));
+  if (r.mealList) {
+    var mealHtml = "";
+    for (var ml = 0; ml < r.mealList.length; ml++) {
+      var m = r.mealList[ml];
+      mealHtml += '<span class="tag">' + (ml + 1) + '. ' + esc(m.t) + (m.h ? " — " + esc(m.h) : "") + '</span>';
+    }
+    html += kv("الوجبات ومواعيدها", mealHtml);
+  }
+  html += kv("المياه", esc(r.water));
+  html += kv("النشاط", esc(r.act));
+  html += kv("النوم (ساعة)", esc(r.sleep));
+  html += kv("الهدف", esc(r.goal));
+  html += kv("ملاحظات", esc(r.notes));
+  html += '</div>';
+  html += '<div class="row hide-print"><button onclick="window.print()">طباعة</button><button class="o" onclick="render()">رجوع للقائمة</button></div></div>';
+  return html;
+}
+
+var app = document.getElementById("app"), pw = "", rows = [], trash = [], remember = true, tab = "active";
+var ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>';
+
+function api(method, qs) {
+  return fetch("/api/intakes" + (qs || ""), { method: method, headers: { "x-admin-password": pw } });
+}
+function mapRows(j) {
+  return j.map(function(x) {
+    var d = x.data || {};
+    d.ts = new Date(x.created_at).getTime();
+    d.id = x.id;
+    d.del = x.deleted_at ? new Date(x.deleted_at).getTime() : 0;
+    return d;
+  });
+}
+function clearPw() { pw = ""; try { sessionStorage.removeItem("pw"); localStorage.removeItem("pw"); } catch (e) {} }
+function fmt(ms) { return new Date(ms).toLocaleDateString("ar-EG"); }
+function src() { return tab === "trash" ? trash : rows; }
+
+function loginView(msg) {
+  app.innerHTML = '<h1>لوحة الدكتور</h1><div class="c"><form id="lf"><input type="text" name="username" value="admin" autocomplete="username" style="display:none"><label>كلمة السر</label><input id="pw" name="password" type="password" autocomplete="current-password"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="rm" style="width:auto" checked>تذكرني على الجهاز ده</label><div class="row"><button id="lb" type="submit">دخول</button></div></form><p style="color:#b91c1c">' + esc(msg || "") + '</p></div>';
+  var inp = document.getElementById("pw");
+  document.getElementById("lf").onsubmit = function(e) {
+    e.preventDefault();
+    pw = inp.value;
+    remember = document.getElementById("rm").checked;
+    load();
+  };
+}
+
+function load() {
+  app.innerHTML = '<p class="s">جاري التحميل...</p>';
+  Promise.all([api("GET"), api("GET", "?trash=1")]).then(function(rs) {
+    if (rs[0].status === 401) { clearPw(); loginView("كلمة السر غلط"); return null; }
+    if (!rs[0].ok || !rs[1].ok) throw new Error("x");
+    return Promise.all([rs[0].json(), rs[1].json()]);
+  }).then(function(j) {
+    if (!j) return;
+    rows = mapRows(j[0]);
+    trash = mapRows(j[1]);
+    try { (remember ? localStorage : sessionStorage).setItem("pw", pw); } catch (e) {}
+    listView();
+  }).catch(function() { loginView("حصل خطأ في التحميل"); });
+}
+
+function listView() {
+  var inT = tab === "trash";
+  var h = '<h1>لوحة الدكتور</h1><div class="row hide-print">' +
+    '<button id="t1"' + (inT ? ' class="o"' : '') + '>السجلات (' + rows.length + ')</button>' +
+    '<button id="t2"' + (inT ? '' : ' class="o"') + '>سلة المحذوفات (' + trash.length + ')</button>' +
+    '<button class="o" id="lo" style="margin-inline-start:auto">تسجيل خروج</button></div>';
+  if (inT) {
+    h += '<p class="s">السجلات هنا لسه محفوظة ويمكن استرجاعها، والحذف من السلة نهائي.</p>';
+    if (trash.length) h += '<div class="row hide-print"><button class="del" id="em" style="padding:8px 14px">إفراغ السلة نهائيًا</button></div>';
+  }
+  h += '<input id="q" placeholder="بحث بالاسم أو التليفون" style="margin-top:10px"><div id="list" style="margin-top:10px"></div>';
+  app.innerHTML = h;
+  document.getElementById("t1").onclick = function() { tab = "active"; listView(); };
+  document.getElementById("t2").onclick = function() { tab = "trash"; listView(); };
+  document.getElementById("lo").onclick = function() { clearPw(); loginView(); };
+  var em = document.getElementById("em");
+  if (em) em.onclick = emptyTrash;
+  document.getElementById("q").oninput = drawList;
+  drawList();
+}
+
+function drawList() {
+  var inT = tab === "trash", list = src();
+  var t = (document.getElementById("q").value || "").trim().toLowerCase();
+  var box = document.getElementById("list");
+  var h = list.map(function(r, i) { return [r, i]; }).filter(function(p) {
+    return !t || ((p[0].name || "") + " " + (p[0].phone || "")).toLowerCase().indexOf(t) >= 0;
+  }).map(function(p) {
+    var r = p[0], i = p[1];
+    var info = '<div><b>' + esc(r.name) + '</b><br><small>' + esc(r.phone) + ' · ' + esc(r.age) + ' سنة · ' + esc((r.dis || []).join("، ") || "بدون أمراض مزمنة") + '</small></div>';
+    var date = '<small style="margin-inline-start:auto">' + (inT ? 'اتحذف ' + fmt(r.del) : fmt(r.ts)) + '</small>';
+    var btns = (inT ? '<button class="o" data-a="restore" data-i="' + i + '">استرجاع</button>' : '') +
+      '<button class="del" data-a="' + (inT ? 'perm' : 'del') + '" data-i="' + i + '" title="' + (inT ? 'حذف نهائي' : 'نقل للسلة') + '" aria-label="' + (inT ? 'حذف نهائي' : 'نقل للسلة') + '">' + ICON + '</button>';
+    return '<div class="c it" data-i="' + i + '">' + info + date + btns + '</div>';
+  }).join("") || '<div class="c s">' + (inT ? "السلة فاضية." : "مفيش نتائج.") + '</div>';
+  box.innerHTML = h;
+  box.onclick = function(e) {
+    var b = e.target.closest("button");
+    if (b) { act(b.getAttribute("data-a"), +b.getAttribute("data-i")); return; }
+    var it = e.target.closest(".it");
+    if (it) { app.innerHTML = detail(src()[+it.getAttribute("data-i")]); window.scrollTo(0, 0); }
+  };
+}
+
+function run(p, ok) {
+  p.then(function(res) {
+    if (!res.ok) throw new Error("x");
+    ok();
+    var qv = document.getElementById("q").value;
+    listView();
+    document.getElementById("q").value = qv;
+    drawList();
+  }).catch(function() { alert("تعذر تنفيذ العملية، حاول تاني"); });
+}
+
+function act(a, i) {
+  var r = src()[i];
+  if (!r) return;
+  var id = encodeURIComponent(r.id), name = r.name || "";
+  if (a === "del") {
+    if (!confirm("هل أنت متأكد من حذف سجل " + name + "؟\nهيتنقل لسلة المحذوفات وتقدر تسترجعه.")) return;
+    run(api("DELETE", "?id=" + id), function() { rows.splice(i, 1); r.del = Date.now(); trash.unshift(r); });
+  } else if (a === "restore") {
+    run(api("POST", "?action=restore&id=" + id), function() {
+      trash.splice(i, 1); r.del = 0; rows.push(r);
+      rows.sort(function(x, y) { return y.ts - x.ts; });
+    });
+  } else if (a === "perm") {
+    if (!confirm("حذف نهائي لسجل " + name + "؟\nلا يمكن التراجع عن ده.")) return;
+    run(api("DELETE", "?id=" + id + "&permanent=1"), function() { trash.splice(i, 1); });
+  }
+}
+
+function emptyTrash() {
+  if (!confirm("هتتحذف كل السجلات اللي في السلة (" + trash.length + ") نهائيًا ولا يمكن التراجع. متأكد؟")) return;
+  run(api("DELETE", "?empty=1"), function() { trash = []; });
+}
+
+function render() { listView(); }
+
+var saved = ""; try { saved = localStorage.getItem("pw") || sessionStorage.getItem("pw") || ""; remember = !!localStorage.getItem("pw"); } catch (e) {}
+if (saved) { pw = saved; load(); } else loginView();
+</script>
+</body>
+</html>

@@ -183,7 +183,7 @@ function listView() {
   var h = '<h1>لوحة الدكتور</h1><div class="row hide-print">' +
     '<button id="t1"' + (inT ? ' class="o"' : '') + '>السجلات (' + rows.length + ')</button>' +
     '<button id="t2"' + (inT ? '' : ' class="o"') + '>سلة المحذوفات (' + trash.length + ')</button>' +
-    '<button class="o" id="lo" style="margin-inline-start:auto">تسجيل خروج</button></div>';
+    '<button class="o" id="ex">تصدير CSV</button><button class="o" id="lo" style="margin-inline-start:auto">تسجيل خروج</button></div>';
   if (inT) {
     h += '<p class="s">السجلات هنا لسه محفوظة ويمكن استرجاعها، والحذف من السلة نهائي.</p>';
     if (trash.length) h += '<div class="row hide-print"><button class="del" id="em" style="padding:8px 14px">إفراغ السلة نهائيًا</button></div>';
@@ -193,6 +193,7 @@ function listView() {
   document.getElementById("t1").onclick = function() { tab = "active"; listView(); };
   document.getElementById("t2").onclick = function() { tab = "trash"; listView(); };
   document.getElementById("lo").onclick = function() { clearPw(); loginView(); };
+  document.getElementById("ex").onclick = exportCsv;
   var em = document.getElementById("em");
   if (em) em.onclick = emptyTrash;
   document.getElementById("q").oninput = drawList;
@@ -207,7 +208,7 @@ function drawList() {
     return !t || ((p[0].name || "") + " " + (p[0].phone || "")).toLowerCase().indexOf(t) >= 0;
   }).map(function(p) {
     var r = p[0], i = p[1];
-    var info = '<div><b>' + esc(r.name) + '</b><br><small>' + esc(r.phone) + ' · ' + esc(r.age) + ' سنة · ' + esc((r.dis || []).join("، ") || "بدون أمراض مزمنة") + '</small></div>';
+    var info = '<div><b>' + esc(r.name) + '</b>' + (!inT && Date.now() - r.ts < 172800000 ? ' <span style="background:#fef3c7;color:#92400e;font-size:12px;padding:1px 8px;border-radius:99px">جديد</span>' : '') + '<br><small>' + esc(r.phone) + ' · ' + esc(r.age) + ' سنة · ' + esc((r.dis || []).join("، ") || "بدون أمراض مزمنة") + '</small></div>';
     var date = '<small style="margin-inline-start:auto">' + (inT ? 'اتحذف ' + fmt(r.del) : fmt(r.ts)) + '</small>';
     var btns = (inT ? '<button class="o" data-a="restore" data-i="' + i + '">استرجاع</button>' : '') +
       '<button class="del" data-a="' + (inT ? 'perm' : 'del') + '" data-i="' + i + '" title="' + (inT ? 'حذف نهائي' : 'نقل للسلة') + '" aria-label="' + (inT ? 'حذف نهائي' : 'نقل للسلة') + '">' + ICON + '</button>';
@@ -254,6 +255,26 @@ function act(a, i) {
 function emptyTrash() {
   if (!confirm("هتتحذف كل السجلات اللي في السلة (" + trash.length + ") نهائيًا ولا يمكن التراجع. متأكد؟")) return;
   run(api("DELETE", "?empty=1"), function() { trash = []; });
+}
+
+function exportCsv() {
+  var list = src();
+  var cols = [["التاريخ", function(r) { return fmt(r.ts); }], ["الاسم", "name"], ["التليفون", "phone"], ["السن", "age"], ["النوع", "sex"],
+    ["الطول", "height"], ["الوزن", "weight"], ["أمراض مزمنة", function(r) { return (r.dis || []).join(" | "); }],
+    ["الشكوى", "complaint"], ["الأدوية", "meds"], ["الهدف", "goal"], ["ملاحظات", "notes"]];
+  var q = function(v) {
+    var s = String(v == null ? "" : v);
+    if (/^[=@\t\r]|^[+\-]\D/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  var lines = [cols.map(function(c) { return q(c[0]); }).join(",")].concat(list.map(function(r) {
+    return cols.map(function(c) { return q(typeof c[1] === "function" ? c[1](r) : r[c[1]]); }).join(",");
+  }));
+  var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (tab === "trash" ? "trash-" : "patients-") + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
 }
 
 function render() { listView(); }

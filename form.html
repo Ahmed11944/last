@@ -236,6 +236,8 @@ function formHTML(data) {
     '<option' + isSelected('goal', 'تحسين الصحة العامة') + '>تحسين الصحة العامة</option>' +
     '</select>' +
     '<label>ملاحظات إضافية</label><textarea name="notes" rows="2">' + esc(data.notes || '') + '</textarea></div>' +
+    '<div style="position:absolute;left:-9999px" aria-hidden="true"><input name="hp_x" tabindex="-1" autocomplete="off"></div>' +
+    '<label style="display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px"><input type="checkbox" id="cs" style="width:auto;margin-top:6px"><span>أوافق على استخدام بياناتي لتجهيز الخطة العلاجية والتواصل معايا، وقرأت <a href="/privacy" target="_blank" style="color:#0f766e;font-weight:600">سياسة الخصوصية</a>.</span></label>' +
     '<div class="row"><button id="sb" type="button">إرسال المعلومات</button></div><p id="msg" style="margin:8px 0"></p></form>';
 }
 
@@ -391,12 +393,18 @@ function bindForm() {
 
   document.getElementById("sb").onclick = function() {
     var o = collect();
+    if (!document.getElementById("cs").checked) {
+      msg.style.color = "#b91c1c";
+      msg.textContent = "لازم توافق على استخدام بياناتك الأول";
+      return;
+    }
+    o.consent = true;
     savedData = o;
     sendData(o, msg);
   };
 }
 
-var sending = false;
+var sending = false, T0 = Date.now();
 function sendData(o, msg) {
   if (sending) return;
   if (!o.name || !o.phone) {
@@ -405,6 +413,7 @@ function sendData(o, msg) {
     return;
   }
   sending = true;
+  o._t = Date.now() - T0;
   msg.style.color = "";
   msg.textContent = "جاري الإرسال...";
   fetch("/api/submit", {

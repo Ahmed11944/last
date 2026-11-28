@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استمارة بيانات المريض | د/ علا خالد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: #f4faf8; color: #1b2b27; font-family: Cairo, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; }
+.w { max-width: 720px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; margin: 8px 0 4px; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; color: #0f766e; }
+p.s { color: #62736e; margin: 0 0 14px; }
+.c { background: #fff; border: 1px solid #d8e2de; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+label { display: block; font-size: 0.92rem; margin: 10px 0 4px; }
+input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d8e2de; border-radius: 8px; background: #f6f8f7; color: #1b2b27; font: inherit; }
+.g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ck { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: 1px solid #d8e2de; border-radius: 20px; cursor: pointer; }
+.ck input { width: auto; }
+button { background: #0f766e; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+button.o { background: transparent; color: #0f766e; border: 1px solid #0f766e; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ok { color: #15803d; font-weight: 600; }
+.it { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.it small { color: #62736e; }
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font-size: 0.93rem; }
+.kv b { color: #62736e; font-weight: 500; }
+.tag { display: inline-block; background: #f6f8f7; border: 1px solid #d8e2de; border-radius: 12px; padding: 1px 9px; margin: 2px; font-size: 0.85rem; }
+.hide { display: none !important; }
+.np { display: none; }
+@media print { body { background: #fff; } .np { display: inline-block !important; } .hide-print { display: none !important; } }
+.top { background: linear-gradient(135deg,#0f766e,#14b8a6); color: #fff; padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+.top div { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.top b { font-weight: 800; }
+.top a { color: #fff; text-decoration: none; background: #ffffff2b; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="top"><div><b>Life Style Not Diet Style</b><a href="/">الرئيسية ←</a></div></div>
+<div class="w">
+<div id="app"></div>
+</div>
+<script>
+const DIS = ["سكر", "ضغط", "كوليسترول/دهون", "غدة درقية", "تكيسات المبايض", "أمراض قلب", "أنيميا", "كلى", "كبد", "قولون عصبي", "سمنة", "هشاشة عظام", "نقرس", "حساسية صدر/ربو"];
+const ALG = ["لاكتوز (لبن)", "جلوتين (قمح)", "مكسرات", "بيض", "أسماك/مأكولات بحرية", "فول سوداني"];
+const ALGF = [
+  ["لبن", "جبنة", "زبادي", "آيس كريم", "منتجات ألبان أخرى"],
+  ["عيش", "مكرونة", "بسكويت/معجنات", "شوربة/صلصات فيها دقيق"],
+  ["لوز", "فستق", "جوز", "بندق", "كاجو"],
+  ["بياض البيض", "صفار البيض", "كيك/مايونيز"],
+  ["جمبري", "سمك", "كابوريا", "سبيط/كاليماري"],
+  ["فول سوداني نيء", "زبدة فول سوداني", "سناكس/حلويات بفول سوداني"]
+];
+const F = [
+  ["name", "الاسم بالكامل", "text"],
+  ["phone", "رقم التليفون", "tel"],
+  ["age", "السن", "number"],
+  ["sex", "النوع", "sel", ["ذكر", "أنثى"]],
+  ["height", "الطول (سم)", "number"],
+  ["weight", "الوزن (كجم)", "number"]
+];
+
+const esc = function(s) {
+  return String(s ?? "").replace(/[&<>"']/g, function(c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+};
+
+const app = document.getElementById("app");
+let db = null, isDoc = false, unsub = null, rows = [], savedData = null;
+
+function formHTML(data) {
+  data = data || {};
+  var f = F.map(function(item) {
+    var k = item[0], l = item[1], t = item[2], o = item[3];
+    var val = data[k] || "";
+    if (t === "sel") {
+      var opts = o.map(function(x) {
+        return '<option value="' + esc(x) + '"' + (x === val ? ' selected' : '') + '>' + esc(x) + '</option>';
+      }).join("");
+      return '<div><label>' + esc(l) + '</label><select name="' + k + '"><option value="">اختر</option>' + opts + '</select></div>';
+    }
+    return '<div><label>' + esc(l) + '</label><input name="' + k + '" type="' + t + '" value="' + esc(val) + '"></div>';
+  }).join("");
+
+  var ck = function(n, a) {
+    return '<div class="ck">' + a.map(function(x) {
+      var checked = (data[n] && data[n].indexOf(x) >= 0) ? ' checked' : '';
+      return '<label><input type="checkbox" name="' + n + '" value="' + esc(x) + '"' + checked + '>' + esc(x) + '</label>';
+    }).join('') + '</div>';
+  };
+
+  var isChecked = function(key, val) {
+    return (data[key] === val) ? ' checked' : '';
+  };
+
+  var isSelected = function(key, val) {
+    return (data[key] === val) ? ' selected' : '';
+  };
+
+  var showBox = function(condition) {
+    return condition ? '' : 'hide';
+  };
+
+  return '<h1>استمارة بيانات المريض</h1><p class="s">من فضلك املأ البيانات بدقة لتجهيز برنامج مناسب لحالتك.</p>' +
+    '<form id="f" onsubmit="return false">' +
+    '<div class="c"><h2>البيانات الأساسية</h2><div class="g">' + f + '</div></div>' +
+    '<div class="c"><h2>الوظيفة</h2>' +
+    '<label>هل تعمل؟</label>' +
+    '<div class="ck">' +
+    '<label><input type="radio" name="hasJob" value="نعم"' + isChecked('hasJob', 'نعم') + '>نعم</label>' +
+    '<label><input type="radio" name="hasJob" value="لا"' + isChecked('hasJob', 'لا') + '>لا</label>' +
+    '</div>' +
+    '<div id="jobBox" class="' + showBox(data.hasJob === 'نعم') + '">' +
+    '<label>الوظيفة</label><input name="job" value="' + esc(data.job || '') + '">' +
+    '<label>طبيعة الشغل</label>' +
+    '<div class="ck">' +
+    '<label><input type="radio" name="jobType" value="مكتبي"' + isChecked('jobType', 'مكتبي') + '>مكتبي</label>' +
+    '<label><input type="radio" name="jobType" value="حركي"' + isChecked('jobType', 'حركي') + '>حركي</label>' +
+    '</div>' +
+    '<label>بتمشي لشغلك؟</label>' +
+    '<div class="ck">' +
+    '<label><input type="radio" name="walkWork" value="نعم"' + isChecked('walkWork', 'نعم') + '>نعم</label>' +
+    '<label><input type="radio" name="walkWork" value="لا"' + isChecked('walkWork', 'لا') + '>لا</label>' +
+    '</div>' +
+    '<div id="walkBox" class="' + showBox(data.walkWork === 'نعم') + '">' +
+    '<label>مدة المشي للشغل (بالساعات)</label><input name="walkHours" type="number" value="' + esc(data.walkHours || '') + '">' +
+    '</div></div></div>' +
+    '<div class="c"><h2>الحالة الصحية</h2>' +
+    '<label>الشكوى الرئيسية</label><textarea name="complaint" rows="2">' + esc(data.complaint || '') + '</textarea>' +
+    '<label>الأمراض المزمنة</label>' + ck("dis", DIS) +
+    '<div id="dmBox" class="' + showBox(data.dis && data.dis.indexOf("سكر") >= 0) + ' c">' +
+    '<label>نوع السكر</label><select name="diabType">' +
+    '<option value="">اختر</option>' +
+    '<option' + isSelected('diabType', 'النوع الأول') + '>النوع الأول</option>' +
+    '<option' + isSelected('diabType', 'النوع الثاني') + '>النوع الثاني</option>' +
+    '</select>' +
+    '<label>السكر التراكمي (%)</label><input name="hba1c" type="number" value="' + esc(data.hba1c || '') + '">' +
+    '<label>تحاليل السكر</label>' +
+    '<div class="ck">' +
+    '<label><input type="checkbox" id="fastCk"' + (data.fbs ? ' checked' : '') + '>صائم</label>' +
+    '<label><input type="checkbox" id="ppCk"' + (data.ppbs ? ' checked' : '') + '>فاطر</label>' +
+    '</div>' +
+    '<div id="fastBox" class="' + showBox(data.fbs) + '"><label>السكر الصائم (mg/dL)</label><input name="fbs" type="number" value="' + esc(data.fbs || '') + '"></div>' +
+    '<div id="ppBox" class="' + showBox(data.ppbs) + '"><label>السكر الفاطر (mg/dL)</label><input name="ppbs" type="number" value="' + esc(data.ppbs || '') + '"></div>' +
+    '</div>' +
+    '<div id="htnBox" class="' + showBox(data.bpSys || data.bpDia) + ' c">' +
+    '<label>قياس الضغط الحالي (mmHg)</label>' +
+    '<div class="g">' +
+    '<input name="bpSys" type="number" placeholder="الانقباضي (العلوي) مثل 120" value="' + esc(data.bpSys || '') + '">' +
+    '<input name="bpDia" type="number" placeholder="الانبساطي (السفلي) مثل 80" value="' + esc(data.bpDia || '') + '">' +
+    '</div></div>' +
+    '<div id="cholBox" class="' + showBox(data.cholT || data.ldl || data.hdl || data.tg) + ' c">' +
+    '<label>تحليل الكوليسترول (mg/dL)</label>' +
+    '<div class="g">' +
+    '<input name="cholT" type="number" placeholder="الكوليسترول الكلي" value="' + esc(data.cholT || '') + '">' +
+    '<input name="ldl" type="number" placeholder="الضار LDL" value="' + esc(data.ldl || '') + '">' +
+    '<input name="hdl" type="number" placeholder="النافع HDL" value="' + esc(data.hdl || '') + '">' +
+    '<input name="tg" type="number" placeholder="الدهون الثلاثية" value="' + esc(data.tg || '') + '">' +
+    '</div></div>' +
+    '<div id="thyBox" class="' + showBox(data.tsh || data.ft3 || data.ft4) + ' c">' +
+    '<label>تحليل الغدة الدرقية</label>' +
+    '<div class="g">' +
+    '<input name="tsh" type="number" placeholder="TSH (mIU/L)" value="' + esc(data.tsh || '') + '">' +
+    '<input name="ft3" type="number" placeholder="FT3 (pg/mL)" value="' + esc(data.ft3 || '') + '">' +
+    '<input name="ft4" type="number" placeholder="FT4 (ng/dL)" value="' + esc(data.ft4 || '') + '">' +
+    '</div></div>' +
+    '<div id="anBox" class="' + showBox(data.hb || data.ferr || data.iron || data.b12) + ' c">' +
+    '<label>تحليل الأنيميا</label>' +
+    '<div class="g">' +
+    '<input name="hb" type="number" placeholder="الهيموجلوبين Hb (g/dL)" value="' + esc(data.hb || '') + '">' +
+    '<input name="ferr" type="number" placeholder="الفيريتين (ng/mL)" value="' + esc(data.ferr || '') + '">' +
+    '<input name="iron" type="number" placeholder="الحديد (µg/dL)" value="' + esc(data.iron || '') + '">' +
+    '<input name="b12" type="number" placeholder="فيتامين B12 (pg/mL)" value="' + esc(data.b12 || '') + '">' +
+    '</div></div>' +
+    '<label>أمراض أخرى</label><input name="disOther" value="' + esc(data.disOther || '') + '">' +
+    '<label>الأدوية الحالية</label><textarea name="meds" rows="2">' + esc(data.meds || '') + '</textarea>' +
+    '<label>هل أحد من العائلة يعاني من أمراض مزمنة؟</label>' +
+    '<div class="ck">' +
+    '<label><input type="radio" name="famHas" value="نعم"' + isChecked('famHas', 'نعم') + '>نعم</label>' +
+    '<label><input type="radio" name="famHas" value="لا"' + isChecked('famHas', 'لا') + '>لا</label>' +
+    '</div>' +
+    '<div id="famBox" class="' + showBox(data.famHas === 'نعم') + ' c">' +
+    '<label>نوع المرض</label>' + ck("famDis", DIS) +
+    '<label>من هو الشخص؟ (مثل الأب، الأم، الأخ)</label><input name="famWho" value="' + esc(data.famWho || '') + '">' +
+    '</div>' +
+    '<label>عمليات جراحية / إصابات سابقة</label><textarea name="surg" rows="2">' + esc(data.surg || '') + '</textarea>' +
+    '<label>حمل أو رضاعة (للسيدات)</label>' +
+    '<select name="preg">' +
+    '<option value="">لا ينطبق</option>' +
+    '<option' + isSelected('preg', 'حامل') + '>حامل</option>' +
+    '<option' + isSelected('preg', 'مرضعة') + '>مرضعة</option>' +
+    '</select></div>' +
+    '<div class="c"><h2>العادات الغذائية</h2>' +
+    '<label>حساسية الأكل</label>' + ck("alg", ALG) +
+    ALG.map(function(a, i) {
+      var algEntry = (data.algD && data.algD.find ? data.algD.find(function(d) { return d.a === a; }) : null);
+      var symptoms = (algEntry && algEntry.s) ? esc(algEntry.s) : '';
+      return '<div id="alg' + i + '" class="' + showBox(data.alg && data.alg.indexOf(a) >= 0) + ' c">' +
+        '<label>' + esc(a) + ' — الأكل المسبب</label>' + ck("algF" + i, ALGF[i]) +
+        '<label>الأعراض</label><textarea name="algS' + i + '" rows="2" placeholder="مثل: حكة، تورم، إسهال، ضيق تنفس...">' + symptoms + '</textarea>' +
+        '</div>';
+    }).join("") +
+    '<label>أكل تحبه</label><input name="like" placeholder="مثل: كشري، دجاج، فواكه..." value="' + esc(data.like || '') + '">' +
+    '<label>أكل لا تحبه أو تتجنبه</label><input name="dislike" value="' + esc(data.dislike || '') + '">' +
+    '<label>عدد الوجبات في اليوم</label><select name="meals">' +
+    '<option value="">اختر</option>' +
+    [1,2,3,4,5,6].map(function(n) {
+      return '<option value="' + n + '"' + (parseInt(data.meals) === n ? ' selected' : '') + '>' + n + '</option>';
+    }).join("") +
+    '</select><div id="mealTimes"></div>' +
+    '<label>كمية المياه يوميًا</label><select name="water">' +
+    '<option value="">اختر</option>' +
+    '<option' + isSelected('water', 'أقل من لتر') + '>أقل من لتر</option>' +
+    '<option' + isSelected('water', '1-2 لتر') + '>1-2 لتر</option>' +
+    '<option' + isSelected('water', '2-3 لتر') + '>2-3 لتر</option>' +
+    '<option' + isSelected('water', 'أكثر من 3 لتر') + '>أكثر من 3 لتر</option>' +
+    '</select>' +
+    '<label>مستوى النشاط</label><select name="act">' +
+    '<option value="">اختر</option>' +
+    '<option' + isSelected('act', 'خامل (جلوس معظم اليوم)') + '>خامل (جلوس معظم اليوم)</option>' +
+    '<option' + isSelected('act', 'نشاط خفيف') + '>نشاط خفيف</option>' +
+    '<option' + isSelected('act', 'نشاط متوسط') + '>نشاط متوسط</option>' +
+    '<option' + isSelected('act', 'نشاط عالي') + '>نشاط عالي</option>' +
+    '</select>' +
+    '<label>ساعات النوم</label><input name="sleep" type="number" value="' + esc(data.sleep || '') + '">' +
+    '<label>الهدف</label><select name="goal">' +
+    '<option value="">اختر</option>' +
+    '<option' + isSelected('goal', 'إنقاص وزن') + '>إنقاص وزن</option>' +
+    '<option' + isSelected('goal', 'زيادة وزن') + '>زيادة وزن</option>' +
+    '<option' + isSelected('goal', 'تثبيت وزن') + '>تثبيت وزن</option>' +
+    '<option' + isSelected('goal', 'دعم التعافي من إصابة') + '>دعم التعافي من إصابة</option>' +
+    '<option' + isSelected('goal', 'تحسين الصحة العامة') + '>تحسين الصحة العامة</option>' +
+    '</select>' +
+    '<label>ملاحظات إضافية</label><textarea name="notes" rows="2">' + esc(data.notes || '') + '</textarea></div>' +
+    '<div class="row"><button id="sb" type="button">إرسال المعلومات</button></div><p id="msg" style="margin:8px 0"></p></form>';
+}
+
+function collect() {
+  var fd = new FormData(document.getElementById("f"));
+  var o = {};
+  for (var _i = 0; _i < fd.entries().length; _i++) { }
+  var entries = [];
+  var iter = fd.entries();
+  var entry;
+  while (!(entry = iter.next()).done) {
+    entries.push(entry.value);
+  }
+  for (var e = 0; e < entries.length; e++) {
+    var k = entries[e][0];
+    var v = entries[e][1];
+    if (k === "dis" || k === "alg" || k === "famDis") {
+      if (!o[k]) o[k] = [];
+      o[k].push(v);
+    } else {
+      o[k] = v;
+    }
+  }
+  if (o.hasJob !== "نعم") { delete o.job; delete o.jobType; delete o.walkWork; }
+  if (o.walkWork !== "نعم") delete o.walkHours;
+  if (!(o.dis || []).includes("سكر")) { delete o.diabType; delete o.hba1c; delete o.fbs; delete o.ppbs; }
+  if (!document.getElementById("fastCk").checked) delete o.fbs;
+  if (!document.getElementById("ppCk").checked) delete o.ppbs;
+  if (!(o.dis || []).includes("ضغط")) { delete o.bpSys; delete o.bpDia; }
+  if (!(o.dis || []).includes("كوليسترول/دهون")) { delete o.cholT; delete o.ldl; delete o.hdl; delete o.tg; }
+  if (!(o.dis || []).includes("غدة درقية")) { delete o.tsh; delete o.ft3; delete o.ft4; }
+  if (!(o.dis || []).includes("أنيميا")) { delete o.hb; delete o.ferr; delete o.iron; delete o.b12; }
+
+  o.algD = (o.alg || []).map(function(a, i) {
+    var idx = ALG.indexOf(a);
+    var fInputs = document.querySelectorAll('input[name="algF' + idx + '"]:checked');
+    var fVals = [];
+    for (var f = 0; f < fInputs.length; f++) { fVals.push(fInputs[f].value); }
+    return { a: a, f: fVals, s: o["algS" + idx] || "" };
+  });
+  ALG.forEach(function(_, i) { delete o["algF" + i]; delete o["algS" + i]; });
+
+  o.mealList = [];
+  var mealsCount = parseInt(o.meals) || 0;
+  for (var m = 0; m < mealsCount; m++) {
+    if (o["mty" + m]) {
+      o.mealList.push({ t: o["mty" + m], h: o["mt" + m] || "" });
+    }
+  }
+  Object.keys(o).filter(function(k) { return /^mt(y)?\d+$/.test(k); }).forEach(function(k) { delete o[k]; });
+  if (o.famHas !== "نعم") { delete o.famDis; delete o.famWho; }
+  o.dis = o.dis || [];
+  o.alg = o.alg || [];
+  o.ts = Date.now();
+  return o;
+}
+
+function bindForm() {
+  var msg = document.getElementById("msg");
+
+  var radios = document.querySelectorAll('input[name="hasJob"]');
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].onchange = function() {
+      var box = document.getElementById("jobBox");
+      box.classList.toggle("hide", this.value !== "نعم" || !this.checked);
+    };
+  }
+
+  var walkRadios = document.querySelectorAll('input[name="walkWork"]');
+  for (var w = 0; w < walkRadios.length; w++) {
+    walkRadios[w].onchange = function() {
+      var box = document.getElementById("walkBox");
+      box.classList.toggle("hide", this.value !== "نعم" || !this.checked);
+    };
+  }
+
+  var disSugar = document.querySelector('input[name="dis"][value="سكر"]');
+  if (disSugar) disSugar.onchange = function(e) {
+    document.getElementById("dmBox").classList.toggle("hide", !e.target.checked);
+  };
+
+  var disHTN = document.querySelector('input[name="dis"][value="ضغط"]');
+  if (disHTN) disHTN.onchange = function(e) {
+    document.getElementById("htnBox").classList.toggle("hide", !e.target.checked);
+  };
+
+  var disChol = document.querySelector('input[name="dis"][value="كوليسترول/دهون"]');
+  if (disChol) disChol.onchange = function(e) {
+    document.getElementById("cholBox").classList.toggle("hide", !e.target.checked);
+  };
+
+  var disThy = document.querySelector('input[name="dis"][value="غدة درقية"]');
+  if (disThy) disThy.onchange = function(e) {
+    document.getElementById("thyBox").classList.toggle("hide", !e.target.checked);
+  };
+
+  var disAn = document.querySelector('input[name="dis"][value="أنيميا"]');
+  if (disAn) disAn.onchange = function(e) {
+    document.getElementById("anBox").classList.toggle("hide", !e.target.checked);
+  };
+
+  var algBoxes = document.querySelectorAll('input[name="alg"]');
+  for (var a = 0; a < algBoxes.length; a++) {
+    (function(index) {
+      algBoxes[a].onchange = function() {
+        document.getElementById("alg" + index).classList.toggle("hide", !this.checked);
+      };
+    })(a);
+  }
+
+  var MT = ["فطار", "سناك صباحي", "غداء", "سناك عصر", "عشاء", "سناك قبل النوم"];
+  var mealsSel = document.querySelector('select[name="meals"]');
+  if (mealsSel) {
+    mealsSel.onchange = function(e) {
+      var n = parseInt(e.target.value) || 0;
+      var box = document.getElementById("mealTimes");
+      var html = "";
+      for (var i = 0; i < n; i++) {
+        html += '<div class="c"><label>الوجبة ' + (i + 1) + ' — النوع</label><select name="mty' + i + '"><option value="">اختر</option>';
+        for (var t = 0; t < MT.length; t++) {
+          html += '<option>' + MT[t] + '</option>';
+        }
+        html += '</select><div id="mtb' + i + '" class="hide"><label>موعدها</label><input type="time" name="mt' + i + '"></div></div>';
+      }
+      box.innerHTML = html;
+      var selects = box.querySelectorAll("select");
+      for (var s = 0; s < selects.length; s++) {
+        (function(idx) {
+          selects[idx].onchange = function() {
+            document.getElementById("mtb" + idx).classList.toggle("hide", !this.value);
+          };
+        })(s);
+      }
+    };
+  }
+
+  var famRadios = document.querySelectorAll('input[name="famHas"]');
+  for (var fr = 0; fr < famRadios.length; fr++) {
+    famRadios[fr].onchange = function() {
+      document.getElementById("famBox").classList.toggle("hide", this.value !== "نعم" || !this.checked);
+    };
+  }
+
+  var fastCk = document.getElementById("fastCk");
+  if (fastCk) fastCk.onchange = function(e) {
+    document.getElementById("fastBox").classList.toggle("hide", !e.target.checked);
+  };
+
+  var ppCk = document.getElementById("ppCk");
+  if (ppCk) ppCk.onchange = function(e) {
+    document.getElementById("ppBox").classList.toggle("hide", !e.target.checked);
+  };
+
+  document.getElementById("sb").onclick = function() {
+    var o = collect();
+    savedData = o;
+    sendData(o, msg);
+  };
+}
+
+var sending = false;
+function sendData(o, msg) {
+  if (sending) return;
+  if (!o.name || !o.phone) {
+    msg.style.color = "#b91c1c";
+    msg.textContent = "اكتب الاسم ورقم التليفون أولاً";
+    return;
+  }
+  sending = true;
+  msg.style.color = "";
+  msg.textContent = "جاري الإرسال...";
+  fetch("/api/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(o)
+  }).then(function(r) {
+    return r.json().then(function(j) { return { ok: r.ok, j: j }; });
+  }).then(function(x) {
+    sending = false;
+    if (x.ok) {
+      app.innerHTML = '<div class="c"><h2 class="ok">تم إرسال بياناتك بنجاح ✓</h2><p class="s">هيتم التواصل معاك قريبًا.</p><a href="/" style="color:#0f766e;font-weight:600">رجوع للصفحة الرئيسية</a></div>';
+      window.scrollTo(0, 0);
+    } else {
+      msg.style.color = "#b91c1c";
+      msg.textContent = x.j.error || "حصل خطأ، حاول تاني";
+    }
+  }).catch(function() {
+    sending = false;
+    msg.style.color = "#b91c1c";
+    msg.textContent = "تعذر الاتصال بالسيرفر، حاول تاني";
+  });
+}
+
+function restoreForm() {
+  app.innerHTML = formHTML(savedData);
+  bindForm();
+}
+
+function tags(a) {
+  if (!a || a.length === 0) return "—";
+  var html = "";
+  for (var t = 0; t < a.length; t++) {
+    html += '<span class="tag">' + esc(a[t]) + '</span>';
+  }
+  return html;
+}
+
+function printView(r) {
+  var bmi = (r.height && r.weight) ? (r.weight / Math.pow(r.height / 100, 2)).toFixed(1) : "—";
+  var kv = function(k, v) {
+    return '<b>' + esc(k) + '</b><span>' + (v || "—") + '</span>';
+  };
+
+  var html = '<div class="c"><h2>' + esc(r.name) + '</h2><div class="kv">';
+  html += kv("التليفون", esc(r.phone));
+  html += kv("السن / النوع", esc(r.age) + " / " + esc(r.sex));
+  html += kv("الطول / الوزن", esc(r.height) + " سم / " + esc(r.weight) + " كجم");
+  html += kv("BMI", bmi);
+  html += kv("يعمل؟", esc(r.hasJob));
+  html += kv("الوظيفة", esc(r.job));
+  html += kv("طبيعة الشغل", esc(r.jobType));
+  html += kv("بيمشي للشغل", esc(r.walkWork));
+  html += kv("مدة المشي (ساعة)", esc(r.walkHours));
+  html += kv("الشكوى", esc(r.complaint));
+  html += kv("أمراض مزمنة", tags(r.dis));
+  html += kv("قياس الضغط", (r.bpSys && r.bpDia) ? esc(r.bpSys) + " / " + esc(r.bpDia) + " mmHg" : "");
+  html += kv("نوع السكر", esc(r.diabType));
+  html += kv("السكر التراكمي", r.hba1c ? esc(r.hba1c) + " %" : "");
+  html += kv("سكر صائم", r.fbs ? esc(r.fbs) + " mg/dL" : "");
+  html += kv("سكر فاطر", r.ppbs ? esc(r.ppbs) + " mg/dL" : "");
+  html += kv("تحليل الكوليسترول", (function() {
+    var parts = [];
+    if (r.cholT) parts.push("كلي: " + esc(r.cholT));
+    if (r.ldl) parts.push("LDL: " + esc(r.ldl));
+    if (r.hdl) parts.push("HDL: " + esc(r.hdl));
+    if (r.tg) parts.push("دهون ثلاثية: " + esc(r.tg));
+    return parts.join(" · ");
+  })());
+  html += kv("تحليل الغدة", (function() {
+    var parts = [];
+    if (r.tsh) parts.push("TSH: " + esc(r.tsh));
+    if (r.ft3) parts.push("FT3: " + esc(r.ft3));
+    if (r.ft4) parts.push("FT4: " + esc(r.ft4));
+    return parts.join(" · ");
+  })());
+  html += kv("تحليل الأنيميا", (function() {
+    var parts = [];
+    if (r.hb) parts.push("Hb: " + esc(r.hb));
+    if (r.ferr) parts.push("فيريتين: " + esc(r.ferr));
+    if (r.iron) parts.push("حديد: " + esc(r.iron));
+    if (r.b12) parts.push("B12: " + esc(r.b12));
+    return parts.join(" · ");
+  })());
+  html += kv("أمراض أخرى", esc(r.disOther));
+  html += kv("الأدوية", esc(r.meds));
+  html += kv("أمراض مزمنة في العائلة", r.famHas === "نعم" ? tags(r.famDis) : esc(r.famHas));
+  html += kv("القرابة", esc(r.famWho));
+  html += kv("عمليات/إصابات", esc(r.surg));
+  html += kv("حمل/رضاعة", esc(r.preg));
+  html += kv("حساسية الأكل", tags(r.alg));
+
+  if (r.algD) {
+    for (var d = 0; d < r.algD.length; d++) {
+      var item = r.algD[d];
+      var allergyHtml = kv("حساسية " + esc(item.a), (item.f && item.f.length ? tags(item.f) : "") + (item.s ? "<br>الأعراض: " + esc(item.s) : ""));
+      html += allergyHtml;
+    }
+  }
+
+  html += kv("يحب", esc(r.like));
+  html += kv("لا يحب", esc(r.dislike));
+  html += kv("عدد الوجبات", esc(r.meals));
+  if (r.mealList) {
+    var mealHtml = "";
+    for (var ml = 0; ml < r.mealList.length; ml++) {
+      var m = r.mealList[ml];
+      mealHtml += '<span class="tag">' + (ml + 1) + '. ' + esc(m.t) + (m.h ? " — " + esc(m.h) : "") + '</span>';
+    }
+    html += kv("الوجبات ومواعيدها", mealHtml);
+  }
+  html += kv("المياه", esc(r.water));
+  html += kv("النشاط", esc(r.act));
+  html += kv("النوم (ساعة)", esc(r.sleep));
+  html += kv("الهدف", esc(r.goal));
+  html += kv("ملاحظات", esc(r.notes));
+  html += '</div></div>';
+  return html;
+}
+
+function render() {
+  app.innerHTML = formHTML(savedData);
+  bindForm();
+}
+
+window.render = render;
+window.restoreForm = restoreForm;
+
+render();
+
+</script>
+</body>
+</html>

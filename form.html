@@ -2,14 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>استمارة بيانات المريض | د/ علا خالد</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
+* { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-body { margin: 0; background: #f4faf8; color: #1b2b27; font-family: Cairo, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; overflow-x: hidden; }
-.w { max-width: 720px; margin: 0 auto; padding: 16px; width: 100%; }
+body { margin: 0; background: #f4faf8; color: #1b2b27; font-family: Cairo, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; }
+.w { max-width: 720px; margin: 0 auto; padding: 16px; }
 h1 { font-size: 1.4rem; margin: 8px 0 4px; }
 h2 { font-size: 1.05rem; margin: 0 0 10px; color: #0f766e; }
 p.s { color: #62736e; margin: 0 0 14px; }
@@ -18,17 +18,7 @@ label { display: block; font-size: 0.92rem; margin: 10px 0 4px; }
 input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d8e2de; border-radius: 8px; background: #f6f8f7; color: #1b2b27; font: inherit; }
 .g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ck { display: flex; flex-wrap: wrap; gap: 8px; }
-.ck label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: 1px solid #d8e2de; border-radius: 20px; cursor: pointer; white-space: nowrap; }
-@media (max-width: 480px) {
-  .ck label { padding: 6px 8px; font-size: 0.85rem; }
-  .g { grid-template-columns: 1fr; }
-  .kv { grid-template-columns: 100px 1fr; }
-  .w { padding: 12px; }
-  .c { padding: 12px; }
-  .top { padding: 12px 12px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
-  .top div { gap: 8px; }
-  .top a { padding: 6px 10px; font-size: 0.85rem; }
-}
+.ck label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: 1px solid #d8e2de; border-radius: 20px; cursor: pointer; }
 .ck input { width: auto; }
 button { background: #0f766e; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
 button.o { background: transparent; color: #0f766e; border: 1px solid #0f766e; }
@@ -42,8 +32,8 @@ button.o { background: transparent; color: #0f766e; border: 1px solid #0f766e; }
 .hide { display: none !important; }
 .np { display: none; }
 @media print { body { background: #fff; } .np { display: inline-block !important; } .hide-print { display: none !important; } }
-.top { background: linear-gradient(135deg,#0f766e,#14b8a6); color: #fff; padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); width: 100%; box-sizing: border-box; }
-.top div { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box; }
+.top { background: linear-gradient(135deg,#0f766e,#14b8a6); color: #fff; padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+.top div { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .top b { font-weight: 800; }
 .top a { color: #fff; text-decoration: none; background: #ffffff2b; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; }
 </style>
@@ -246,10 +236,6 @@ function formHTML(data) {
     '<option' + isSelected('goal', 'تحسين الصحة العامة') + '>تحسين الصحة العامة</option>' +
     '</select>' +
     '<label>ملاحظات إضافية</label><textarea name="notes" rows="2">' + esc(data.notes || '') + '</textarea></div>' +
-    '<div class="c"><h2>الموافقة على الخصوصية</h2>' +
-    '<label style="display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px"><input type="checkbox" id="cs" style="width:auto;margin-top:6px"><span>أوافق على استخدام بياناتي لتجهيز الخطة العلاجية والتواصل معايا، وقرأت <a href="/privacy" target="_blank" style="color:#0f766e;font-weight:600">سياسة الخصوصية</a>.</span></label>' +
-    '</div>' +
-    '<div style="position:absolute;left:-9999px" aria-hidden="true"><input name="hp_x" tabindex="-1" autocomplete="off"></div>' +
     '<div class="row"><button id="sb" type="button">إرسال المعلومات</button></div><p id="msg" style="margin:8px 0"></p></form>';
 }
 
@@ -405,18 +391,12 @@ function bindForm() {
 
   document.getElementById("sb").onclick = function() {
     var o = collect();
-    if (!document.getElementById("cs").checked) {
-      msg.style.color = "#b91c1c";
-      msg.textContent = "لازم توافق على استخدام بياناتك الأول";
-      return;
-    }
-    o.consent = true;
     savedData = o;
     sendData(o, msg);
   };
 }
 
-var sending = false, T0 = Date.now();
+var sending = false;
 function sendData(o, msg) {
   if (sending) return;
   if (!o.name || !o.phone) {
@@ -425,7 +405,6 @@ function sendData(o, msg) {
     return;
   }
   sending = true;
-  o._t = Date.now() - T0;
   msg.style.color = "";
   msg.textContent = "جاري الإرسال...";
   fetch("/api/submit", {

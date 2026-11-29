@@ -236,8 +236,6 @@ function formHTML(data) {
     '<option' + isSelected('goal', 'تحسين الصحة العامة') + '>تحسين الصحة العامة</option>' +
     '</select>' +
     '<label>ملاحظات إضافية</label><textarea name="notes" rows="2">' + esc(data.notes || '') + '</textarea></div>' +
-    '<div style="position:absolute;left:-9999px" aria-hidden="true"><input name="hp_x" tabindex="-1" autocomplete="off"></div>' +
-    '<label style="display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px"><input type="checkbox" id="cs" style="width:auto;margin-top:6px"><span>أوافق على استخدام بياناتي لتجهيز الخطة العلاجية والتواصل معايا، وقرأت <a href="/privacy" target="_blank" style="color:#0f766e;font-weight:600">سياسة الخصوصية</a>.</span></label>' +
     '<div class="row"><button id="sb" type="button">إرسال المعلومات</button></div><p id="msg" style="margin:8px 0"></p></form>';
 }
 
@@ -295,116 +293,108 @@ function collect() {
   return o;
 }
 
-function bindForm() {
-  var msg = document.getElementById("msg");
+function updateVisibility() {
+  var form = document.getElementById("f");
+  if (!form) return;
 
-  var radios = document.querySelectorAll('input[name="hasJob"]');
-  for (var r = 0; r < radios.length; r++) {
-    radios[r].onchange = function() {
-      var box = document.getElementById("jobBox");
-      box.classList.toggle("hide", this.value !== "نعم" || !this.checked);
-    };
-  }
+  var hasJobYes = form.querySelector('input[name="hasJob"][value="نعم"]');
+  var showJob = !!(hasJobYes && hasJobYes.checked);
+  var jobBox = document.getElementById("jobBox");
+  if (jobBox) jobBox.classList.toggle("hide", !showJob);
 
-  var walkRadios = document.querySelectorAll('input[name="walkWork"]');
-  for (var w = 0; w < walkRadios.length; w++) {
-    walkRadios[w].onchange = function() {
-      var box = document.getElementById("walkBox");
-      box.classList.toggle("hide", this.value !== "نعم" || !this.checked);
-    };
-  }
+  var walkWorkYes = form.querySelector('input[name="walkWork"][value="نعم"]');
+  var showWalk = showJob && !!(walkWorkYes && walkWorkYes.checked);
+  var walkBox = document.getElementById("walkBox");
+  if (walkBox) walkBox.classList.toggle("hide", !showWalk);
 
-  var disSugar = document.querySelector('input[name="dis"][value="سكر"]');
-  if (disSugar) disSugar.onchange = function(e) {
-    document.getElementById("dmBox").classList.toggle("hide", !e.target.checked);
+  var disMap = {
+    "سكر": "dmBox",
+    "ضغط": "htnBox",
+    "كوليسترول/دهون": "cholBox",
+    "غدة درقية": "thyBox",
+    "أنيميا": "anBox"
   };
-
-  var disHTN = document.querySelector('input[name="dis"][value="ضغط"]');
-  if (disHTN) disHTN.onchange = function(e) {
-    document.getElementById("htnBox").classList.toggle("hide", !e.target.checked);
-  };
-
-  var disChol = document.querySelector('input[name="dis"][value="كوليسترول/دهون"]');
-  if (disChol) disChol.onchange = function(e) {
-    document.getElementById("cholBox").classList.toggle("hide", !e.target.checked);
-  };
-
-  var disThy = document.querySelector('input[name="dis"][value="غدة درقية"]');
-  if (disThy) disThy.onchange = function(e) {
-    document.getElementById("thyBox").classList.toggle("hide", !e.target.checked);
-  };
-
-  var disAn = document.querySelector('input[name="dis"][value="أنيميا"]');
-  if (disAn) disAn.onchange = function(e) {
-    document.getElementById("anBox").classList.toggle("hide", !e.target.checked);
-  };
-
-  var algBoxes = document.querySelectorAll('input[name="alg"]');
-  for (var a = 0; a < algBoxes.length; a++) {
-    (function(index) {
-      algBoxes[a].onchange = function() {
-        document.getElementById("alg" + index).classList.toggle("hide", !this.checked);
-      };
-    })(a);
-  }
-
-  var MT = ["فطار", "سناك صباحي", "غداء", "سناك عصر", "عشاء", "سناك قبل النوم"];
-  var mealsSel = document.querySelector('select[name="meals"]');
-  if (mealsSel) {
-    mealsSel.onchange = function(e) {
-      var n = parseInt(e.target.value) || 0;
-      var box = document.getElementById("mealTimes");
-      var html = "";
-      for (var i = 0; i < n; i++) {
-        html += '<div class="c"><label>الوجبة ' + (i + 1) + ' — النوع</label><select name="mty' + i + '"><option value="">اختر</option>';
-        for (var t = 0; t < MT.length; t++) {
-          html += '<option>' + MT[t] + '</option>';
-        }
-        html += '</select><div id="mtb' + i + '" class="hide"><label>موعدها</label><input type="time" name="mt' + i + '"></div></div>';
-      }
-      box.innerHTML = html;
-      var selects = box.querySelectorAll("select");
-      for (var s = 0; s < selects.length; s++) {
-        (function(idx) {
-          selects[idx].onchange = function() {
-            document.getElementById("mtb" + idx).classList.toggle("hide", !this.value);
-          };
-        })(s);
-      }
-    };
-  }
-
-  var famRadios = document.querySelectorAll('input[name="famHas"]');
-  for (var fr = 0; fr < famRadios.length; fr++) {
-    famRadios[fr].onchange = function() {
-      document.getElementById("famBox").classList.toggle("hide", this.value !== "نعم" || !this.checked);
-    };
-  }
+  Object.keys(disMap).forEach(function(key) {
+    var cb = form.querySelector('input[name="dis"][value="' + key + '"]');
+    var box = document.getElementById(disMap[key]);
+    if (box) box.classList.toggle("hide", !(cb && cb.checked));
+  });
 
   var fastCk = document.getElementById("fastCk");
-  if (fastCk) fastCk.onchange = function(e) {
-    document.getElementById("fastBox").classList.toggle("hide", !e.target.checked);
-  };
+  var fastBox = document.getElementById("fastBox");
+  if (fastBox) fastBox.classList.toggle("hide", !(fastCk && fastCk.checked));
 
   var ppCk = document.getElementById("ppCk");
-  if (ppCk) ppCk.onchange = function(e) {
-    document.getElementById("ppBox").classList.toggle("hide", !e.target.checked);
-  };
+  var ppBox = document.getElementById("ppBox");
+  if (ppBox) ppBox.classList.toggle("hide", !(ppCk && ppCk.checked));
 
-  document.getElementById("sb").onclick = function() {
-    var o = collect();
-    if (!document.getElementById("cs").checked) {
-      msg.style.color = "#b91c1c";
-      msg.textContent = "لازم توافق على استخدام بياناتك الأول";
-      return;
-    }
-    o.consent = true;
-    savedData = o;
-    sendData(o, msg);
-  };
+  var famHasYes = form.querySelector('input[name="famHas"][value="نعم"]');
+  var showFam = !!(famHasYes && famHasYes.checked);
+  var famBox = document.getElementById("famBox");
+  if (famBox) famBox.classList.toggle("hide", !showFam);
+
+  ALG.forEach(function(_, i) {
+    var cb = form.querySelectorAll('input[name="alg"]')[i];
+    var box = document.getElementById("alg" + i);
+    if (box) box.classList.toggle("hide", !(cb && cb.checked));
+  });
 }
 
-var sending = false, T0 = Date.now();
+function bindForm() {
+  var form = document.getElementById("f");
+  if (!form) return;
+  var msg = document.getElementById("msg");
+
+  form.addEventListener("change", updateVisibility);
+  form.addEventListener("input", updateVisibility);
+
+  var mealsSel = form.querySelector('select[name="meals"]');
+  if (mealsSel) {
+    mealsSel.addEventListener("change", function() {
+      var n = parseInt(this.value) || 0;
+      var box = document.getElementById("mealTimes");
+      if (box) {
+        var MT = ["فطار", "سناك صباحي", "غداء", "سناك عصر", "عشاء", "سناك قبل النوم"];
+        var html = "";
+        for (var i = 0; i < n; i++) {
+          html += '<div class="c"><label>الوجبة ' + (i + 1) + ' — النوع</label><select name="mty' + i + '"><option value="">اختر</option>';
+          for (var t = 0; t < MT.length; t++) {
+            html += '<option>' + MT[t] + '</option>';
+          }
+          html += '</select><div id="mtb' + i + '" class="hide"><label>موعدها</label><input type="time" name="mt' + i + '"></div></div>';
+        }
+        box.innerHTML = html;
+        box.querySelectorAll("select").forEach(function(sel) {
+          sel.addEventListener("change", function() {
+            var idx = this.name.replace("mty", "");
+            var mtb = document.getElementById("mtb" + idx);
+            if (mtb) mtb.classList.toggle("hide", !this.value);
+          });
+        });
+      }
+    });
+  }
+
+  var sb = document.getElementById("sb");
+  if (sb) {
+    sb.onclick = function() {
+      var o = collect();
+      var cs = document.getElementById("cs");
+      if (!cs || !cs.checked) {
+        msg.style.color = "#dc2626";
+        msg.textContent = "لازم توافق على استخدام بياناتك الأول";
+        return;
+      }
+      o.consent = true;
+      savedData = o;
+      sendData(o, msg);
+    };
+  }
+
+  updateVisibility();
+}
+
+var sending = false;
 function sendData(o, msg) {
   if (sending) return;
   if (!o.name || !o.phone) {
@@ -413,7 +403,6 @@ function sendData(o, msg) {
     return;
   }
   sending = true;
-  o._t = Date.now() - T0;
   msg.style.color = "";
   msg.textContent = "جاري الإرسال...";
   fetch("/api/submit", {

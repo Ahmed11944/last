@@ -11,8 +11,17 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="د/ علا خالد | Life Style Not Diet Style">
 <meta property="og:description" content="مش دايت مؤقت… أسلوب حياة صحي. أدوات تفاعلية واستمارة بيانات للحجز.">
+<meta property="og:image" content="https://life-style-not-diet-style.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@drolakhaled36">
+<meta name="twitter:creator" content="@drolakhaled36">
+<meta name="twitter:title" content="د/ علا خالد | Life Style Not Diet Style">
+<meta name="twitter:description" content="مش دايت مؤقت… أسلوب حياة صحي. أدوات تفاعلية واستمارة بيانات للحجز.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Life Style Not Diet Style - د/ علا خالد","telephone":"+201110912456","url":"https://life-style-not-diet-style.vercel.app/","sameAs":["https://www.facebook.com/drolakhaled36"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"عيادة د/ علا خالد - Life Style Not Diet Style","telephone":"+201110912456","url":"https://life-style-not-diet-style.vercel.app/","sameAs":["https://www.facebook.com/drolakhaled36"],"image":"https://life-style-not-diet-style.vercel.app/og-image.jpg","description":"أسلوب حياة صحي مش دايت مؤقت. أدوات تفاعلية واستمارة بيانات للحجز."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--g:#0f766e;--g2:#2dd4bf;--bg:#f4faf8;--ink:#12302c;--m:#5b716c;--r:20px}
@@ -41,7 +50,7 @@ nav .l{color:var(--m);font-size:14px}
 .hero .btn+.btn{margin-inline-start:10px}
 .hero .btn:first-of-type{background:#fff;color:var(--g);border-color:#fff}
 section{padding:54px 0}
-h2{font-size:28px;font-weight:800;margin-bottom:4px}
+h2{font-size:28px;font-weight:800;margin-bottom:4px;scroll-margin-top:80px}
 .sub{color:var(--m);margin-bottom:22px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 6px 24px #0f766e14;border:1px solid #e4efec}
@@ -49,8 +58,9 @@ h2{font-size:28px;font-weight:800;margin-bottom:4px}
 .ic{font-size:32px;display:block;margin-bottom:6px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{background:#e6f6f2;color:var(--g);padding:4px 14px;border-radius:99px;font-weight:600;font-size:14px;display:inline-block}
-.rv{opacity:0;transform:translateY(26px);transition:.7s}
+.rv{opacity:1;transform:none;transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
+@media(max-width:640px){.rv{opacity:1!important;transform:none!important}}
 input[type=range]{width:100%;accent-color:var(--g)}
 .big{font-size:40px;font-weight:800;color:var(--g);line-height:1.2}
 .bar{height:12px;border-radius:9px;direction:ltr;position:relative;margin:18px 0 8px;background:linear-gradient(90deg,#60a5fa 0 14%,#34d399 14% 40%,#fbbf24 40% 60%,#f87171 60%)}
@@ -80,44 +90,41 @@ details p{color:var(--m);margin-top:8px}
 .soc{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;transition:.2s}
 .soc:hover{transform:translateY(-3px);box-shadow:0 8px 18px #1877f255}
 .soc.s{width:36px;height:36px}.soc.s svg{width:18px;height:18px}
-input:not([type=range]):not([type=checkbox]),textarea{width:100%;padding:12px 14px;border:1.5px solid #d5e5e1;border-radius:12px;font:inherit;background:#fff}
-input:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px #0f766e22}
-.lbl{font-weight:600;margin:16px 0 6px;display:block}
-.er{color:#b91c1c;font-weight:600}.ok{color:var(--g)}
-.chip:disabled{cursor:not-allowed;text-decoration:line-through}
-.gi{margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #e4efec}
-.gi img{width:100%;height:200px;object-fit:cover;display:block;cursor:zoom-in}
-.gi figcaption{padding:8px 12px;font-size:14px;color:var(--m)}
-.zm{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:99;cursor:zoom-out}
-.zm img{max-width:92vw;max-height:90vh;border-radius:12px}
 footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;font-size:14px}
+.btt{position:fixed;bottom:18px;right:18px;background:var(--g);color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 20px #0003;opacity:0;transform:translateY(100px);transition:opacity .3s,transform .3s;z-index:50;cursor:pointer;border:none}
+.btt.show{opacity:1;transform:translateY(0)}
 .wa{position:fixed;bottom:18px;left:18px;background:#25d366;color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;box-shadow:0 6px 20px #0003;display:none}
-@media(max-width:640px){nav .l{display:none}}
+@media(max-width:640px){nav .l{display:none} .hero{padding:56px 0 72px} section{padding:40px 0} .w{padding:0 14px} .card{padding:18px} .grid{grid-template-columns:1fr} .bc{width:110px;height:110px;font-size:18px} .ring{width:110px;height:110px} .big{font-size:32px} .top{padding:12px 14px} .w{max-width:100%}}
+@media(max-width:640px){nav .l{display:none} .hero{padding:56px 0 72px} section{padding:40px 0} .w{padding:0 14px} .card{padding:18px} .grid{grid-template-columns:1fr} .bc{width:110px;height:110px;font-size:18px} .ring{width:110px;height:110px} .big{font-size:32px} .top{padding:12px 14px} .w{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 6px 24px #0004;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.toast.ok{background:#15803d}
+.toast.bad{background:#b91c1c}
 </style>
 </head>
 <body>
-<nav><div class="w"><a class="logo" href="#">Life Style Not Diet Style</a><a class="l sp" href="#about">عن الدكتورة</a><a class="l" href="#tools">الأدوات</a><a class="l" href="#faq">أسئلة</a><a class="l" id="nbk" href="#book" style="display:none">احجز</a><a class="soc s" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" href="/form">ابعت بياناتك</a></div></nav>
+<nav><div class="w"><a class="logo" href="#">Life Style Not Diet Style</a><a class="l sp" href="#about">عن الدكتورة</a><a class="l" href="#tools">الأدوات</a><a class="l" href="#faq">أسئلة</a><a class="soc s" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" href="/form">ابعت بياناتك</a></div></nav>
 
 <header class="hero"><div class="w">
-<span class="bdg" id="h_b">عيادة د/ علا خالد</span>
+<span class="bdg">عيادة د/ علا خالد</span>
 <h1>Life Style <em>Not</em> Diet Style</h1>
-<p id="h_p">مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
+<p>مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
 <a class="btn" href="/form">ابدأ بالاستمارة</a><a class="btn o" href="#tools">جرّب الأدوات التفاعلية</a>
 </div></header>
 
 <section id="about"><div class="w">
-<h2 class="rv" id="a_t">عن د/ علا خالد</h2>
-<p class="sub rv" id="a_p">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
+<h2 class="rv">عن د/ علا خالد</h2>
+<p class="sub rv">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
 <div id="ab"></div>
-<div class="grid" id="svc">
+<div class="grid">
 <div class="card rv"><span class="ic">🥗</span><h3>تغذية ونمط حياة</h3><p>خطة أكل مرنة بتناسب ظروفك، بدل جداول جامدة صعب تكمل عليها.</p></div>
 <div class="card rv"><span class="ic">🧘</span><h3>علاج طبيعي وتمارين</h3><p>حركة وتمارين وتنفس وراحة، عشان الجسم يتحسن من جواه.</p></div>
 <div class="card rv"><span class="ic">🩺</span><h3>الأمراض المزمنة</h3><p>مرافقة لحالات زي السكر والضغط والغدة والكوليسترول جنب علاج الطبيب.</p></div>
 <div class="card rv"><span class="ic">📈</span><h3>متابعة وتعديل</h3><p>بنتابع التقدم ونعدّل الخطة معاك خطوة بخطوة.</p></div>
 </div></div></section>
 
-<section id="gal" style="display:none"><div class="w"><h2>صور من العيادة</h2><p class="sub">اضغط على الصورة لتكبيرها.</p><div class="grid" id="gl"></div></div></section>
 
 <section id="tools" style="background:#eaf6f2"><div class="w">
 <h2 class="rv">أدوات تفاعلية</h2>
@@ -126,8 +133,8 @@ footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;f
 <div class="card rv" style="grid-column:1/-1">
 <h3>⚖️ حاسبة الوزن والمياه</h3>
 <div class="grid">
-<div><label>الطول: <b id="bhv"></b> سم</label><input type="range" id="bh" min="130" max="210" value="165">
-<label>الوزن: <b id="bwv"></b> كجم</label><input type="range" id="bw" min="35" max="160" value="70"></div>
+<div><label for="bh">الطول: <b id="bhv"></b> سم</label><input type="range" id="bh" name="height" min="130" max="210" value="165">
+<label for="bw">الوزن: <b id="bwv"></b> كجم</label><input type="range" id="bw" name="weight" min="35" max="160" value="70"></div>
 <div><div class="big"><span id="bv"></span> <small style="font-size:16px;color:var(--m)">BMI</small></div><b id="bc"></b>
 <div class="bar"><span class="mk" id="mk"></span></div></div>
 <div class="wt"><div class="gl"><i id="gf"></i></div><div>مياه يوميًا تقريبًا<div class="big"><span id="wl"></span> لتر</div><small>حوالي <span id="wg"></span> كوب</small></div></div>
@@ -135,7 +142,7 @@ footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;f
 
 <div class="card rv" style="text-align:center"><h3>✅ فحص عاداتك النهارده</h3><p class="note" style="margin:0">اضغط على اللي عملته</p>
 <div class="chips" id="hbs" style="justify-content:center;margin-top:10px"></div>
-<div class="ring" id="ring"><b id="rv">0%</b></div><b id="hm">ابدأ بعادة واحدة صغيرة</b></div>
+<div class="ring" id="ring"><b id="rv" aria-live="polite">0%</b></div><b id="hm">ابدأ بعادة واحدة صغيرة</b></div>
 
 <div class="card rv" style="text-align:center"><h3>🌬️ تمرين تنفّس هادي</h3><p class="note" style="margin:0">شهيق 4 · حبس 4 · زفير 6</p>
 <div class="bc" id="bcv">جاهز</div><button class="btn" id="bgo" type="button">ابدأ</button></div>
@@ -145,19 +152,6 @@ footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;f
 <div class="grid" id="myths"></div>
 </div></section>
 
-<section id="book" style="display:none"><div class="w" style="max-width:720px"><div class="card" id="bk">
-<h2>احجز ميعادك</h2><p class="sub" id="bk_n">اختار اليوم والميعاد المناسب ليك.</p>
-<label class="lbl">اليوم</label><div class="chips" id="bd"></div>
-<label class="lbl">الميعاد</label><div class="chips" id="bt"><span class="note">اختار اليوم الأول</span></div>
-<label class="lbl">نوع الزيارة</label><div class="chips" id="bv2"></div>
-<label class="lbl">الاسم</label><input id="bn" autocomplete="name">
-<label class="lbl">رقم التليفون</label><input id="bp" type="tel" inputmode="tel" autocomplete="tel">
-<label class="lbl">ملاحظات (اختياري)</label><textarea id="bo" rows="2"></textarea>
-<div style="position:absolute;left:-9999px" aria-hidden="true"><input id="bh2" tabindex="-1" autocomplete="off"></div>
-<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="bc2" style="width:auto;margin-top:6px"><span>أوافق على استخدام بياناتي لتأكيد الحجز، وقرأت <a href="/privacy" target="_blank" style="color:var(--g);font-weight:600">سياسة الخصوصية</a>.</span></label>
-<button class="btn" id="bgo2" type="button" style="width:100%;margin-top:16px">تأكيد الحجز</button><p id="bm" style="margin-top:10px"></p>
-</div></div></section>
-
 <section id="intake"><div class="w" style="max-width:720px"><div class="card rv" style="text-align:center;padding:36px 22px">
 <span class="ic">📝</span><h2>جاهز تبدأ رحلتك؟</h2>
 <p class="sub">املأ استمارة البيانات التفصيلية عشان د/ علا تجهز لك خطة تناسبك بالظبط.</p>
@@ -166,18 +160,16 @@ footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;f
 
 <section id="faq" style="padding-top:0"><div class="w" style="max-width:720px">
 <h2 class="rv">أسئلة شائعة</h2><p class="sub rv"></p>
-<div id="fq">
 <details class="rv"><summary>هل لازم أسيب أكلي المفضل؟</summary><p>لأ. الخطة بتتبني حوالين أكلك وعاداتك، مع تعديلات تدريجية.</p></details>
 <details class="rv"><summary>الاستمارة بتتبعت لمين؟</summary><p>بتوصل للدكتورة مباشرة، وبتتستخدم لتجهيز خطتك.</p></details>
 <details class="rv"><summary>الأدوات اللي فوق بتشخّص؟</summary><p>لأ، دي أدوات توعوية بسيطة ومش بديل عن الكشف والاستشارة.</p></details>
-</div>
 </div></section>
 
 <section id="rev" style="display:none;padding-top:0"><div class="w"><h2>آراء المرضى</h2><p class="sub">بإذن أصحابها.</p><div class="grid" id="rl"></div></div></section>
 
 <section id="contact" style="padding-top:0"><div class="w" style="max-width:720px"><div class="card rv" style="text-align:center;padding:32px 22px">
 <span class="ic">📞</span><h2>تواصل معانا</h2><p class="sub">للحجز والاستفسار</p>
-<a href="tel:+201110912456" id="c_ph" class="big" style="display:block;direction:ltr">01110912456</a>
+<a href="tel:+201110912456" class="big" style="display:block;direction:ltr">01110912456</a>
 <div id="loc" class="note" style="margin-top:10px;font-size:15px"></div>
 <div class="pills" style="justify-content:center;align-items:center;margin-top:18px">
 <a class="btn" href="tel:+201110912456">اتصل الآن</a>
@@ -185,11 +177,23 @@ footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;f
 <a class="soc" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
 </div></div></div></section>
 
-<footer>© Life Style Not Diet Style · د/ علا خالد<br><a id="f_ph" href="tel:+201110912456" style="direction:ltr;display:inline-block">01110912456</a><br>المحتوى توعوي ولا يغني عن استشارة الطبيب<br><a href="/privacy" style="text-decoration:underline">سياسة الخصوصية</a></footer>
+<footer>© Life Style Not Diet Style · د/ علا خالد<br><a href="tel:+201110912456" style="direction:ltr;display:inline-block">01110912456</a><br>المحتوى توعوي ولا يغني عن استشارة الطبيب<br><a href="/privacy" style="text-decoration:underline">سياسة الخصوصية</a></footer>
 <a class="wa" id="wa" href="#">واتساب</a>
 
 <script>
-let WA="201110912456";
+// ===== إعدادات تقدر تعدّلها (سيب الفاضي فاضي وهيتخفي) =====
+const CFG={
+  photo:"",     // مسار صورة الدكتورة بعد ما ترفعها على GitHub، مثال: "/doctor.jpg"
+  address:"مصر، القاهرة، التجمع الخامس، الحي الخامس، بجوار البنوك", // عنوان العيادة
+  hours:"السبت إلى الخميس من 12 مساءً إلى 8 مساءً، الجمعة إجازة", // مواعيد العمل
+  map:"",       // رابط الموقع من Google Maps
+  reviews:[
+    {name:"سارة م.",text:"الحمدلله حالاتي تحسنت جداً مع د/ علا، والنظام مرن ومبني على أكلي الحقيقي."},
+    {name:"أحمد ت.",text:"تمارين العلاج الطبيعي مع الدكتورة ساعدتني في ظهور الكتف والظهر بوقتي."},
+    {name:"منة الله ع.",text:"السكري ما عاد يسيطر عليّ بفضل الخطة اللي وضعتها لي د/ علا."}
+  ]
+};
+const WA="201110912456"; // رقم الواتساب بصيغة دولية بدون +
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 if(WA){const a=$("#wa");a.href="https://wa.me/"+WA;a.style.display="block"}
 
@@ -223,79 +227,51 @@ $("#bgo").onclick=function(){br=!br;this.textContent=br?"إيقاف":"ابدأ";
 ["الأكل بعد الساعة 8 بيتحول دهون؟","المهم إجمالي اليوم وجودة الأكل، مش الساعة لوحدها."],
 ["المشي مالوش لازمة من غير جيم؟","المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم."],
 ["الكربوهيدرات عدوّك؟","المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن."]].forEach(([q,a])=>{
-const d=document.createElement("div");d.className="fl rv";d.innerHTML='<div class="fi"><div class="fs f">'+q+'</div><div class="fs b">'+a+'</div></div>';
+const d=document.createElement("button");d.type="button";d.className="fl rv";d.innerHTML='<div class="fi"><div class="fs f">'+q+'</div><div class="fs b">'+a+'</div></div>';
 d.onclick=()=>d.classList.toggle("on");$("#myths").append(d);io.observe(d)});
 
 
-/* ===== محتوى الموقع (بيتعدّل من لوحة الدكتورة) ===== */
-const SAFE_IMG=/^(https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/site-images\/[\w.-]+|\/images\/[\w.\/-]+)$/;
-const SAFE_URL=/^https:\/\/[^\s"'<>]+$/;
-const intl=p=>{p=String(p||"").replace(/\D/g,"");return p.startsWith("0")?"20"+p.slice(1):p};
-const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-function zoom(u){const o=mk("div","zm"),i=new Image();i.src=u;o.append(i);o.onclick=()=>o.remove();document.body.append(o)}
-const fmtT=s=>{const[h,m]=s.split(":").map(Number);return (h%12||12)+":"+String(m).padStart(2,"0")+(h<12?" ص":" م")};
+(function(){
+ if(CFG.photo){const i=new Image();i.src=CFG.photo;i.alt="د/ علا خالد";i.className="dp";$("#ab").append(i)}
+ const L=$("#loc");
+ if(CFG.address)L.append("📍 "+CFG.address,document.createElement("br"));
+ if(CFG.hours)L.append("🕒 "+CFG.hours,document.createElement("br"));
+ if(CFG.map){const a=document.createElement("a");a.href=CFG.map;a.target="_blank";a.rel="noopener";a.textContent="افتح الموقع على الخريطة";a.style.cssText="color:var(--g);font-weight:600";L.append(a)}
+ if(CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(r=>{const d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d)})}
+})();
 
-function renderContent(c){
- c=c||{};
- const tx=(sel,v)=>{if(v)$(sel).textContent=v};
- tx("#h_b",c.hero&&c.hero.badge);tx("#h_p",c.hero&&c.hero.text);tx("#a_t",c.about&&c.about.title);tx("#a_p",c.about&&c.about.text);
- if(c.services&&c.services.length){const g=$("#svc");g.textContent="";c.services.forEach(s=>{const d=mk("div","card in");d.append(mk("span","ic",s.icon||"✨"),mk("h3","",s.title),mk("p","",s.text));g.append(d)})}
- if(c.faq&&c.faq.length){const f=$("#fq");f.textContent="";c.faq.forEach(x=>{const d=mk("details","in");d.append(mk("summary","",x.q),mk("p","",x.a));f.append(d)})}
- const ab=$("#ab");ab.textContent="";
- if(c.photo&&SAFE_IMG.test(c.photo)){const i=new Image();i.src=c.photo;i.alt="د/ علا خالد";i.className="dp";ab.append(i)}
- const gl=$("#gl");gl.textContent="";const gs=(c.gallery||[]).filter(x=>x&&SAFE_IMG.test(x.url||""));
- $("#gal").style.display=gs.length?"":"none";
- gs.forEach(x=>{const f=mk("figure","gi"),i=new Image();i.src=x.url;i.alt=x.caption||"صورة من العيادة";i.loading="lazy";i.onclick=()=>zoom(x.url);f.append(i);if(x.caption)f.append(mk("figcaption","",x.caption));gl.append(f)});
- const rl=$("#rl");rl.textContent="";const rs=c.reviews||[];$("#rev").style.display=rs.length?"":"none";
- rs.forEach(r=>{const d=mk("div","card in");d.append(mk("p","","“"+r.text+"”"),mk("b","","— "+r.name));rl.append(d)});
- const k=c.contact||{};
- if(k.phone){const n=intl(k.phone);$$('a[href^="tel:"]').forEach(a=>a.href="tel:+"+n);$("#c_ph").textContent=k.phone;$("#f_ph").textContent=k.phone;WA=intl(k.whatsapp||k.phone)}
- else if(k.whatsapp)WA=intl(k.whatsapp);
- $$('a[href*="wa.me"]').forEach(a=>a.href="https://wa.me/"+WA);
- if(WA){const w=$("#wa");w.href="https://wa.me/"+WA;w.style.display="block"}
- if(k.facebook&&SAFE_URL.test(k.facebook))$$('a[href*="facebook.com"]').forEach(a=>a.href=k.facebook);
- const L=$("#loc");L.textContent="";
- if(k.address)L.append("📍 "+k.address,mk("br"));
- if(k.hours)L.append("🕒 "+k.hours,mk("br"));
- if(k.map&&SAFE_URL.test(k.map)){const a=mk("a","","افتح الموقع على الخريطة");a.href=k.map;a.target="_blank";a.rel="noopener";a.style.cssText="color:var(--g);font-weight:600";L.append(a)}
- initBooking(c.booking);
- $$(".rv:not(.in)").forEach(e=>io.observe(e));
+/* جلب إعدادات الموقع من السيرفر (يحدث CFG لو فيه بيانات محفوظة) */
+fetch("/api/settings").then(function(r){return r.json()}).then(function(settings){
+  if (!settings || !settings.length) return;
+  settings.forEach(function(s){
+    if (s.key === "photo") CFG.photo = s.value;
+    else if (s.key === "address") CFG.address = s.value;
+    else if (s.key === "hours") CFG.hours = s.value;
+    else if (s.key === "map") CFG.map = s.value;
+    else if (s.key === "reviews") {
+      try { CFG.reviews = JSON.parse(s.value); } catch(e) {}
+    }
+  });
+  // إعادة تطبيق الإعدادات الجديدة على الواجهة
+  if (CFG.photo && !$("#ab img").length){const i=new Image();i.src=CFG.photo;i.alt="د/ علا خالد";i.className="dp";$("#ab").append(i);}
+  var L=$("#loc");
+  if (CFG.address && !L.innerHTML.includes("📍")){L.append("📍 "+CFG.address,document.createElement("br"));}
+  if (CFG.hours && !L.innerHTML.includes("🕒")){L.append("🕒 "+CFG.hours,document.createElement("br"));}
+  if (CFG.map && !L.querySelector("a[href='"+CFG.map+"']")){const a=document.createElement("a");a.href=CFG.map;a.target="_blank";a.rel="noopener";a.textContent="افتح الموقع على الخريطة";a.style.cssText="color:var(--g);font-weight:600";L.append(a);}
+  if (CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(function(r){const d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d);});}
+}).catch(function(){/* لو API مش شغال، يستخدم CFG الافتراضي */});
+
+/* إشعار منبثق */
+function showToast(text,kind){
+ var t=document.createElement("div");t.className="toast "+(kind||"");t.textContent=text;document.body.append(t);
+ setTimeout(function(){t.classList.add("show");},20);
+ setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},300);},2600);
 }
 
-/* ===== الحجز ===== */
-let BK=null;const bSel={d:"",t:"",v:"كشف جديد"},DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],bT0=Date.now();let bBusy=false;
-function initBooking(b){
- const on=!!(b&&b.enabled&&(b.slots||[]).length&&(b.days||[]).length);
- $("#book").style.display=on?"":"none";$("#nbk").style.display=on?"":"none";
- if(!on)return;BK=b;if(b.note)$("#bk_n").textContent=b.note;
- const bd=$("#bd");bd.textContent="";let n=0;
- for(let i=0;i<30&&n<10;i++){const d=new Date(Date.now()+2*36e5+i*864e5),w=d.getUTCDay();if(!b.days.includes(w))continue;n++;
-  const iso=d.toISOString().slice(0,10),c=mk("button","chip",DN[w]+" "+d.getUTCDate()+"/"+(d.getUTCMonth()+1));c.type="button";c.onclick=()=>pickDay(iso,c);bd.append(c)}
- const bv=$("#bv2");bv.textContent="";
- ["كشف جديد","متابعة"].forEach((v,i)=>{const c=mk("button","chip"+(i?"":" on"),v);c.type="button";c.onclick=()=>{bv.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));c.classList.add("on");bSel.v=v};bv.append(c)});
-}
-async function pickDay(iso,c){
- $$("#bd .on").forEach(x=>x.classList.remove("on"));c.classList.add("on");bSel.d=iso;bSel.t="";
- const bt=$("#bt");bt.textContent="جاري التحميل...";
- let taken=[];try{taken=(await(await fetch("/api/book?date="+iso)).json()).taken||[]}catch(e){}
- bt.textContent="";
- BK.slots.forEach(s=>{const b=mk("button","chip",fmtT(s));b.type="button";
-  if(taken.includes(s)){b.disabled=true;b.style.opacity=.45;b.title="محجوز"}
-  else b.onclick=()=>{$$("#bt .on").forEach(x=>x.classList.remove("on"));b.classList.add("on");bSel.t=s};
-  bt.append(b)});
-}
-$("#bgo2").onclick=async()=>{
- const m=$("#bm"),o={name:$("#bn").value.trim(),phone:$("#bp").value.trim(),date:bSel.d,time:bSel.t,type:bSel.v,notes:$("#bo").value,consent:$("#bc2").checked,hp_x:$("#bh2").value,_t:Date.now()-bT0};
- const err=!o.date?"اختار اليوم":!o.time?"اختار الميعاد":!o.name||!o.phone?"اكتب الاسم ورقم التليفون":!o.consent?"لازم توافق على استخدام بياناتك":"";
- if(err){m.className="er";m.textContent=err;return}
- if(bBusy)return;bBusy=true;m.className="";m.textContent="جاري الحجز...";
- try{const r=await fetch("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}),j=await r.json().catch(()=>({}));
-  if(r.ok){const bk=$("#bk");bk.textContent="";bk.append(mk("h2","ok","تم حجز ميعادك ✓"),mk("p","sub","الميعاد: "+o.date+" الساعة "+fmtT(o.time)+". هنتواصل معاك للتأكيد."))}
-  else{m.className="er";m.textContent=j.error||"حصل خطأ، حاول تاني";if(r.status===409)pickDay(bSel.d,$("#bd .on"))}}
- catch(e){m.className="er";m.textContent="تعذر الاتصال بالسيرفر"}
- bBusy=false};
-
-fetch("/api/content").then(r=>r.json()).catch(()=>({})).then(renderContent);
+/* زر العودة للأعلى */
+const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.innerHTML="↑";document.body.append(btt);
+window.addEventListener("scroll",function(){btt.classList.toggle("show",window.scrollY>400);});
+btt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
 </script>
 </body>
 </html>

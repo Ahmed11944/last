@@ -1,6 +1,3 @@
 User-agent: *
-Disallow: /admin
-Disallow: /api/
 Allow: /
-
 Sitemap: https://life-style-not-diet-style.vercel.app/sitemap.xml

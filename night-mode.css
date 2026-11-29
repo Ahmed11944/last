@@ -1,0 +1,258 @@
+/* ============================================================
+   night-mode.css
+   دعم الوضع الليلي (Dark Mode) لموقع د/ علا خالد
+   يتم تفعيله تلقائياً عندما يكون نظام الموبايل أو المتصفح في وضع Night Mode
+   ============================================================ */
+
+/* إبلاغ المتصفح بأن الصفحة تدعم الوضعين الفاتح والداكن */
+:root {
+  color-scheme: light dark;
+}
+
+/* ===== تطبيق الألوان للوضع الليلي فقط ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* خلفية الصفحة العامة */
+    --bg: #0b1210;
+    /* النص الرئيسي */
+    --ink: #e8f0ec;
+    /* النص الثانوي/الباهت */
+    --m: #8fa7a0;
+    /* الحدود الخفيفة */
+    --border: #2d3b36;
+    /* خلفية البطاقات */
+    --card: #121816;
+    /* خلفية الأزفر أفتح قليلاً من الخلفية */
+    --surface: #161f1c;
+  }
+
+  /* تطبيق الخلفيات على عناصر الصفحة */
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* الشريط العلوي (nav) */
+  nav {
+    background: rgba(11, 18, 16, 0.9) !important;
+    border-bottom-color: var(--border) !important;
+  }
+
+  /* الروابط في الشريط العلوي */
+  nav .l {
+    color: var(--m) !important;
+  }
+
+  /* اللوجو */
+  .logo {
+    color: #2dd4bf !important;
+  }
+
+  /* البطاقات */
+  .card {
+    background: var(--card) !important;
+    border-color: var(--border) !important;
+    color: var(--ink) !important;
+  }
+
+  /* البطاقات التي تحتوي على نصوص داخلية */
+  .card h3,
+  .card p,
+  .card .note {
+    color: var(--ink) !important;
+  }
+
+  .card p {
+    color: var(--m) !important;
+  }
+
+  /* الأزرار الثانوية (الشفافة) */
+  .btn.o {
+    background: transparent !important;
+    color: #fff !important;
+    border-color: #fff !important;
+  }
+
+  /* حقول النص والمربع النصي */
+  input:not([type=range]):not([type=checkbox]),
+  textarea,
+  select {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+    color: var(--ink) !important;
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: var(--g) !important;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25) !important;
+  }
+
+  /* التسميات (labels) */
+  .lbl {
+    color: var(--ink) !important;
+  }
+
+  /* رسائل الخطأ والنجاح */
+  .er {
+    color: #f87171 !important;
+  }
+
+  .ok {
+    color: #34d399 !important;
+  }
+
+  /* شريحة Medicine/الأدوات */
+  .pill {
+    background: #16322e !important;
+    color: #6ee7b7 !important;
+  }
+
+  /* شريحة الاختيار (chip) */
+  .chip {
+    border-color: var(--border) !important;
+    background: var(--surface) !important;
+    color: var(--ink) !important;
+  }
+
+  .chip.on {
+    background: var(--g) !important;
+    border-color: var(--g) !important;
+    color: #fff !important;
+  }
+
+  .chip:hover {
+    border-color: #2dd4bf !important;
+  }
+
+  /* شريحة التواصل الاجتماعي */
+  .soc {
+    background: #1e2933 !important;
+  }
+
+  /* شريط التقدم (bar) */
+  .bar {
+    background: linear-gradient(90deg, #3b82f6 0 14%, #10b981 14% 40%, #f59e0b 40% 60%, #ef4444 60%) !important;
+  }
+
+  /* مؤشر التقدم (mk) */
+  .mk {
+    background: var(--ink) !important;
+  }
+
+  /* دائرة العادات (ring) */
+  .ring {
+    background: conic-gradient(var(--g) calc(var(--p)*1%), #23342e 0) !important;
+  }
+
+  .ring b {
+    background: #0b1210 !important;
+    color: var(--ink) !important;
+  }
+
+  /* البطاقة المقلوبة (flip card) */
+  .fs.f {
+    background: #2a2a1e !important;
+    border-color: #4d4d33 !important;
+    color: var(--ink) !important;
+  }
+
+  .fs.b {
+    background: var(--g) !important;
+    color: #fff !important;
+  }
+
+  /* التفاصيل (details/summary) */
+  details {
+    background: var(--card) !important;
+    border-color: var(--border) !important;
+  }
+
+  details summary {
+    color: var(--ink) !important;
+  }
+
+  details p {
+    color: var(--m) !important;
+  }
+
+  /* تلميح الصورة ((dp)) */
+  .dp {
+    border-color: #fff !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  /* الأيقونات الاجتماعية */
+  .soc.s svg {
+    fill: #fff !important;
+  }
+
+  /* التذييل (footer) */
+  footer {
+    background: #050a09 !important;
+    color: #cfe3de !important;
+  }
+
+  /* أيقونة الواتساب العائمة */
+  .wa {
+    background: #25d366 !important;
+    color: #fff !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  /* خانة التحديد المخصصة */
+  .ck label {
+    border-color: var(--border) !important;
+    background: var(--surface) !important;
+    color: var(--ink) !important;
+  }
+
+  /* راديو وأزرار الاختيار داخل القالب */
+  .ck input:checked + span,
+  .ck label input:checked {
+    accent-color: var(--g) !important;
+  }
+
+  /* شريط التمرير (range) */
+  input[type=range] {
+    accent-color: var(--g) !important;
+  }
+
+  /* أيقونات SVGs داخل البطاقات (مثل 🩺 🥗 إلخ) تظل كما هي لكونها إيموجي */
+  /* لا نحتاج تعديل على الإيموجي */
+
+  /* قسم الأدوات التفاعلية */
+  #tools {
+    background: #0f1715 !important;
+  }
+
+  /* حاسبة BMI - الخلفية الداخلية */
+  .wt {
+    background: var(--surface) !important;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  /* الزجاج المُكبر (zoom) */
+  .zm {
+    background: rgba(0, 0, 0, 0.85) !important;
+  }
+
+  /* تلميحاتprint - إخفاء في الوضع الليلي للطباعة */
+  @media print {
+    body {
+      background: #0b1210 !important;
+      color: #e8f0ec !important;
+    }
+  }
+}
+
+/* ===== إصلاح خاص لمتصفحات iOS Safari في الوضع الليلي ===== */
+@supports (-webkit-touch-callout: none) {
+  @media (prefers-color-scheme: dark) {
+    input, textarea, select {
+      -webkit-text-fill-color: var(--ink) !important;
+      opacity: 1 !important;
+    }
+  }
+}

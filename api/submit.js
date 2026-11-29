@@ -1,5 +1,5 @@
 // POST /api/submit -> يحفظ استمارة المريض في Supabase (مع حماية من الإرسال الوهمي)
-const crypto = require("crypto");
+const L = require("./_lib");
 
 // إشعار إيميل اختياري (Resend). بنبعت الاسم والتليفون بس، من غير أي بيانات صحية.
 async function notify(name, phone) {
@@ -43,8 +43,7 @@ module.exports = async (req, res) => {
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) return res.status(500).json({ error: "السيرفر غير مُعدّ" });
 
-  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || String((req.socket && req.socket.remoteAddress) || "");
-  const ipHash = crypto.createHash("sha256").update(ip + (process.env.ADMIN_PASSWORD || "")).digest("hex").slice(0, 32);
+  const ipHash = L.ipHash(req);
   const H = { apikey: key, Authorization: "Bearer " + key };
 
   try {
@@ -60,8 +59,8 @@ module.exports = async (req, res) => {
       headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H),
       body: JSON.stringify(row),
     });
-    let r = await insert({ name, phone, data: body, ip_hash: ipHash });
-    if (r.status === 400) r = await insert({ name, phone, data: body }); // لو عمود ip_hash لسه متضافش
+    let r = await insert({ name: L.encStr(name), phone: L.encStr(phone), data: L.encObj(body), ip_hash: ipHash });
+    if (r.status === 400) r = await insert({ name: L.encStr(name), phone: L.encStr(phone), data: L.encObj(body) }); // لو عمود ip_hash لسه متضافش
     if (!r.ok) {
       console.error("Supabase error", r.status, await r.text());
       return res.status(500).json({ error: "تعذر حفظ البيانات" });

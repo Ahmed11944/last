@@ -34,17 +34,22 @@
   }
 
   /* ---------- Layout ---------- */
-  .admin-wrap { display: flex; height: 100vh; overflow: hidden; }
   .admin-sidebar {
     width: 250px;
     background: var(--surface);
     border-right: 1px solid var(--line);
-    display: flex;
+    display: none;
     flex-direction: column;
     padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0) 0;
     overflow-y: auto;
-    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
   }
+  body.logged-in .admin-sidebar { display: flex; }
+  body.logged-in .admin-main { margin-right: 250px; }
   .admin-brand {
     padding: 16px 20px;
     font-weight: 800;
@@ -70,11 +75,11 @@
   .sidebar-item.active { background: #e3f2ef; color: var(--g); border-left-color: var(--g); }
 
   .admin-main {
-    flex: 1;
-    overflow-y: auto;
+    min-height: 100vh;
     padding: 24px;
     background: var(--bg);
   }
+  body.logged-in .admin-main { display: block; place-items: unset; }
 
   /* ---------- Header ---------- */
   .admin-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 16px; }
@@ -147,6 +152,35 @@
   .list-info small { color: var(--m); display: block; margin-top: 2px; font-size: 0.85rem; }
   .list-badge { font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: #fef3c7; color: #92400e; }
 
+  /* Myth / FAQ list editor */
+  .list-editor { display: flex; flex-direction: column; gap: 10px; }
+  .list-editor .le-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: var(--transition);
+  }
+  .list-editor .le-row:hover { border-color: #b9d7d2; }
+  .le-row .le-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--m);
+    margin-bottom: 3px;
+    display: block;
+  }
+  .le-row textarea, .le-row input {
+    width: 100%; padding: 8px 10px; border: 1px solid #d8e2de; border-radius: 8px;
+    background: #f6f8f7; color: #1b2b27; font: inherit; font-size: 0.9rem; resize: vertical;
+    transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+  .le-row textarea:focus, .le-row input:focus { outline: none; border-color: var(--g); box-shadow: 0 0 0 4px rgba(15,118,110,0.12); }
+  .le-actions { display: flex; justify-content: flex-end; }
+  @media (max-width: 560px) { .list-editor .le-row { grid-template-columns: 1fr; } }
+
   /* Reviews editor */
   .review-item {
     display: flex; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px;
@@ -157,6 +191,29 @@
   .review-body { flex: 1; }
   .review-name { font-weight: 800; color: var(--ink); display: block; margin-bottom: 2px; }
   .review-text { color: var(--m); font-size: 0.95rem; display: block; margin-bottom: 6px; }
+
+  /* Detail view */
+  .dv { direction: rtl; }
+  .dv-row {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+    align-items: flex-start;
+  }
+  .dv-row:last-child { border-bottom: 0; }
+  .dv-k {
+    width: 150px;
+    flex-shrink: 0;
+    color: var(--g);
+    font-weight: 700;
+  }
+  .dv-v {
+    flex: 1;
+    color: var(--ink);
+    word-break: break-word;
+  }
 
   /* Empty state */
   .empty { text-align: center; color: var(--m); padding: 32px 16px; }
@@ -200,19 +257,17 @@
 </head>
 <body>
 
-<div class="admin-wrap">
-  <aside class="admin-sidebar">
-    <div class="admin-brand">⚙️ لوحة التحكم</div>
-    <div class="sidebar-item active" data-tab="records">📋 السجلات</div>
-    <div class="sidebar-item" data-tab="design">🎨 تصميم الموقع</div>
-    <div class="sidebar-item" data-tab="content">📝 محتوى الموقع</div>
-    <div class="sidebar-item" data-tab="settings">⚙️ إعدادات عامة</div>
-  </aside>
+<aside class="admin-sidebar" id="sidebar" style="display:none">
+  <div class="admin-brand">⚙️ لوحة التحكم</div>
+  <div class="sidebar-item active" data-tab="records">📋 السجلات</div>
+  <div class="sidebar-item" data-tab="design">🎨 تصميم الموقع</div>
+  <div class="sidebar-item" data-tab="content">📝 محتوى الموقع</div>
+  <div class="sidebar-item" data-tab="settings">⚙️ إعدادات عامة</div>
+</aside>
 
-  <main class="admin-main">
-    <div id="app"></div>
-  </main>
-</div>
+<main class="admin-main" id="mainArea">
+  <div id="app"></div>
+</main>
 
 <div class="toast" id="toast"></div>
 
@@ -256,8 +311,12 @@ function saveSetting(key, value) {
 /* ---------- Auth ---------- */
 function clearPw() { pw = ""; try { sessionStorage.removeItem("pw"); localStorage.removeItem("pw"); } catch (e) {} }
 function loginView(msg) {
+  document.body.classList.remove("logged-in");
+  $("#mainArea").style.minHeight = "100vh";
+  $("#mainArea").style.display = "grid";
+  $("#mainArea").style.placeItems = "center";
   $("#app").innerHTML = `
-    <div class="card" style="max-width:360px;margin:0 auto;padding:24px">
+    <div class="card" style="max-width:360px;margin:0 auto;padding:24px;width:100%">
       <h1 style="font-size:1.4rem;font-weight:800;margin-bottom:6px">لوحة التحكم</h1>
       <p style="color:var(--m);font-size:0.95rem;margin-bottom:18px">سجّل الدخول لإدارة الموقع والمرضى</p>
       <form id="lf" onsubmit="return false;">
@@ -268,22 +327,23 @@ function loginView(msg) {
         </div>
         <button id="lb" class="btn full" style="margin-top:14px">دخول</button>
       </form>
-      <p style="color:#b91c1c;font-size:0.9rem;margin-top:12px">${esc(msg || "")}</p>
+      ${msg ? `<p style="color:#b91c1c;font-size:0.9rem;margin-top:12px">${esc(msg)}</p>` : ""}
     </div>`;
   document.getElementById("lf").onsubmit = (e) => {
     e.preventDefault();
     pw = document.getElementById("pw").value;
-    if (document.getElementById("rm").checked) localStorage.setItem("pw", pw); else sessionStorage.setItem("pw", pw);
+    if (document.getElementById("rm").checked) { try { localStorage.setItem("pw", pw); } catch(e){} }
+    else { try { sessionStorage.setItem("pw", pw); } catch(e){} }
     loadAll();
   };
 }
 
 /* ---------- Load ---------- */
 function loadAll() {
-  $("#app").innerHTML = '<p style="color:var(--m)">جاري التحميل...</p>';
+  $("#app").innerHTML = '<div class="card" style="padding:20px"><p style="color:var(--m)">جاري التحميل...</p></div>';
   Promise.all([apiIntakes("GET"), apiIntakes("GET", "?trash=1"), apiSettings("GET")])
     .then((rs) => {
-      if (rs[0].status === 401) { clearPw(); loginView("كلمة السر غلط"); return null; }
+      if (rs[0].status === 401) { clearPw(); loginView("كلمة السر غير صحيحة. حاول مرة أخرى."); return null; }
       if (!rs[0].ok || !rs[1].ok || !rs[2].ok) throw new Error("x");
       return Promise.all([rs[0].json(), rs[1].json(), rs[2].json()]);
     })
@@ -293,10 +353,10 @@ function loadAll() {
       trash = mapRows(j[1]);
       settings = {};
       (j[2] || []).forEach((s) => { settings[s.key] = s.value; });
-      try { localStorage.setItem("pw", pw); } catch (e) {}
+      tab = "records";
       render();
     })
-    .catch(() => loginView("حصل خطأ في التحميل"));
+    .catch(() => { clearPw(); loginView("تعذر التحميل. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."); });
 }
 function mapRows(j) {
   return j.map((x) => {
@@ -311,11 +371,11 @@ function fmt(ms) { return new Date(ms).toLocaleDateString("ar-EG"); }
 
 /* ---------- Render ---------- */
 function render() {
-  const saved = localStorage.getItem("pw") || sessionStorage.getItem("pw") || "";
-  if (!pw && saved) { pw = saved; loadAll(); return; }
-  if (!pw) { loginView(); return; }
-
   const active = tab;
+  document.body.classList.add("logged-in");
+  $("#mainArea").style.minHeight = "";
+  $("#mainArea").style.display = "";
+  $("#mainArea").style.placeItems = "";
   $("#app").innerHTML = `
     <div class="admin-header">
       <div>
@@ -336,7 +396,7 @@ function render() {
   });
 
   const content = $("#tabContent");
-  if (active === "records") content.innerHTML = recordsView();
+  if (active === "records" || active === "trash") content.innerHTML = recordsView();
   else if (active === "design") content.innerHTML = designView();
   else if (active === "content") content.innerHTML = contentView();
   else if (active === "settings") content.innerHTML = settingsView();
@@ -344,12 +404,13 @@ function render() {
   attachTabHandlers(active);
 }
 function tabLabel(t) {
-  return { records: "السجلات والمرضى", design: "تصميم الموقع", content: "محتوى الموقع", settings: "إعدادات عامة" }[t] || t;
+  return { records: "السجلات والمرضى", trash: "سلة المحذوفات", design: "تصميم الموقع", content: "محتوى الموقع", settings: "إعدادات عامة" }[t] || t;
 }
 function tabSub(t) {
   return {
     records: "عرض سجلات المرضى، السلة المحذوفة، تصدير البيانات",
-    design: "ألوان الموقع، 줄ين hero، معاينة مباشرة",
+    trash: "السجلات هنا محفوظة ويمكن استرجاعها، والحذف من السلة نهائي",
+    design: "ألوان الموقع، قسم الهيرو، معاينة مباشرة",
     content: "نصوص الأقسام، البطاقات، معلومات التواصل، الصورة",
     settings: "إدارة مفاتيح الإعدادات (key/value) في قاعدة البيانات"
   }[t] || "";
@@ -372,8 +433,8 @@ function recordsView() {
   `;
 }
 function attachTabHandlers(active) {
-  if (active === "records") {
-    document.getElementById("t1").onclick = () => { tab = "active"; render(); };
+  if (active === "records" || active === "trash") {
+    document.getElementById("t1").onclick = () => { tab = "records"; render(); };
     document.getElementById("t2").onclick = () => { tab = "trash"; render(); };
     document.getElementById("ex").onclick = exportCsv;
     document.getElementById("lo").onclick = () => { clearPw(); loginView(); };
@@ -412,59 +473,74 @@ function drawList() {
 function src() { return tab === "trash" ? trash : rows; }
 function showDetail(r) {
   const bmi = (r.height && r.weight) ? (r.weight / Math.pow(r.height / 100, 2)).toFixed(1) : "—";
-  const tags = (a) => { if (!a || !a.length) return "—"; return a.map((x) => `<span style="background:#f6f8f7;border:1px solid #d8e2de;border-radius:12px;padding:2px 10px;margin:2px;display:inline-block;font-size:0.85rem">${esc(x)}</span>`).join(""); };
-  const kv = (k, v) => `<div style="display:grid;grid-template-columns:130px 1fr;gap:4px 10px;margin-bottom:6px;font-size:0.93rem"><b style="color:#62736e;font-weight:500">${esc(k)}</b><span>${esc(v || "—")}</span></div>`;
-  let html = `<div class="card"><h2 style="font-size:1.1rem;font-weight:800;margin-bottom:4px">${esc(r.name)}</h2>`;
-  html += `<div style="display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:0.93rem">`;
-  html += kv("التليفون", r.phone);
-  html += kv("السن / النوع", r.age + " / " + r.sex);
-  html += kv("الطول / الوزن", r.height + " سم / " + r.weight + " كجم");
-  html += kv("BMI", bmi);
-  html += kv("يعمل؟", r.hasJob);
-  html += kv("الوظيفة", r.job);
-  html += kv("طبيعة الشغل", r.jobType);
-  html += kv("بيمشي للشغل", r.walkWork);
-  html += kv("مدة المشي (ساعة)", r.walkHours);
-  html += kv("الشكوى", r.complaint);
-  html += kv("أمراض مزمنة", tags(r.dis));
-  html += kv("قياس الضغط", (r.bpSys && r.bpDia) ? r.bpSys + " / " + r.bpDia + " mmHg" : "");
-  html += kv("نوع السكر", r.diabType);
-  html += kv("السكر التراكمي", r.hba1c ? r.hba1c + " %" : "");
-  html += kv("سكر صائم", r.fbs ? r.fbs + " mg/dL" : "");
-  html += kv("سكر فاطر", r.ppbs ? r.ppbs + " mg/dL" : "");
-  html += kv("تحليل الكوليسترول", [(r.cholT ? "كلي: " + r.cholT : ""), (r.ldl ? "LDL: " + r.ldl : ""), (r.hdl ? "HDL: " + r.hdl : ""), (r.tg ? "دهون ثلاثية: " + r.tg : "")].filter(Boolean).join(" · ") || "—");
-  html += kv("تحليل الغدة", [(r.tsh ? "TSH: " + r.tsh : ""), (r.ft3 ? "FT3: " + r.ft3 : ""), (r.ft4 ? "FT4: " + r.ft4 : "")].filter(Boolean).join(" · ") || "—");
-  html += kv("تحليل الأنيميا", [(r.hb ? "Hb: " + r.hb : ""), (r.ferr ? "فيريتين: " + r.ferr : ""), (r.iron ? "حديد: " + r.iron : ""), (r.b12 ? "B12: " + r.b12 : "")].filter(Boolean).join(" · ") || "—");
-  html += kv("أمراض أخرى", r.disOther);
-  html += kv("الأدوية", r.meds);
-  html += kv("أمراض مزمنة في العائلة", r.famHas === "نعم" ? tags(r.famDis) : r.famHas);
-  html += kv("القرابة", r.famWho);
-  html += kv("عمليات/إصابات", r.surg);
-  html += kv("حمل/رضاعة", r.preg);
-  html += kv("حساسية الأكل", tags(r.alg));
-  if (r.algD) {
+  const tags = (a) => { if (!a || !a.length) return ""; return a.map((x) => `<span style="background:#f6f8f7;border:1px solid #d8e2de;border-radius:12px;padding:2px 10px;margin:2px;display:inline-block;font-size:0.85rem">${esc(x)}</span>`).join(""); };
+  const parts = (arr) => { const s = arr.filter(Boolean).join(" · "); return s || null; };
+
+  // كل صف: المفتاح على اليمين (ثابت 150px) والقيمة على اليسار (باقي المساحة)
+  const row = (k, v) => {
+    if (v == null || v === "" || (Array.isArray(v) && !v.length)) return "";
+    return `<div class="dv-row"><div class="dv-k">${esc(k)}</div><div class="dv-v">${v}</div></div>`;
+  };
+
+  const rows = [];
+  rows.push(row("التليفون", r.phone ? `<span style="direction:ltr">${esc(r.phone)}</span>` : null));
+  rows.push(row("السن / النوع", esc(r.age || "—") + " / " + esc(r.sex || "—")));
+  rows.push(row("الطول / الوزن", r.height || r.weight ? esc(r.height || "—") + " سم / " + esc(r.weight || "—") + " كجم" : null));
+  rows.push(row("BMI", bmi !== "—" ? bmi : null));
+  rows.push(row("يعمل؟", r.hasJob || null));
+  rows.push(row("الوظيفة", r.job || null));
+  rows.push(row("طبيعة الشغل", r.jobType || null));
+  rows.push(row("بيمشي للشغل", r.walkWork || null));
+  rows.push(row("مدة المشي (ساعة)", r.walkHours ? esc(r.walkHours) + " ساعة" : null));
+  rows.push(row("الشكوى", r.complaint || null));
+  if (r.dis && r.dis.length) rows.push(row("أمراض مزمنة", tags(r.dis)));
+  rows.push(row("قياس الضغط", r.bpSys && r.bpDia ? `<span style="direction:ltr">${esc(r.bpSys)} / ${esc(r.bpDia)} mmHg</span>` : null));
+  rows.push(row("نوع السكر", r.diabType || null));
+  rows.push(row("السكر التراكمي", r.hba1c ? esc(r.hba1c) + " %" : null));
+  rows.push(row("سكر صائم", r.fbs ? esc(r.fbs) + " mg/dL" : null));
+  rows.push(row("سكر فاطر", r.ppbs ? esc(r.ppbs) + " mg/dL" : null));
+  const chol = parts([(r.cholT ? "كلي: " + r.cholT : ""), (r.ldl ? "LDL: " + r.ldl : ""), (r.hdl ? "HDL: " + r.hdl : ""), (r.tg ? "دهون: " + r.tg : "")]);
+  if (chol) rows.push(row("الكوليسترول", esc(chol)));
+  const thy = parts([(r.tsh ? "TSH: " + r.tsh : ""), (r.ft3 ? "FT3: " + r.ft3 : ""), (r.ft4 ? "FT4: " + r.ft4 : "")]);
+  if (thy) rows.push(row("الغدة الدرقية", esc(thy)));
+  const an = parts([(r.hb ? "Hb: " + r.hb : ""), (r.ferr ? "فيريتين: " + r.ferr : ""), (r.iron ? "حديد: " + r.iron : ""), (r.b12 ? "B12: " + r.b12 : "")]);
+  if (an) rows.push(row("الأنيميا", esc(an)));
+  rows.push(row("أمراض أخرى", r.disOther || null));
+  rows.push(row("الأدوية", r.meds || null));
+  if (r.famHas === "نعم" && r.famDis && r.famDis.length) rows.push(row("أمراض في العائلة", tags(r.famDis)));
+  rows.push(row("القرابة", r.famWho || null));
+  rows.push(row("عمليات/إصابات", r.surg || null));
+  rows.push(row("حمل/رضاعة", r.preg || null));
+  if (r.alg && r.alg.length) rows.push(row("حساسية الأكل", tags(r.alg)));
+  if (r.algD && r.algD.length) {
     r.algD.forEach((item) => {
-      html += kv("حساسية " + esc(item.a), (item.f && item.f.length ? tags(item.f) : "") + (item.s ? "<br>الأعراض: " + esc(item.s) : ""));
+      const sub = [item.f && item.f.length ? tags(item.f) : null, item.s ? "الأعراض: " + esc(item.s) : null].filter(Boolean).join(" — ");
+      if (sub) rows.push(row("حساسية " + esc(item.a), sub));
     });
   }
-  html += kv("يحب", r.like);
-  html += kv("لا يحب", r.dislike);
-  html += kv("عدد الوجبات", r.meals);
-  if (r.mealList) {
-    let mh = "";
-    r.mealList.forEach((m, ml) => { mh += `<span style="background:#f6f8f7;border:1px solid #d8e2de;border-radius:12px;padding:2px 10px;margin:2px;display:inline-block;font-size:0.85rem">${ml + 1}. ${esc(m.t)}${m.h ? " — " + esc(m.h) : ""}</span>`; });
-    html += kv("الوجبات ومواعيدها", mh);
+  rows.push(row("يحب", r.like || null));
+  rows.push(row("لا يحب", r.dislike || null));
+  rows.push(row("عدد الوجبات", r.meals || null));
+  if (r.mealList && r.mealList.length) {
+    const mh = r.mealList.map((m, ml) => `<span style="background:#f6f8f7;border:1px solid #d8e2de;border-radius:12px;padding:2px 10px;margin:2px;display:inline-block;font-size:0.85rem">${ml + 1}. ${esc(m.t)}${m.h ? " — " + esc(m.h) : ""}</span>`).join("");
+    rows.push(row("الوجبات ومواعيدها", mh));
   }
-  html += kv("المياه", r.water);
-  html += kv("النشاط", r.act);
-  html += kv("النوم (ساعة)", r.sleep);
-  html += kv("الهدف", r.goal);
-  html += kv("ملاحظات", r.notes);
-  html += `</div><div style="margin-top:14px;display:flex;gap:8px"><button class="btn o" onclick="render()">رجوع للقائمة</button><button class="btn" onclick="window.print()">طباعة</button></div></div>`;
+  rows.push(row("المياه", r.water || null));
+  rows.push(row("النشاط", r.act || null));
+  rows.push(row("النوم (ساعة)", r.sleep || null));
+  rows.push(row("الهدف", r.goal || null));
+  rows.push(row("ملاحظات", r.notes || null));
+
+  let html = `<div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <h2 style="font-size:1.15rem;font-weight:800;margin:0">${esc(r.name)}</h2>
+      <div style="display:flex;gap:8px"><button class="btn o sm" onclick="render()">رجوع</button><button class="btn sm" onclick="window.print()">طباعة</button></div>
+    </div>
+    <div class="dv">${rows.join("")}</div>
+  </div>`;
   $("#app").innerHTML = `
-    <div class="admin-header" style="margin-bottom:16px"><div><div class="admin-title">تفاصيل المريض</div></div></div>
+    <div style="margin-bottom:16px"><div class="admin-title" style="font-size:1.1rem">تفاصيل المريض</div></div>
     ${html}
-    <div style="margin-top:16px"><button class="btn o" onclick="render()">رجوع للقائمة</button></div>
   `;
   window.scrollTo(0, 0);
 }
@@ -521,7 +597,7 @@ function designView() {
       ${colorField("خلفية الصفحة", "theme.bg", g("theme.bg", "#f4faf8"))}
       ${colorField("سطح البطاقات", "theme.surface", g("theme.surface", "#ffffff"))}
       ${colorField("نص العنوان", "theme.ink", g("theme.ink", "#12302c"))}
-      ${colorField("نص secondaires", "theme.muted", g("theme.muted", "#5b716c"))}
+      ${colorField("النص الثانوي", "theme.muted", g("theme.muted", "#5b716c"))}
     </div>
 
     <div class="section-title" style="margin-top:24px">🦸 قسم البطل (Hero)</div>
@@ -620,7 +696,7 @@ function contentView() {
     ${toggleSection("الأدوات التفاعلية", "sections.tools", g("sections.tools", "show"))}
     ${toggleSection("استمارة المريض", "sections.intake", g("sections.intake", "show"))}
     ${toggleSection("أسئلة شائعة", "sections.faq", g("sections.faq", "show"))}
-    ${toggle_section_last("تواصل معنا", "sections.contact", g("sections.contact", "show"))}
+    ${toggleSection("تواصل معنا", "sections.contact", g("sections.contact", "show"))}
 
     <div class="section-title" style="margin-top:24px">👩‍⚕️ بطاقات "عن الدكتورة"</div>
     <div class="section-desc">تعديل العناوين والنصوص في بطاقات صفحة "عن الدكتورة".</div>
@@ -645,6 +721,16 @@ function contentView() {
     <div class="section-title" style="margin-top:24px">🖼️ صورة الدكتورة</div>
     <div class="section-desc">رابط الصورة التي تظهر في صفحة "عن الدكتورة".</div>
     <div class="field"><label>رابط الصورة</label><input id="ctPhoto" type="url" value="${esc(g("photo", ""))}"><div class="field-hint">اتركه فاضي إذا ما عايزة صورة تظهر.</div></div>
+
+    <div class="section-title" style="margin-top:24px">⚖️ كروت "صح ولا غلط"</div>
+    <div class="section-desc">تعديل أو إضافة أو حذف كروت أسئلة "صح ولا غلط" في قسم الأدوات التفاعلية.</div>
+    <div class="list-editor" id="mythsList"></div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn o sm" id="addMyth">إضافة سؤال جديد</button></div>
+
+    <div class="section-title" style="margin-top:24px">❓ الأسئلة الشائعة</div>
+    <div class="section-desc">تعديل أو إضافة أو حذف الأسئلة الشائعة في الموقع.</div>
+    <div class="list-editor" id="faqsList"></div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn o sm" id="addFaq">إضافة سؤال جديد</button></div>
 
     <div class="section-title" style="margin-top:24px">⭐ آراء المرضى</div>
     <div class="section-desc">إضافة وتعديل وحذف آراء المرضى المعروضة في الموقع.</div>
@@ -685,6 +771,24 @@ function attachContentHandlers() {
   document.getElementById("ctFacebook").oninput = (e) => saveSetting("contact.facebook", e.target.value);
   document.getElementById("ctPhoto").oninput = (e) => saveSetting("photo", e.target.value);
 
+  // myths & faqs editors
+  renderMyths();
+  renderFaqs();
+  document.getElementById("addMyth").onclick = () => {
+    const list = getMyths();
+    list.push({ q: "اكتب السؤال هنا؟", a: "اكتب الإجابة هنا." });
+    saveSetting("myths", JSON.stringify(list));
+    renderMyths();
+    toast("تمت إضافة سؤال — عدّل النص ثم احفظ", "ok");
+  };
+  document.getElementById("addFaq").onclick = () => {
+    const list = getFaqs();
+    list.push({ q: "اكتب السؤال هنا؟", a: "اكتب الإجابة هنا." });
+    saveSetting("faqs", JSON.stringify(list));
+    renderFaqs();
+    toast("تمت إضافة سؤال — عدّل النص ثم احفظ", "ok");
+  };
+
   // reviews
   renderReviews();
   document.getElementById("addReview").onclick = () => {
@@ -700,6 +804,65 @@ function attachContentHandlers() {
   };
   document.getElementById("saveContent").onclick = () => { toast("تم حفظ محتوى الموقع — سيظهر عند التحميل التالي", "ok"); };
 }
+
+/* ---------- Myth / FAQ editors ---------- */
+function getMyths() {
+  try {
+    const s = settings["myths"];
+    if (!s) return [];
+    return JSON.parse(s);
+  } catch (e) { return []; }
+}
+function getFaqs() {
+  try {
+    const s = settings["faqs"];
+    if (!s) return [];
+    return JSON.parse(s);
+  } catch (e) { return []; }
+}
+function listEditorHtml(containerId, key, items, prefix) {
+  if (!items.length) return `<div class="empty">لا توجد عناصر بعد — أضف عنصرًا جديدًا.</div>`;
+  return `<div class="list-editor" id="${containerId}">` + items.map((it, i) => `
+    <div class="le-row">
+      <div><span class="le-label">السؤال</span><input data-i="${i}" data-f="q" type="text" value="${esc(it.q)}" style="width:100%"></div>
+      <div><span class="le-label">الإجابة</span><textarea data-i="${i}" data-f="a" rows="2">${esc(it.a)}</textarea></div>
+      <div class="le-actions"><button class="btn danger sm" data-i="${i}" data-act="del">${prefix === "myth" ? "حذف" : "حذف"}</button></div>
+    </div>
+  `).join("") + `</div>`;
+}
+function renderMyths() {
+  const items = getMyths();
+  $("#mythsList").innerHTML = listEditorHtml("mythsList", "myths", items, "myth");
+  bindListEditor("mythsList", "myths");
+}
+function renderFaqs() {
+  const items = getFaqs();
+  $("#faqsList").innerHTML = listEditorHtml("faqsList", "faqs", items, "faq");
+  bindListEditor("faqsList", "faqs");
+}
+function bindListEditor(containerId, key) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.oninput = (e) => {
+    const t = e.target;
+    if (!t.dataset.i && !t.dataset.f) return;
+    const list = JSON.parse(getRaw(key) || "[]");
+    const i = +t.dataset.i, f = t.dataset.f;
+    if (list[i]) { list[i][f] = t.value; saveSetting(key, JSON.stringify(list)); }
+  };
+  box.onclick = (e) => {
+    const b = e.target.closest("button[data-act='del']");
+    if (!b) return;
+    const i = +b.dataset.i;
+    if (!confirm("حذف هذا العنصر؟")) return;
+    const list = JSON.parse(getRaw(key) || "[]");
+    list.splice(i, 1);
+    saveSetting(key, JSON.stringify(list));
+    renderMyths(); renderFaqs();
+    toast("تم الحذف", "ok");
+  };
+}
+function getRaw(key) { return settings[key] !== undefined ? settings[key] : ""; }
 function getReviews() {
   try { return JSON.parse(settings["reviews"] || "[]"); } catch (e) { return []; }
 }

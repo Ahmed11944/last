@@ -767,7 +767,7 @@ function photoHtml() {
     <span class="field-hint">الصورة بتتصغّر تلقائيًا قبل الحفظ. ممكن كمان تلصقي رابط صورة:</span>
     <input type="text" id="photoUrl" dir="ltr" style="text-align:right;margin-top:6px" placeholder="https://..." value="${v && /^https/i.test(v) ? esc(v) : ""}"></div>`;
 }
-function drawList(key) {
+function drawEditList(key) {
   const box = document.querySelector(`[data-listbox="${key}"]`); if (!box) return;
   const def = LISTS[key], items = effectiveList(key);
   box.innerHTML = (items.length ? items.map((it, i) => `
@@ -784,10 +784,10 @@ function drawList(key) {
 }
 function editList(key, fn) {
   const list = clone(effectiveList(key));
-  fn(list); draftLists[key] = list; drawList(key); updateBar();
+  fn(list); draftLists[key] = list; drawEditList(key); updateBar();
 }
 function attachContentHandlers() {
-  Object.keys(LISTS).forEach(drawList);
+  Object.keys(LISTS).forEach(drawEditList);
   bindEditor();
   const pf = $("#photoFile");
   if (pf) pf.onchange = () => { if (pf.files[0]) shrinkPhoto(pf.files[0]); };

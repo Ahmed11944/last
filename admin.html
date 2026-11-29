@@ -293,35 +293,9 @@ function render() { listView(); }
 
 function renderSettings() {
   var panel = document.getElementById("settingsPanel");
-  panel.innerHTML = `
-<div class="c">
-  <h2>إعدادات الموقع</h2>
-  <p class="s">إدارة الإعدادات التي تظهر في الموقع (صورة الدكتورة، العنوان، مواعيد العمل، الخريطة، آراء المرضى)</p>
-
-  <div id="settingsList" style="margin-top:12px;"></div>
-
-  <div class="row" style="margin-top:12px">
-    <label>المفتاح</label>
-    <input id="skKey" type="text" placeholder="مثال: photo">
-    <label>القيمة</label>
-    <input id="skValue" type="text" placeholder="مثال: /doctor.jpg">
-    <button id="skSave" class="btn">حفظ الإعداد</button>
-    <button id="skDelete" class="btn o" style="margin-left:8px;">حذف الإعداد</button>
-  </div>
-
-  <div class="row" style="margin-top:12px">
-    <label>إضافة إعداد جديد</label>
-    <input id="newKey" type="text" placeholder="مفتاح الإعداد الجديد">
-    <input id="newValue" type="text" placeholder="القيمة">
-    <button id="addSetting" class="btn">إضافة</button>
-  </div>
-
-  <button id="skBack" class="btn o" style="margin-top:12px; margin-bottom:12px;">رجوع للسجلات</button>
-</div>
-`;
+  panel.innerHTML = '<div class="c"><h2>إعدادات الموقع</h2><p class="s">إدارة الإعدادات التي تظهر في الموقع (صورة الدكتورة، العنوان، مواعيد العمل، الخريطة، آراء المرضى)</p><div id="settingsList" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><label>المفتاح</label><input id="skKey" type="text" placeholder="مثال: photo"></label><label>القيمة</label><input id="skValue" type="text" placeholder="مثال: /doctor.jpg"></label><button id="skSave" class="btn">حفظ الإعداد</button></div><button id="skBack" class="btn o" style="margin-top:12px">رجوع للسجلات</button></div>';
 
   fetchSettings();
-}
 
   document.getElementById("skSave").onclick = function() {
     var key = document.getElementById("skKey").value.trim();
@@ -336,31 +310,6 @@ function renderSettings() {
   };
 
   document.getElementById("skBack").onclick = function() { panel.innerHTML = ""; listView(); };
-
-  document.getElementById("skDelete").onclick = function() {
-    var key = document.getElementById("skKey").value.trim();
-    if (!key) return alert("أكتب المفتاح أولاً");
-    if (confirm("هل تريد حذف الإعداد " + key + "؟")) {
-      fetch("/api/settings", { method: "DELETE", headers: { "x-admin-password": pw, "Content-Type": "application/json" }, body: JSON.stringify({ key: key }) })
-        .then(function(r) { return r.json(); })
-        .then(function(j) {
-          if (j.ok) { alert("تم الحذف"); fetchSettings(); }
-          else alert(j.error || "حصل خطأ");
-        });
-    }
-  };
-
-  document.getElementById("addSetting").onclick = function() {
-    var key = document.getElementById("newKey").value.trim();
-    var value = document.getElementById("newValue").value.trim();
-    if (!key || !value) return alert("أكتب المفتاح والقيمة أولاً");
-    fetch("/api/settings", { method: "POST", headers: { "x-admin-password": pw, "Content-Type": "application/json" }, body: JSON.stringify({ key: key, value: value }) })
-      .then(function(r) { return r.json(); })
-      .then(function(j) {
-        if (j.ok) { document.getElementById("newKey").value = ""; document.getElementById("newValue").value = ""; fetchSettings(); }
-        else alert(j.error || "حصل خطأ");
-      });
-  };
 }
 
 function fetchSettings() {
@@ -371,30 +320,12 @@ function fetchSettings() {
       var html = "";
       if (j.length) {
         j.forEach(function(s) {
-          html += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;border:1px solid #e4efec;border-radius:6px;padding:8px;"><span style="font-size:.9rem;color:#62736e">' + esc(s.key) + '</span><span style="font-size:.9rem;color:#1b2b27;font-family:monospace;flex:1;background:#f6f8f7;padding:4px 8px;border-radius:6px">' + esc(s.value) + '</span><button class="del" data-key="' + esc(s.key) + '" style="background:transparent;border:none;color:#b91c1c;cursor:pointer;margin-left:8px;">حذف</button></div>';
+          html += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="font-size:.9rem;color:#62736e">' + esc(s.key) + '</span><span style="font-size:.9rem;color:#1b2b27;font-family:monospace;flex:1;background:#f6f8f7;padding:4px 8px;border-radius:6px">' + esc(s.value) + '</span></div>';
         });
       } else {
         html = '<p style="font-size:.9rem;color:#62736e">لا توجد إعدادات محفوظة</p>';
       }
       box.innerHTML = html;
-
-      // إضافة event listener لحذف الإعدادات
-      document.querySelectorAll(".del").forEach(function(btn) {
-        btn.onclick = function() {
-          const key = this.getAttribute("data-key");
-          if (confirm("هل تريد حذف إعداد " + key + "؟")) {
-            fetch("/api/settings", { method: "DELETE", headers: { "x-admin-password": pw },
-              body: JSON.stringify({ key: key }) })
-              .then(r => r.json())
-              .then(j => {
-                if (j.ok) {
-                  fetchSettings();
-                } else {
-                  alert(j.error || "خطأ في الحذف");
-                }
-              });
-        };
-      });
     });
 }
 

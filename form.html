@@ -246,8 +246,10 @@ function formHTML(data) {
     '<option' + isSelected('goal', 'تحسين الصحة العامة') + '>تحسين الصحة العامة</option>' +
     '</select>' +
     '<label>ملاحظات إضافية</label><textarea name="notes" rows="2">' + esc(data.notes || '') + '</textarea></div>' +
-    '<div style="position:absolute;left:-9999px" aria-hidden="true"><input name="hp_x" tabindex="-1" autocomplete="off"></div>' +
+    '<div class="c"><h2>الموافقة على الخصوصية</h2>' +
     '<label style="display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px"><input type="checkbox" id="cs" style="width:auto;margin-top:6px"><span>أوافق على استخدام بياناتي لتجهيز الخطة العلاجية والتواصل معايا، وقرأت <a href="/privacy" target="_blank" style="color:#0f766e;font-weight:600">سياسة الخصوصية</a>.</span></label>' +
+    '</div>' +
+    '<div style="position:absolute;left:-9999px" aria-hidden="true"><input name="hp_x" tabindex="-1" autocomplete="off"></div>' +
     '<div class="row"><button id="sb" type="button">إرسال المعلومات</button></div><p id="msg" style="margin:8px 0"></p></form>';
 }
 

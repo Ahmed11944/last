@@ -27,7 +27,7 @@
 :root{
   --g:#0f766e;
   --g2:#2dd4bf;
-  --g-hover:#115e59;
+  --g-hover:color-mix(in srgb,var(--g) 80%,#000);
   --accent:#fde68a;
   --bg:#f4faf8;
   --surface:#ffffff;
@@ -88,7 +88,7 @@ nav .l{color:var(--m);font-size:14px;font-weight:600}
 
 /* Hero */
 .hero{
-  background:linear-gradient(135deg,#0f766e,#14b8a6 55%,#6ee7b7 100%);
+  background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 60%,#fff) 55%,color-mix(in srgb,var(--g) 30%,#fff) 100%);
   color:#fff;
   padding:80px 0 104px;
   text-align:center;
@@ -276,7 +276,8 @@ input[type=range]{width:100%;accent-color:var(--g)}
 }
 
 /* Myth flip cards */
-.fl{perspective:1000px;height:200px;cursor:pointer}
+.fl{perspective:1000px;height:210px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:inherit;-webkit-tap-highlight-color:transparent}
+#myths{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .fi{position:relative;height:100%;transition:transform 500ms var(--ease-out);transform-style:preserve-3d}
 .fl.on .fi{transform:rotateY(180deg)}
 .fs{
@@ -291,8 +292,8 @@ input[type=range]{width:100%;accent-color:var(--g)}
   font-weight:600;
   line-height:1.5;
 }
-.fs.f{background:#fff7e6;border:1px solid #fde3a7}
-.fs.b{background:var(--g);color:#fff;transform:rotateY(180deg);font-weight:400;font-size:14.5px}
+.fs.f{background:#fff7e6;border:1px solid #fde3a7;color:#12302c;font-size:1.05rem}
+.fs.b{background:var(--g);color:#fff;transform:rotateY(180deg);font-weight:400;font-size:14.5px;overflow:auto}
 
 /* FAQ details */
 details{
@@ -304,9 +305,9 @@ details{
   transition:var(--transition);
 }
 details:hover{border-color:#b9d7d2}
-summary{cursor:pointer;font-weight:700;color:var(--g);list-style:none}
+summary{cursor:pointer;font-weight:700;color:var(--g);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"▼";float:right;font-size:12px;color:var(--m)}
+summary::after{content:"▼";flex:none;font-size:12px;color:var(--m)}
 details[open] summary::after{content:"▲"}
 details p{color:var(--m);margin-top:8px}
 
@@ -428,21 +429,23 @@ footer{
   .big{font-size:34px}
   .w{max-width:100%}
 }
+.rvw p::before{content:"“"}.rvw p::after{content:"”"}.rvw b::before{content:"— "}
+#loc>div{margin-bottom:2px}
 </style>
 </head>
 <body>
-<nav><div class="w"><a class="logo" href="#">Life Style Not Diet Style</a><a class="l sp" href="#about">عن الدكتورة</a><a class="l" href="#tools">الأدوات</a><a class="l" href="#faq">أسئلة</a><a class="soc s" id="navFb" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" id="navCta" href="/form">ابعت بياناتك</a></div></nav>
+<nav><div class="w"><a class="logo" href="#" data-k="nav.logo">Life Style Not Diet Style</a><a class="l sp" href="#about" data-k="nav.about">عن الدكتورة</a><a class="l" href="#tools" data-k="nav.tools">الأدوات</a><a class="l" href="#faq" data-k="nav.faq">أسئلة</a><a class="soc s" id="navFb" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" href="/form" data-k="nav.cta">ابعت بياناتك</a></div></nav>
 
 <header class="hero"><div class="w">
-<span class="bdg" id="heroBadge">عيادة د/ علا خالد</span>
-<h1 id="heroTitle">Life Style <em>Not</em> Diet Style</h1>
-<p id="heroDesc">مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
-<a class="btn" id="heroCta" href="/form">ابدأ بالاستمارة</a><a class="btn o" id="heroCta2" href="#tools">جرّب الأدوات التفاعلية</a>
+<span class="bdg" data-k="hero.badge">عيادة د/ علا خالد</span>
+<h1 data-k="hero.title" data-html>Life Style <em>Not</em> Diet Style</h1>
+<p data-k="hero.description">مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
+<a class="btn" href="/form" data-k="hero.cta">ابدأ بالاستمارة</a><a class="btn o" href="#tools" data-k="hero.cta2">جرّب الأدوات التفاعلية</a>
 </div></header>
 
 <section id="about"><div class="w">
-<h2 class="rv" id="aboutTitle">عن د/ علا خالد</h2>
-<p class="sub rv" id="aboutSubtitle">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
+<h2 class="rv" data-k="about.title">عن د/ علا خالد</h2>
+<p class="sub rv" data-k="about.subtitle">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
 <div id="ab"></div>
 <div class="grid" id="aboutCards">
 <div class="card rv"><span class="ic">🥗</span><h3 data-c="1">تغذية ونمط حياة</h3><p data-c="1">خطة أكل مرنة بتناسب ظروفك، بدل جداول جامدة صعب تكمل عليها.</p></div>
@@ -452,11 +455,11 @@ footer{
 </div></div></section>
 
 <section id="tools" style="background:#eaf6f2"><div class="w">
-<h2 class="rv">أدوات تفاعلية</h2>
-<p class="sub rv">جرّب بنفسك. الأرقام تقديرية وتوعوية ولا تغني عن استشارة الدكتورة.</p>
+<h2 class="rv" data-k="tools.title">أدوات تفاعلية</h2>
+<p class="sub rv" data-k="tools.sub">جرّب بنفسك. الأرقام تقديرية وتوعوية ولا تغني عن استشارة الدكتورة.</p>
 <div class="grid">
 <div class="card rv" style="grid-column:1/-1">
-<h3>⚖️ حاسبة الوزن والمياه</h3>
+<h3 data-k="tools.calc.title">⚖️ حاسبة الوزن والمياه</h3>
 <div class="grid">
 <div><label for="bh">الطول: <b id="bhv"></b> سم</label><input type="range" id="bh" name="height" min="130" max="210" value="165">
 <label for="bw">الوزن: <b id="bwv"></b> كجم</label><input type="range" id="bw" name="weight" min="35" max="160" value="70"></div>
@@ -465,173 +468,153 @@ footer{
 <div class="wt"><div class="gl"><i id="gf"></i></div><div>مياه يوميًا تقريبًا<div class="big"><span id="wl"></span> لتر</div><small>حوالي <span id="wg"></span> كوب</small></div></div>
 </div></div>
 
-<div class="card rv" style="text-align:center"><h3>✅ فحص عاداتك النهارده</h3><p class="note" style="margin:0">اضغط على اللي عملته</p>
-<div class="chips" id="hbs" style="justify-content:center;margin-top:10px"></div>
+<div class="card rv" style="text-align:center"><h3 data-k="tools.habits.title">✅ فحص عاداتك النهارده</h3><p class="note" style="margin:0" data-k="tools.habits.note">اضغط على اللي عملته</p>
+<div class="chips" id="hbs" style="justify-content:center;margin-top:10px">
+<button type="button" class="chip">نمت 7 ساعات أو أكتر</button><button type="button" class="chip">شربت مياه كفاية</button><button type="button" class="chip">مشيت 30 دقيقة</button><button type="button" class="chip">أكلت خضار وفاكهة</button><button type="button" class="chip">تجنبت المشروبات المحلاة</button><button type="button" class="chip">قللت الموبايل قبل النوم</button>
+</div>
 <div class="ring" id="ring"><b id="rv" aria-live="polite">0%</b></div><b id="hm">ابدأ بعادة واحدة صغيرة</b></div>
 
-<div class="card rv" style="text-align:center"><h3>🌬️ تمرين تنفّس هادي</h3><p class="note" style="margin:0">شهيق 4 · حبس 4 · زفير 6</p>
+<div class="card rv" style="text-align:center"><h3 data-k="tools.breath.title">🌬️ تمرين تنفّس هادي</h3><p class="note" style="margin:0" data-k="tools.breath.note">شهيق 4 · حبس 4 · زفير 6</p>
 <div class="bc" id="bcv">جاهز</div><button class="btn" id="bgo" type="button">ابدأ</button></div>
 </div>
 
-<h2 class="rv" style="margin-top:44px">صح ولا غلط؟</h2><p class="sub rv">اضغط على الكارت واعرف الحقيقة.</p>
-<div class="grid" id="myths"></div>
+<h2 class="rv" style="margin-top:44px" data-k="myths.title">صح ولا غلط؟</h2><p class="sub rv" data-k="myths.sub">اضغط على الكارت واعرف الحقيقة.</p>
+<div class="grid" id="myths">
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">الدايت القاسي أسرع وأحسن؟</div><div class="fs b">النزول السريع غالبًا مياه وعضل، والوزن بيرجع. التغيير التدريجي بيثبت أكتر.</div></div></div>
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">الأكل بعد الساعة 8 بيتحول دهون؟</div><div class="fs b">المهم إجمالي اليوم وجودة الأكل، مش الساعة لوحدها.</div></div></div>
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">المشي مالوش لازمة من غير جيم؟</div><div class="fs b">المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم.</div></div></div>
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">الكربوهيدرات عدوّك؟</div><div class="fs b">المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن.</div></div></div>
+</div>
 </div></section>
 
 <section id="intake"><div class="w" style="max-width:720px"><div class="card rv" style="text-align:center;padding:36px 22px">
-<span class="ic">📝</span><h2>جاهز تبدأ رحلتك؟</h2>
-<p class="sub">املأ استمارة البيانات التفصيلية عشان د/ علا تجهز لك خطة تناسبك بالظبط.</p>
-<a class="btn" href="/form" style="font-size:18px;padding:13px 34px">افتح الاستمارة</a>
+<span class="ic">📝</span><h2 data-k="intake.title">جاهز تبدأ رحلتك؟</h2>
+<p class="sub" data-k="intake.sub">املأ استمارة البيانات التفصيلية عشان د/ علا تجهز لك خطة تناسبك بالظبط.</p>
+<a class="btn" href="/form" style="font-size:18px;padding:13px 34px" data-k="intake.cta">افتح الاستمارة</a>
 </div></div></section>
 
 <section id="faq" style="padding-top:0"><div class="w" style="max-width:720px">
-<h2 class="rv">أسئلة شائعة</h2><p class="sub rv"></p>
+<h2 class="rv" data-k="faq.title">أسئلة شائعة</h2><p class="sub rv" data-k="faq.sub"></p>
+<div id="faqList">
 <details class="rv"><summary>هل لازم أسيب أكلي المفضل؟</summary><p>لأ. الخطة بتتبني حوالين أكلك وعاداتك، مع تعديلات تدريجية.</p></details>
 <details class="rv"><summary>الاستمارة بتتبعت لمين؟</summary><p>بتوصل للدكتورة مباشرة، وبتتستخدم لتجهيز خطتك.</p></details>
 <details class="rv"><summary>الأدوات اللي فوق بتشخّص؟</summary><p>لأ، دي أدوات توعوية بسيطة ومش بديل عن الكشف والاستشارة.</p></details>
+</div>
 </div></section>
 
-<section id="rev" style="display:none;padding-top:0"><div class="w"><h2>آراء المرضى</h2><p class="sub">بإذن أصحابها.</p><div class="grid" id="rl"></div></div></section>
+<section id="rev" style="padding-top:0"><div class="w"><h2 data-k="reviews.title">آراء المرضى</h2><p class="sub" data-k="reviews.sub">بإذن أصحابها.</p><div class="grid" id="rl">
+<div class="card rv rvw"><p>الحمدلله حالاتي تحسنت جداً مع د/ علا، والنظام مرن ومبني على أكلي الحقيقي.</p><b>سارة م.</b></div>
+<div class="card rv rvw"><p>تمارين العلاج الطبيعي مع الدكتورة ساعدتني في ظهور الكتف والظهر بوقتي.</p><b>أحمد ت.</b></div>
+<div class="card rv rvw"><p>السكري ما عاد يسيطر عليّ بفضل الخطة اللي وضعتها لي د/ علا.</p><b>منة الله ع.</b></div>
+</div></div></section>
 
 <section id="contact" style="padding-top:0"><div class="w" style="max-width:720px"><div class="card rv" style="text-align:center;padding:32px 22px">
-<span class="ic">📞</span><h2>تواصل معانا</h2><p class="sub">للحجز والاستفسار</p>
-<a href="tel:+201110912456" class="big" style="display:block;direction:ltr">01110912456</a>
-<div id="loc" class="note" style="margin-top:10px;font-size:15px"></div>
+<span class="ic">📞</span><h2 data-k="contact.title">تواصل معانا</h2><p class="sub" data-k="contact.sub">للحجز والاستفسار</p>
+<a href="tel:+201110912456" class="big" data-tel data-k="contact.phone" style="display:block;direction:ltr">01110912456</a>
+<div id="loc" class="note" style="margin-top:10px;font-size:15px">
+<div>📍 <span data-k="contact.address">مصر، القاهرة، التجمع الخامس، الحي الخامس، بجوار البنوك</span></div>
+<div>🕒 <span data-k="contact.hours">السبت إلى الخميس من 12 مساءً إلى 8 مساءً، الجمعة إجازة</span></div>
+<div id="locMap" hidden><a id="locMapA" href="#" target="_blank" rel="noopener" style="color:var(--g);font-weight:600" data-k="contact.maptext">افتح الموقع على الخريطة</a></div>
+</div>
 <div class="pills" style="justify-content:center;align-items:center;margin-top:18px">
-<a class="btn" href="tel:+201110912456">اتصل الآن</a>
-<a class="btn" href="https://wa.me/201110912456" target="_blank" rel="noopener" style="background:#25d366;border-color:#25d366">واتساب</a>
-<a class="soc" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+<a class="btn" href="tel:+201110912456" data-tel data-k="contact.call">اتصل الآن</a>
+<a class="btn" data-wa href="https://wa.me/201110912456" target="_blank" rel="noopener" style="background:#25d366;border-color:#25d366" data-k="contact.wa">واتساب</a>
+<a class="soc" id="ctFb" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
 </div></div></div></section>
 
-<footer>© Life Style Not Diet Style · د/ علا خالد<br><a href="tel:+201110912456" style="direction:ltr;display:inline-block">01110912456</a><br>المحتوى توعوي ولا يغني عن استشارة الطبيب<br><a href="/privacy" style="text-decoration:underline">سياسة الخصوصية</a></footer>
-<a class="wa" id="wa" href="#">واتساب</a>
+<footer><div data-k="footer.copy">© Life Style Not Diet Style · د/ علا خالد</div><a href="tel:+201110912456" data-tel data-k="contact.phone" style="direction:ltr;display:inline-block">01110912456</a><div data-k="footer.note">المحتوى توعوي ولا يغني عن استشارة الطبيب</div><a href="/privacy" style="text-decoration:underline">سياسة الخصوصية</a></footer>
+<a class="wa" id="wa" data-wa href="https://wa.me/201110912456" style="display:block">واتساب</a>
 
 <script>
-	// ===== إعدادات تقدر تعدّلها (سيب الفاضي فاضي وهيتخفي) =====
-	const CFG={
-	  photo:"",
-	  address:"مصر، القاهرة، التجمع الخامس، الحي الخامس، بجوار البنوك",
-	  hours:"السبت إلى الخميس من 12 مساءً إلى 8 مساءً، الجمعة إجازة",
-	  map:"",
-	  reviews:[
-	    {name:"سارة م.",text:"الحمدلله حالاتي تحسنت جداً مع د/ علا، والنظام مرن ومبني على أكلي الحقيقي."},
-	    {name:"أحمد ت.",text:"تمارين العلاج الطبيعي مع الدكتورة ساعدتني في ظهور الكتف والظهر بوقتي."},
-	    {name:"منة الله ع.",text:"السكري ما عاد يسيطر عليّ بفضل الخطة اللي وضعتها لي د/ علا."}
-	  ]
-	};
-	const WA="201110912456";
-	const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-	if(WA){const a=$("#wa");a.href="https://wa.me/"+WA;a.style.display="block"}
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 
-	/* ظهور تدريجي */
-	const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
-	$$(".rv").forEach(e=>io.observe(e));
+/* ظهور تدريجي */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+const reveal=el=>io.observe(el);
+$$(".rv").forEach(reveal);
 
-	/* حاسبة BMI والمياه */
-	function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.033;
-	$("#bhv").textContent=h;$("#bwv").textContent=w;$("#bv").textContent=b.toFixed(1);
-	$("#bc").textContent=b<18.5?"أقل من الطبيعي":b<25?"وزن صحي 👍":b<30?"زيادة وزن":"سمنة";
-	$("#mk").style.left=Math.min(97,Math.max(0,(b-15)/25*100))+"%";
-	$("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
-	$("#bh").oninput=$("#bw").oninput=calc;calc();
+/* حاسبة BMI والمياه */
+function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.033;
+$("#bhv").textContent=h;$("#bwv").textContent=w;$("#bv").textContent=b.toFixed(1);
+$("#bc").textContent=b<18.5?"أقل من الطبيعي":b<25?"وزن صحي 👍":b<30?"زيادة وزن":"سمنة";
+$("#mk").style.left=Math.min(97,Math.max(0,(b-15)/25*100))+"%";
+$("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
+$("#bh").oninput=$("#bw").oninput=calc;calc();
 
-	/* عادات */
-	["نمت 7 ساعات أو أكتر","شربت مياه كفاية","مشيت 30 دقيقة","أكلت خضار وفاكهة","تجنبت المشروبات المحلاة","قللت الموبايل قبل النوم"].forEach(t=>{
-	const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;
-	b.onclick=()=>{b.classList.toggle("on");const p=Math.round($$("#hbs .on").length/6*100);
-	$("#ring").style.setProperty("--p",p);$("#rv").textContent=p+"%";
-	$("#hm").textContent=p>=80?"ممتاز! كمّل على كده 👏":p>=50?"كويس، زوّد عادة واحدة بكرة":"ابدأ بعادة واحدة صغيرة"};
-	$("#hbs").append(b)});
+/* عادات (الأزرار نفسها ممكن تتعدل من لوحة التحكم) */
+function habitsReset(){$("#ring").style.setProperty("--p",0);$("#rv").textContent="0%";$("#hm").textContent="ابدأ بعادة واحدة صغيرة"}
+$("#hbs").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");
+ const total=$$("#hbs .chip").length||1,p=Math.round($$("#hbs .on").length/total*100);
+ $("#ring").style.setProperty("--p",p);$("#rv").textContent=p+"%";
+ $("#hm").textContent=p>=80?"ممتاز! كمّل على كده 👏":p>=50?"كويس، زوّد عادة واحدة بكرة":"ابدأ بعادة واحدة صغيرة"};
 
-	/* تنفس */
-	let br=0;const ph=[["شهيق",4,1.3],["حبس",4,1.3],["زفير",6,.8]];
-	function step(i){if(!br)return;const[p,s,k]=ph[i%3],c=$("#bcv");c.style.transitionDuration=s+"s";c.style.transform="scale("+k+")";c.textContent=p;setTimeout(()=>step(i+1),s*1000)}
-	$("#bgo").onclick=function(){br=!br;this.textContent=br?"إيقاف":"ابدأ";if(br)step(0);else{const c=$("#bcv");c.style.transform="scale(.8)";c.textContent="جاهز"}};
+/* تنفس */
+let br=0;const ph=[["شهيق",4,1.3],["حبس",4,1.3],["زفير",6,.8]];
+function step(i){if(!br)return;const[p,s,k]=ph[i%3],c=$("#bcv");c.style.transitionDuration=s+"s";c.style.transform="scale("+k+")";c.textContent=p;setTimeout(()=>step(i+1),s*1000)}
+$("#bgo").onclick=function(){br=!br;this.textContent=br?"إيقاف":"ابدأ";if(br)step(0);else{const c=$("#bcv");c.style.transform="scale(.8)";c.textContent="جاهز"}};
 
-	/* صح ولا غلط */
-	[["الدايت القاسي أسرع وأحسن؟","النزول السريع غالبًا مياه وعضل، والوزن بيرجع. التغيير التدريجي بيثبت أكتر."],
-	["الأكل بعد الساعة 8 بيتحول دهون؟","المهم إجمالي اليوم وجودة الأكل، مش الساعة لوحدها."],
-	["المشي مالوش لازمة من غير جيم؟","المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم."],
-	["الكربوهيدرات عدوّك؟","المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن."]].forEach(([q,a])=>{
-	const d=document.createElement("button");d.type="button";d.className="fl rv";d.innerHTML='<div class="fi"><div class="fs f">'+q+'</div><div class="fs b">'+a+'</div></div>';
-	d.onclick=()=>d.classList.toggle("on");$("#myths").append(d);io.observe(d)});
+/* صح ولا غلط: قلب الكارت بالضغط أو بالكيبورد */
+const flip=el=>{const on=el.classList.toggle("on");el.setAttribute("aria-pressed",on)};
+$("#myths").onclick=e=>{const c=e.target.closest(".fl");if(c)flip(c)};
+$("#myths").onkeydown=e=>{if(e.key!=="Enter"&&e.key!==" ")return;const c=e.target.closest(".fl");if(c){e.preventDefault();flip(c)}};
 
+/* ===== تطبيق محتوى لوحة التحكم ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeHtml=s=>esc(s).replace(/&lt;(\/?)em&gt;/gi,"<$1em>");   // مسموح <em> بس
+const HEX=/^#[0-9a-f]{6}$/i, URLOK=/^https:\/\//i, IMGOK=/^(https:\/\/|data:image\/(png|jpe?g|webp);base64,)/i;
+const parseList=s=>{try{const a=JSON.parse(s);return Array.isArray(a)?a:null}catch(e){return null}};
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 
-	(function(){
-	 if(CFG.photo){const i=new Image();i.src=CFG.photo;i.alt="د/ علا خالد";i.className="dp";$("#ab").append(i)}
-	 const L=$("#loc");
-	 if(CFG.address)L.append("📍 "+CFG.address,document.createElement("br"));
-	 if(CFG.hours)L.append("🕒 "+CFG.hours,document.createElement("br"));
-	 if(CFG.map){const a=document.createElement("a");a.href=CFG.map;a.target="_blank";a.rel="noopener";a.textContent="افتح الموقع على الخريطة";a.style.cssText="color:var(--g);font-weight:600";L.append(a)}
-	 if(CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(r=>{const d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d)})}
-	})();
+function telHref(p){const d=String(p).replace(/\D/g,"");if(!d)return"";return String(p).trim().startsWith("+")?"+"+d:d.startsWith("0")?"+20"+d.slice(1):"+"+d}
+function applyContact(phone){
+ const t=telHref(phone);if(!t)return;
+ $$("a[data-tel]").forEach(a=>a.href="tel:"+t);
+ $$("a[data-wa]").forEach(a=>a.href="https://wa.me/"+t.slice(1));
+}
+function fill(box,items,make){box.replaceChildren();items.forEach(i=>{const n=make(i);box.append(n);reveal(n)})}
 
-	/* جلب كل الإعدادات من لوحة التحكم وتطبيقها على الموقع */
-	fetch("/api/settings")
-	  .then(function(r){return r.json()})
-	  .then(function(settings){
-	    if(!settings || !settings.length) return;
-	    var S = {};
-	    settings.forEach(function(s){ S[s.key] = s.value; });
+function applySettings(S){
+ const root=document.documentElement.style;
+ [["primary","--g"],["secondary","--g2"],["bg","--bg"],["surface","--surface"],["ink","--ink"],["muted","--m"]].forEach(([k,v])=>{
+  if(HEX.test(S["theme."+k]||""))root.setProperty(v,S["theme."+k])});
 
-	    // ألوان
-	    var root = document.documentElement.style;
-	    if(S["theme.primary"]){ root.setProperty("--g", S["theme.primary"]); root.setProperty("--g-hover", S["theme.primary"]); }
-	    if(S["theme.secondary"]) root.setProperty("--g2", S["theme.secondary"]);
-	    if(S["theme.bg"]) root.setProperty("--bg", S["theme.bg"]);
-	    if(S["theme.surface"]) root.setProperty("--surface", S["theme.surface"]);
-	    if(S["theme.ink"]) root.setProperty("--ink", S["theme.ink"]);
-	    if(S["theme.muted"]) root.setProperty("--m", S["theme.muted"]);
+ $$("[data-k]").forEach(n=>{const v=S[n.dataset.k];if(v==null||v==="")return;
+  if(n.hasAttribute("data-html"))n.innerHTML=safeHtml(v);else n.textContent=v});
 
-	    // هيرو
-	    if(S["hero.badge"]) $("#heroBadge").textContent = S["hero.badge"];
-	    if(S["hero.title"]) $("#heroTitle").innerHTML = S["hero.title"];
-	    if(S["hero.description"]) $("#heroDesc").textContent = S["hero.description"];
-	    if(S["hero.cta"]) $("#heroCta").textContent = S["hero.cta"];
-	    if(S["hero.cta2"]) $("#heroCta2").textContent = S["hero.cta2"];
-	    if(S["contact.facebook"]){ $("#navFb").href = S["contact.facebook"]; }
+ if(S["contact.phone"])applyContact(S["contact.phone"]);
+ if(URLOK.test(S["contact.facebook"]||""))["#navFb","#ctFb"].forEach(s=>$(s).href=S["contact.facebook"]);
+ if(URLOK.test(S["contact.map"]||"")){$("#locMapA").href=S["contact.map"];$("#locMap").hidden=false}
 
-	    // قسم عن الدكتورة
-	    if(S["about.title"]) $("#aboutTitle").textContent = S["about.title"];
-	    if(S["about.subtitle"]) $("#aboutSubtitle").textContent = S["about.subtitle"];
-	    ["card1","card2","card3","card4"].forEach(function(c){
-	      var n = c.slice(4);
-	      if(S["about."+c+".title"]) { var h = document.querySelector('#aboutCards h3[data-c="'+n+'"]'); if(h) h.textContent = S["about."+c+".title"]; }
-	      if(S["about."+c+".text"])  { var p = document.querySelector('#aboutCards p[data-c="'+n+'"]');  if(p) p.textContent = S["about."+c+".text"]; }
-	    });
+ if(IMGOK.test(S.photo||"")){const i=new Image();i.src=S.photo;i.alt="د/ علا خالد";i.className="dp";$("#ab").replaceChildren(i)}
 
-	    // أقسام show/hide
-	    ["about","tools","intake","faq","contact"].forEach(function(s){
-	      var el = document.getElementById(s);
-	      if(el) el.style.display = S["sections."+s] === "hide" ? "none" : "";
-	    });
+ // نسخة قديمة: عناوين/نصوص بطاقات "عن الدكتورة" المنفصلة
+ if(!S["about.cards"])[1,2,3,4].forEach(n=>{
+  const t=S["about.card"+n+".title"],x=S["about.card"+n+".text"];
+  const h=$('#aboutCards h3[data-c="'+n+'"]'),p=$('#aboutCards p[data-c="'+n+'"]');
+  if(t&&h)h.textContent=t;if(x&&p)p.textContent=x});
 
-	    // عيادة ومحتوى
-	    if(S["contact.address"]) CFG.address = S["contact.address"];
-	    if(S["contact.hours"]) CFG.hours = S["contact.hours"];
-	    if(S["contact.phone"]) CFG.phone = S["contact.phone"];
-	    if(S["photo"]) CFG.photo = S["photo"];
-	    if(S["reviews"]) { try { CFG.reviews = JSON.parse(S["reviews"]); } catch(e) {} }
+ let L;
+ if(L=parseList(S["about.cards"]))fill($("#aboutCards"),L,c=>{const d=el("div","card rv");d.append(el("span","ic",c.icon||""),el("h3",0,c.title||""),el("p",0,c.text||""));return d});
+ if(L=parseList(S.myths))fill($("#myths"),L,m=>{const d=el("div","fl rv"),i=el("div","fi");d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-pressed","false");
+  i.append(el("div","fs f",m.q||""),el("div","fs b",m.a||""));d.append(i);return d});
+ if(L=parseList(S.faqs))fill($("#faqList"),L,f=>{const d=el("details","rv");d.append(el("summary",0,f.q||""),el("p",0,f.a||""));return d});
+ if(L=parseList(S.reviews)){fill($("#rl"),L,r=>{const d=el("div","card rv rvw");d.append(el("p",0,r.text||""),el("b",0,r.name||""));return d});
+  if(!L.length)S["sections.reviews"]="hide"}
+ if(L=parseList(S.habits)){fill($("#hbs"),L,h=>{const b=el("button","chip",h.t||"");b.type="button";return b});habitsReset()}
 
-	    // إعادة تطبيق عيادة + آراء
-	    if(CFG.photo && !$("#ab img").length){var im=new Image();im.src=CFG.photo;im.alt="د/ علا خالد";im.className="dp";$("#ab").append(im);}
-	    var L=$("#loc");
-	    if(CFG.address && !L.innerHTML.includes("📍")){L.append("📍 "+CFG.address,document.createElement("br"));}
-	    if(CFG.hours && !L.innerHTML.includes("🕒")){L.append("🕒 "+CFG.hours,document.createElement("br"));}
-	    if(CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(function(r){var d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d);});}
-	  })
-	  .catch(function(){});
+ ["about","tools","intake","faq","rev","contact"].forEach(s=>{
+  const n=document.getElementById(s),k=s==="rev"?"reviews":s;
+  if(n)n.style.display=S["sections."+k]==="hide"?"none":""});
+}
 
-	/* إشعار منبثق */
-	function showToast(text,kind){
-	 var t=document.createElement("div");t.className="toast "+(kind||"");t.textContent=text;document.body.append(t);
-	 setTimeout(function(){t.classList.add("show");},20);
-	 setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},300);},2600);
-	}
+fetch("/api/settings",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(list=>{
+ if(!Array.isArray(list)||!list.length)return;
+ const S={};list.forEach(s=>S[s.key]=s.value);applySettings(S)}).catch(()=>{});
 
-	/* زر العودة للأعلى */
-	const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.innerHTML="↑";document.body.append(btt);
-	window.addEventListener("scroll",function(){btt.classList.toggle("show",window.scrollY>400);});
-	btt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+/* زر العودة للأعلى */
+const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.setAttribute("aria-label","العودة للأعلى");btt.innerHTML="↑";document.body.append(btt);
+window.addEventListener("scroll",()=>btt.classList.toggle("show",window.scrollY>400));
+btt.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 </script>
 </body>
 </html>

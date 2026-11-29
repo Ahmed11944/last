@@ -24,107 +24,432 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0f766e;--g2:#2dd4bf;--bg:#f4faf8;--ink:#12302c;--m:#5b716c;--r:20px}
+:root{
+  --g:#0f766e;
+  --g2:#2dd4bf;
+  --g-hover:#115e59;
+  --accent:#fde68a;
+  --bg:#f4faf8;
+  --surface:#ffffff;
+  --ink:#12302c;
+  --m:#5b716c;
+  --line:#e4efec;
+  --r:20px;
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  --transition:transform 160ms var(--ease-out), opacity 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+/* Base */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.7 Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{font:16px/1.75 Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .w{max-width:1040px;margin:auto;padding:0 18px}
-nav{position:sticky;top:0;z-index:9;background:#fffffff0;backdrop-filter:blur(10px);border-bottom:1px solid #e1ece9}
-nav .w{display:flex;align-items:center;gap:16px;height:60px}
-.logo{font-weight:800;color:var(--g)}
-nav .l{color:var(--m);font-size:14px}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:50;background:#fffffff0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-weight:800;color:var(--g);font-size:1.125rem;letter-spacing:-0.02em}
+nav .l{color:var(--m);font-size:14px;font-weight:600}
 .sp{margin-inline-start:auto}
-.btn{background:var(--g);color:#fff;border:2px solid var(--g);border-radius:999px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer;transition:.2s;display:inline-block}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0f766e44}
-.btn.o{background:transparent;color:#fff;border-color:#fff}
-.hero{background:linear-gradient(135deg,#0f766e,#14b8a6 60%,#99f6e4);color:#fff;padding:72px 0 96px;text-align:center;position:relative;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff1c;animation:fl 9s ease-in-out infinite}
-.hero:before{width:320px;height:320px;top:-90px;right:-60px}
-.hero:after{width:220px;height:220px;bottom:-70px;left:8%;animation-delay:-4s}
-@keyframes fl{50%{transform:translateY(24px) scale(1.08)}}
-.bdg{display:inline-block;background:#ffffff2b;padding:4px 16px;border-radius:99px;font-size:14px;margin-bottom:14px}
-.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.15;font-weight:800;direction:ltr}
-.hero h1 em{font-style:normal;color:#fde68a}
-.hero p{max-width:560px;margin:16px auto 26px;font-size:18px;opacity:.95}
+
+/* Buttons (Emil: scale on press, exact transition props, ease-out) */
+.btn{
+  background:var(--g);
+  color:#fff;
+  border:2px solid var(--g);
+  border-radius:999px;
+  padding:10px 22px;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+  transition:var(--transition);
+  display:inline-block;
+  text-decoration:none;
+}
+.btn:hover{
+  background:var(--g-hover);
+  border-color:var(--g-hover);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px #0f766e44;
+}
+.btn:active{
+  transform:scale(0.97);
+}
+.btn.o{
+  background:transparent;
+  color:#fff;
+  border-color:#fff;
+}
+.btn.o:hover{
+  background:#ffffff1a;
+  border-color:#ffffff;
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#0f766e,#14b8a6 55%,#6ee7b7 100%);
+  color:#fff;
+  padding:80px 0 104px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:#ffffff1c;
+  animation:fl 10s var(--ease-in-out) infinite;
+}
+.hero:before{
+  width:360px;
+  height:360px;
+  top:-100px;
+  right:-80px;
+}
+.hero:after{
+  width:260px;
+  height:260px;
+  bottom:-80px;
+  left:10%;
+  animation-delay:-5s;
+}
+@keyframes fl{
+  50%{transform:translateY(26px) scale(1.1)}
+}
+.bdg{
+  display:inline-block;
+  background:#ffffff2b;
+  padding:5px 18px;
+  border-radius:99px;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:16px;
+  border:1px solid #ffffff40;
+  backdrop-filter:blur(6px);
+}
+.hero h1{
+  font-size:clamp(36px,8vw,72px);
+  line-height:1.1;
+  font-weight:800;
+  direction:ltr;
+  margin-bottom:18px;
+  opacity:0;
+  transform:translateY(12px);
+  animation:heroEntry 700ms var(--ease-out) forwards;
+}
+@keyframes heroEntry{
+  to{opacity:1;transform:none}
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{
+  max-width:560px;
+  margin:0 auto 28px;
+  font-size:18px;
+  opacity:.95;
+  line-height:1.6;
+}
 .hero .btn+.btn{margin-inline-start:10px}
 .hero .btn:first-of-type{background:#fff;color:var(--g);border-color:#fff}
-section{padding:54px 0}
-h2{font-size:28px;font-weight:800;margin-bottom:4px;scroll-margin-top:80px}
-.sub{color:var(--m);margin-bottom:22px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 6px 24px #0f766e14;border:1px solid #e4efec}
-.card h3{margin-bottom:8px}
-.ic{font-size:32px;display:block;margin-bottom:6px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.pill{background:#e6f6f2;color:var(--g);padding:4px 14px;border-radius:99px;font-weight:600;font-size:14px;display:inline-block}
-.rv{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+.hero .btn:first-of-type:hover{background:#fff;color:var(--g-hover);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+
+/* Sections */
+section{padding:60px 0}
+h2{
+  font-size:30px;
+  font-weight:800;
+  margin-bottom:6px;
+  scroll-margin-top:96px;
+  letter-spacing:-0.02em;
+}
+.sub{color:var(--m);margin-bottom:26px;font-size:16px}
+
+/* Cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  background:var(--surface);
+  border-radius:var(--r);
+  padding:24px;
+  border:1px solid var(--line);
+  box-shadow:0 4px 16px #0f766e0c;
+  transition:var(--transition);
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px #0f766e18;
+  border-color:#cfe3de;
+}
+.card h3{margin-bottom:10px;font-size:1.15rem;font-weight:800}
+.ic{font-size:34px;display:block;margin-bottom:8px}
+
+/* Reveal animation */
+.rv{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+}
 .rv.in{opacity:1;transform:none}
+.rv.stagger-1{transition-delay:60ms}
+.rv.stagger-2{transition-delay:120ms}
+.rv.stagger-3{transition-delay:180ms}
+.rv.stagger-4{transition-delay:240ms}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1!important;transform:none!important;transition:none!important}
+  .hero h1{animation:none!important;opacity:1!important;transform:none!important}
+}
 @media(max-width:640px){.rv{opacity:1!important;transform:none!important}}
+
+/* Pills */
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{
+  background:#e6f6f2;
+  color:var(--g);
+  padding:5px 16px;
+  border-radius:99px;
+  font-weight:700;
+  font-size:14px;
+  display:inline-block;
+}
+
+/* BMI & water tools */
 input[type=range]{width:100%;accent-color:var(--g)}
-.big{font-size:40px;font-weight:800;color:var(--g);line-height:1.2}
-.bar{height:12px;border-radius:9px;direction:ltr;position:relative;margin:18px 0 8px;background:linear-gradient(90deg,#60a5fa 0 14%,#34d399 14% 40%,#fbbf24 40% 60%,#f87171 60%)}
-.mk{position:absolute;top:-5px;width:6px;height:22px;background:var(--ink);border-radius:4px;transition:left .4s}
-.wt{display:flex;gap:16px;align-items:center;margin-top:14px}
+.big{font-size:44px;font-weight:800;color:var(--g);line-height:1.2}
+.bar{height:12px;border-radius:9px;direction:ltr;position:relative;margin:18px 0 8px;background:#e3eeeb}
+.bar-fill{
+  position:absolute;
+  top:0;left:0;bottom:0;
+  background:linear-gradient(90deg,#60a5fa 0 14%,#34d399 14% 40%,#fbbf24 40% 60%,#f87171 60%);
+  border-radius:9px;
+  width:50%;
+  transition:width 400ms var(--ease-out);
+}
+.mk{position:absolute;top:-6px;width:8px;height:24px;background:var(--ink);border-radius:6px;transition:left 400ms var(--ease-out)}
+.wt{display:flex;gap:16px;align-items:center;margin-top:16px}
 .gl{width:60px;height:96px;border:3px solid var(--g);border-radius:6px 6px 18px 18px;overflow:hidden;position:relative;flex:none}
-.gl i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#7dd3fc,#38bdf8);transition:height .8s}
+.gl i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#7dd3fc,#38bdf8);transition:height .6s var(--ease-out)}
 .note{font-size:13px;color:var(--m);margin-top:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:2px solid #d5e5e1;background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;transition:.2s;color:var(--ink)}
+.chip{
+  border:2px solid #d5e5e1;
+  background:#fff;
+  border-radius:999px;
+  padding:8px 18px;
+  cursor:pointer;
+  font:inherit;
+  transition:var(--transition);
+  color:var(--ink);
+  font-weight:600;
+}
 .chip:hover{border-color:var(--g)}
-.chip.on{background:var(--g);border-color:var(--g);color:#fff}
-.ring{--p:0;width:130px;height:130px;border-radius:50%;margin:16px auto 8px;background:conic-gradient(var(--g) calc(var(--p)*1%),#e3eeeb 0);display:grid;place-items:center;transition:.4s}
-.ring b{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px}
-.bc{width:130px;height:130px;border-radius:50%;margin:16px auto;background:radial-gradient(circle,#99f6e4,#14b8a6);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;transform:scale(.8);transition:transform 4s ease-in-out}
-.fl{perspective:900px;height:190px;cursor:pointer}
-.fi{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.chip.on{
+  background:var(--g);
+  border-color:var(--g);
+  color:#fff;
+  box-shadow:0 4px 12px #0f766e33;
+}
+.ring{
+  --p:0;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  margin:16px auto 8px;
+  background:conic-gradient(var(--g) calc(var(--p)*1deg),#e3eeeb 0);
+  display:grid;
+  place-items:center;
+  transition:background 400ms var(--ease-out);
+}
+.ring b{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--ink)}
+.bc{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  margin:16px auto;
+  background:radial-gradient(circle,#99f6e4,#14b8a6);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:800;
+  font-size:20px;
+  transform:scale(.8);
+  transition:transform 300ms var(--ease-out);
+}
+
+/* Myth flip cards */
+.fl{perspective:1000px;height:200px;cursor:pointer}
+.fi{position:relative;height:100%;transition:transform 500ms var(--ease-out);transform-style:preserve-3d}
 .fl.on .fi{transform:rotateY(180deg)}
-.fs{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:18px;display:grid;place-items:center;text-align:center;font-weight:600}
+.fs{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:var(--r);
+  padding:18px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font-weight:600;
+  line-height:1.5;
+}
 .fs.f{background:#fff7e6;border:1px solid #fde3a7}
 .fs.b{background:var(--g);color:#fff;transform:rotateY(180deg);font-weight:400;font-size:14.5px}
-details{background:#fff;border:1px solid #e4efec;border-radius:14px;padding:14px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}
+
+/* FAQ details */
+details{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 18px;
+  margin-bottom:10px;
+  transition:var(--transition);
+}
+details:hover{border-color:#b9d7d2}
+summary{cursor:pointer;font-weight:700;color:var(--g);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▼";float:right;font-size:12px;color:var(--m)}
+details[open] summary::after{content:"▲"}
 details p{color:var(--m);margin-top:8px}
-.dp{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 24px #0f766e33;margin-bottom:18px}
+
+/* Doctor photo */
+.dp{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #fff;
+  box-shadow:0 8px 28px #0f766e26;
+  margin-bottom:16px;
+  transition:var(--transition);
+}
+.dp:hover{transform:scale(1.03)}
 #ab{text-align:center}
-.soc{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;transition:.2s}
-.soc:hover{transform:translateY(-3px);box-shadow:0 8px 18px #1877f255}
+
+/* Social links */
+.soc{
+  display:inline-grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#1877f2;
+  color:#fff;
+  transition:var(--transition);
+}
+.soc:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 8px 18px #1877f255;
+}
 .soc.s{width:36px;height:36px}.soc.s svg{width:18px;height:18px}
-footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;font-size:14px}
-.btt{position:fixed;bottom:18px;right:18px;background:var(--g);color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 20px #0003;opacity:0;transform:translateY(100px);transition:opacity .3s,transform .3s;z-index:50;cursor:pointer;border:none}
+
+/* Footer */
+footer{
+  background:var(--ink);
+  color:#cfe3de;
+  text-align:center;
+  padding:32px 18px;
+  font-size:14px;
+  border-top:1px solid #1f3d37;
+}
+
+/* Back to top */
+.btt{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  background:var(--g);
+  color:#fff;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  box-shadow:0 6px 20px #0003;
+  opacity:0;
+  transform:translateY(120px);
+  transition:opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+  z-index:50;
+  cursor:pointer;
+  border:none;
+}
 .btt.show{opacity:1;transform:translateY(0)}
-.wa{position:fixed;bottom:18px;left:18px;background:#25d366;color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;box-shadow:0 6px 20px #0003;display:none}
-@media(max-width:640px){nav .l{display:none} .hero{padding:56px 0 72px} section{padding:40px 0} .w{padding:0 14px} .card{padding:18px} .grid{grid-template-columns:1fr} .bc{width:110px;height:110px;font-size:18px} .ring{width:110px;height:110px} .big{font-size:32px} .top{padding:12px 14px} .w{max-width:100%}}
-@media(max-width:640px){nav .l{display:none} .hero{padding:56px 0 72px} section{padding:40px 0} .w{padding:0 14px} .card{padding:18px} .grid{grid-template-columns:1fr} .bc{width:110px;height:110px;font-size:18px} .ring{width:110px;height:110px} .big{font-size:32px} .top{padding:12px 14px} .w{max-width:100%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 6px 24px #0004;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:50}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.btt:active{transform:scale(0.92)}
+
+/* WhatsApp float */
+.wa{
+  position:fixed;
+  bottom:18px;
+  left:18px;
+  background:#25d366;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:99px;
+  font-weight:700;
+  box-shadow:0 6px 20px #0003;
+  display:none;
+  transition:var(--transition);
+}
+.wa:hover{transform:translateY(-3px);box-shadow:0 8px 22px #25d36655}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:90px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--ink);
+  color:#fff;
+  padding:12px 20px;
+  border-radius:999px;
+  font-size:15px;
+  box-shadow:0 6px 24px #0004;
+  opacity:0;
+  transition:opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+  pointer-events:none;
+  z-index:50;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.ok{background:#15803d}
 .toast.bad{background:#b91c1c}
+
+/* Focus */
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+
+/* Responsive */
+@media(max-width:640px){
+  nav .l{display:none}
+  .hero{padding:60px 0 80px}
+  section{padding:44px 0}
+  .w{padding:0 14px}
+  .card{padding:20px}
+  .grid{grid-template-columns:1fr}
+  .bc{width:110px;height:110px;font-size:18px}
+  .ring{width:110px;height:110px}
+  .big{font-size:34px}
+  .w{max-width:100%}
+}
 </style>
 </head>
 <body>
-<nav><div class="w"><a class="logo" href="#">Life Style Not Diet Style</a><a class="l sp" href="#about">عن الدكتورة</a><a class="l" href="#tools">الأدوات</a><a class="l" href="#faq">أسئلة</a><a class="soc s" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" href="/form">ابعت بياناتك</a></div></nav>
+<nav><div class="w"><a class="logo" href="#">Life Style Not Diet Style</a><a class="l sp" href="#about">عن الدكتورة</a><a class="l" href="#tools">الأدوات</a><a class="l" href="#faq">أسئلة</a><a class="soc s" id="navFb" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" id="navCta" href="/form">ابعت بياناتك</a></div></nav>
 
 <header class="hero"><div class="w">
-<span class="bdg">عيادة د/ علا خالد</span>
-<h1>Life Style <em>Not</em> Diet Style</h1>
-<p>مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
-<a class="btn" href="/form">ابدأ بالاستمارة</a><a class="btn o" href="#tools">جرّب الأدوات التفاعلية</a>
+<span class="bdg" id="heroBadge">عيادة د/ علا خالد</span>
+<h1 id="heroTitle">Life Style <em>Not</em> Diet Style</h1>
+<p id="heroDesc">مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
+<a class="btn" id="heroCta" href="/form">ابدأ بالاستمارة</a><a class="btn o" id="heroCta2" href="#tools">جرّب الأدوات التفاعلية</a>
 </div></header>
 
 <section id="about"><div class="w">
-<h2 class="rv">عن د/ علا خالد</h2>
-<p class="sub rv">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
+<h2 class="rv" id="aboutTitle">عن د/ علا خالد</h2>
+<p class="sub rv" id="aboutSubtitle">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
 <div id="ab"></div>
-<div class="grid">
-<div class="card rv"><span class="ic">🥗</span><h3>تغذية ونمط حياة</h3><p>خطة أكل مرنة بتناسب ظروفك، بدل جداول جامدة صعب تكمل عليها.</p></div>
-<div class="card rv"><span class="ic">🧘</span><h3>علاج طبيعي وتمارين</h3><p>حركة وتمارين وتنفس وراحة، عشان الجسم يتحسن من جواه.</p></div>
-<div class="card rv"><span class="ic">🩺</span><h3>الأمراض المزمنة</h3><p>مرافقة لحالات زي السكر والضغط والغدة والكوليسترول جنب علاج الطبيب.</p></div>
-<div class="card rv"><span class="ic">📈</span><h3>متابعة وتعديل</h3><p>بنتابع التقدم ونعدّل الخطة معاك خطوة بخطوة.</p></div>
+<div class="grid" id="aboutCards">
+<div class="card rv"><span class="ic">🥗</span><h3 data-c="1">تغذية ونمط حياة</h3><p data-c="1">خطة أكل مرنة بتناسب ظروفك، بدل جداول جامدة صعب تكمل عليها.</p></div>
+<div class="card rv"><span class="ic">🧘</span><h3 data-c="2">علاج طبيعي وتمارين</h3><p data-c="2">حركة وتمارين وتنفس وراحة، عشان الجسم يتحسن من جواه.</p></div>
+<div class="card rv"><span class="ic">🩺</span><h3 data-c="3">الأمراض المزمنة</h3><p data-c="3">مرافقة لحالات زي السكر والضغط والغدة والكوليسترول جنب علاج الطبيب.</p></div>
+<div class="card rv"><span class="ic">📈</span><h3 data-c="4">متابعة وتعديل</h3><p data-c="4">بنتابع التقدم ونعدّل الخطة معاك خطوة بخطوة.</p></div>
 </div></div></section>
-
 
 <section id="tools" style="background:#eaf6f2"><div class="w">
 <h2 class="rv">أدوات تفاعلية</h2>
@@ -181,97 +506,132 @@ footer{background:var(--ink);color:#cfe3de;text-align:center;padding:28px 18px;f
 <a class="wa" id="wa" href="#">واتساب</a>
 
 <script>
-// ===== إعدادات تقدر تعدّلها (سيب الفاضي فاضي وهيتخفي) =====
-const CFG={
-  photo:"",     // مسار صورة الدكتورة بعد ما ترفعها على GitHub، مثال: "/doctor.jpg"
-  address:"مصر، القاهرة، التجمع الخامس، الحي الخامس، بجوار البنوك", // عنوان العيادة
-  hours:"السبت إلى الخميس من 12 مساءً إلى 8 مساءً، الجمعة إجازة", // مواعيد العمل
-  map:"",       // رابط الموقع من Google Maps
-  reviews:[
-    {name:"سارة م.",text:"الحمدلله حالاتي تحسنت جداً مع د/ علا، والنظام مرن ومبني على أكلي الحقيقي."},
-    {name:"أحمد ت.",text:"تمارين العلاج الطبيعي مع الدكتورة ساعدتني في ظهور الكتف والظهر بوقتي."},
-    {name:"منة الله ع.",text:"السكري ما عاد يسيطر عليّ بفضل الخطة اللي وضعتها لي د/ علا."}
-  ]
-};
-const WA="201110912456"; // رقم الواتساب بصيغة دولية بدون +
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-if(WA){const a=$("#wa");a.href="https://wa.me/"+WA;a.style.display="block"}
+	// ===== إعدادات تقدر تعدّلها (سيب الفاضي فاضي وهيتخفي) =====
+	const CFG={
+	  photo:"",
+	  address:"مصر، القاهرة، التجمع الخامس، الحي الخامس، بجوار البنوك",
+	  hours:"السبت إلى الخميس من 12 مساءً إلى 8 مساءً، الجمعة إجازة",
+	  map:"",
+	  reviews:[
+	    {name:"سارة م.",text:"الحمدلله حالاتي تحسنت جداً مع د/ علا، والنظام مرن ومبني على أكلي الحقيقي."},
+	    {name:"أحمد ت.",text:"تمارين العلاج الطبيعي مع الدكتورة ساعدتني في ظهور الكتف والظهر بوقتي."},
+	    {name:"منة الله ع.",text:"السكري ما عاد يسيطر عليّ بفضل الخطة اللي وضعتها لي د/ علا."}
+	  ]
+	};
+	const WA="201110912456";
+	const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+	if(WA){const a=$("#wa");a.href="https://wa.me/"+WA;a.style.display="block"}
 
-/* ظهور تدريجي */
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
-$$(".rv").forEach(e=>io.observe(e));
+	/* ظهور تدريجي */
+	const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+	$$(".rv").forEach(e=>io.observe(e));
 
-/* حاسبة BMI والمياه */
-function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.033;
-$("#bhv").textContent=h;$("#bwv").textContent=w;$("#bv").textContent=b.toFixed(1);
-$("#bc").textContent=b<18.5?"أقل من الطبيعي":b<25?"وزن صحي 👍":b<30?"زيادة وزن":"سمنة";
-$("#mk").style.left=Math.min(97,Math.max(0,(b-15)/25*100))+"%";
-$("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
-$("#bh").oninput=$("#bw").oninput=calc;calc();
+	/* حاسبة BMI والمياه */
+	function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.033;
+	$("#bhv").textContent=h;$("#bwv").textContent=w;$("#bv").textContent=b.toFixed(1);
+	$("#bc").textContent=b<18.5?"أقل من الطبيعي":b<25?"وزن صحي 👍":b<30?"زيادة وزن":"سمنة";
+	$("#mk").style.left=Math.min(97,Math.max(0,(b-15)/25*100))+"%";
+	$("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
+	$("#bh").oninput=$("#bw").oninput=calc;calc();
 
-/* عادات */
-["نمت 7 ساعات أو أكتر","شربت مياه كفاية","مشيت 30 دقيقة","أكلت خضار وفاكهة","تجنبت المشروبات المحلاة","قللت الموبايل قبل النوم"].forEach(t=>{
-const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;
-b.onclick=()=>{b.classList.toggle("on");const p=Math.round($$("#hbs .on").length/6*100);
-$("#ring").style.setProperty("--p",p);$("#rv").textContent=p+"%";
-$("#hm").textContent=p>=80?"ممتاز! كمّل على كده 👏":p>=50?"كويس، زوّد عادة واحدة بكرة":"ابدأ بعادة واحدة صغيرة"};
-$("#hbs").append(b)});
+	/* عادات */
+	["نمت 7 ساعات أو أكتر","شربت مياه كفاية","مشيت 30 دقيقة","أكلت خضار وفاكهة","تجنبت المشروبات المحلاة","قللت الموبايل قبل النوم"].forEach(t=>{
+	const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;
+	b.onclick=()=>{b.classList.toggle("on");const p=Math.round($$("#hbs .on").length/6*100);
+	$("#ring").style.setProperty("--p",p);$("#rv").textContent=p+"%";
+	$("#hm").textContent=p>=80?"ممتاز! كمّل على كده 👏":p>=50?"كويس، زوّد عادة واحدة بكرة":"ابدأ بعادة واحدة صغيرة"};
+	$("#hbs").append(b)});
 
-/* تنفس */
-let br=0;const ph=[["شهيق",4,1.3],["حبس",4,1.3],["زفير",6,.8]];
-function step(i){if(!br)return;const[p,s,k]=ph[i%3],c=$("#bcv");c.style.transitionDuration=s+"s";c.style.transform="scale("+k+")";c.textContent=p;setTimeout(()=>step(i+1),s*1000)}
-$("#bgo").onclick=function(){br=!br;this.textContent=br?"إيقاف":"ابدأ";if(br)step(0);else{const c=$("#bcv");c.style.transform="scale(.8)";c.textContent="جاهز"}};
+	/* تنفس */
+	let br=0;const ph=[["شهيق",4,1.3],["حبس",4,1.3],["زفير",6,.8]];
+	function step(i){if(!br)return;const[p,s,k]=ph[i%3],c=$("#bcv");c.style.transitionDuration=s+"s";c.style.transform="scale("+k+")";c.textContent=p;setTimeout(()=>step(i+1),s*1000)}
+	$("#bgo").onclick=function(){br=!br;this.textContent=br?"إيقاف":"ابدأ";if(br)step(0);else{const c=$("#bcv");c.style.transform="scale(.8)";c.textContent="جاهز"}};
 
-/* صح ولا غلط */
-[["الدايت القاسي أسرع وأحسن؟","النزول السريع غالبًا مياه وعضل، والوزن بيرجع. التغيير التدريجي بيثبت أكتر."],
-["الأكل بعد الساعة 8 بيتحول دهون؟","المهم إجمالي اليوم وجودة الأكل، مش الساعة لوحدها."],
-["المشي مالوش لازمة من غير جيم؟","المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم."],
-["الكربوهيدرات عدوّك؟","المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن."]].forEach(([q,a])=>{
-const d=document.createElement("button");d.type="button";d.className="fl rv";d.innerHTML='<div class="fi"><div class="fs f">'+q+'</div><div class="fs b">'+a+'</div></div>';
-d.onclick=()=>d.classList.toggle("on");$("#myths").append(d);io.observe(d)});
+	/* صح ولا غلط */
+	[["الدايت القاسي أسرع وأحسن؟","النزول السريع غالبًا مياه وعضل، والوزن بيرجع. التغيير التدريجي بيثبت أكتر."],
+	["الأكل بعد الساعة 8 بيتحول دهون؟","المهم إجمالي اليوم وجودة الأكل، مش الساعة لوحدها."],
+	["المشي مالوش لازمة من غير جيم؟","المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم."],
+	["الكربوهيدرات عدوّك؟","المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن."]].forEach(([q,a])=>{
+	const d=document.createElement("button");d.type="button";d.className="fl rv";d.innerHTML='<div class="fi"><div class="fs f">'+q+'</div><div class="fs b">'+a+'</div></div>';
+	d.onclick=()=>d.classList.toggle("on");$("#myths").append(d);io.observe(d)});
 
 
-(function(){
- if(CFG.photo){const i=new Image();i.src=CFG.photo;i.alt="د/ علا خالد";i.className="dp";$("#ab").append(i)}
- const L=$("#loc");
- if(CFG.address)L.append("📍 "+CFG.address,document.createElement("br"));
- if(CFG.hours)L.append("🕒 "+CFG.hours,document.createElement("br"));
- if(CFG.map){const a=document.createElement("a");a.href=CFG.map;a.target="_blank";a.rel="noopener";a.textContent="افتح الموقع على الخريطة";a.style.cssText="color:var(--g);font-weight:600";L.append(a)}
- if(CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(r=>{const d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d)})}
-})();
+	(function(){
+	 if(CFG.photo){const i=new Image();i.src=CFG.photo;i.alt="د/ علا خالد";i.className="dp";$("#ab").append(i)}
+	 const L=$("#loc");
+	 if(CFG.address)L.append("📍 "+CFG.address,document.createElement("br"));
+	 if(CFG.hours)L.append("🕒 "+CFG.hours,document.createElement("br"));
+	 if(CFG.map){const a=document.createElement("a");a.href=CFG.map;a.target="_blank";a.rel="noopener";a.textContent="افتح الموقع على الخريطة";a.style.cssText="color:var(--g);font-weight:600";L.append(a)}
+	 if(CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(r=>{const d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d)})}
+	})();
 
-/* جلب إعدادات الموقع من السيرفر (يحدث CFG لو فيه بيانات محفوظة) */
-fetch("/api/settings").then(function(r){return r.json()}).then(function(settings){
-  if (!settings || !settings.length) return;
-  settings.forEach(function(s){
-    if (s.key === "photo") CFG.photo = s.value;
-    else if (s.key === "address") CFG.address = s.value;
-    else if (s.key === "hours") CFG.hours = s.value;
-    else if (s.key === "map") CFG.map = s.value;
-    else if (s.key === "reviews") {
-      try { CFG.reviews = JSON.parse(s.value); } catch(e) {}
-    }
-  });
-  // إعادة تطبيق الإعدادات الجديدة على الواجهة
-  if (CFG.photo && !$("#ab img").length){const i=new Image();i.src=CFG.photo;i.alt="د/ علا خالد";i.className="dp";$("#ab").append(i);}
-  var L=$("#loc");
-  if (CFG.address && !L.innerHTML.includes("📍")){L.append("📍 "+CFG.address,document.createElement("br"));}
-  if (CFG.hours && !L.innerHTML.includes("🕒")){L.append("🕒 "+CFG.hours,document.createElement("br"));}
-  if (CFG.map && !L.querySelector("a[href='"+CFG.map+"']")){const a=document.createElement("a");a.href=CFG.map;a.target="_blank";a.rel="noopener";a.textContent="افتح الموقع على الخريطة";a.style.cssText="color:var(--g);font-weight:600";L.append(a);}
-  if (CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(function(r){const d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d);});}
-}).catch(function(){/* لو API مش شغال، يستخدم CFG الافتراضي */});
+	/* جلب كل الإعدادات من لوحة التحكم وتطبيقها على الموقع */
+	fetch("/api/settings")
+	  .then(function(r){return r.json()})
+	  .then(function(settings){
+	    if(!settings || !settings.length) return;
+	    var S = {};
+	    settings.forEach(function(s){ S[s.key] = s.value; });
 
-/* إشعار منبثق */
-function showToast(text,kind){
- var t=document.createElement("div");t.className="toast "+(kind||"");t.textContent=text;document.body.append(t);
- setTimeout(function(){t.classList.add("show");},20);
- setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},300);},2600);
-}
+	    // ألوان
+	    var root = document.documentElement.style;
+	    if(S["theme.primary"]){ root.setProperty("--g", S["theme.primary"]); root.setProperty("--g-hover", S["theme.primary"]); }
+	    if(S["theme.secondary"]) root.setProperty("--g2", S["theme.secondary"]);
+	    if(S["theme.bg"]) root.setProperty("--bg", S["theme.bg"]);
+	    if(S["theme.surface"]) root.setProperty("--surface", S["theme.surface"]);
+	    if(S["theme.ink"]) root.setProperty("--ink", S["theme.ink"]);
+	    if(S["theme.muted"]) root.setProperty("--m", S["theme.muted"]);
 
-/* زر العودة للأعلى */
-const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.innerHTML="↑";document.body.append(btt);
-window.addEventListener("scroll",function(){btt.classList.toggle("show",window.scrollY>400);});
-btt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+	    // هيرو
+	    if(S["hero.badge"]) $("#heroBadge").textContent = S["hero.badge"];
+	    if(S["hero.title"]) $("#heroTitle").innerHTML = S["hero.title"];
+	    if(S["hero.description"]) $("#heroDesc").textContent = S["hero.description"];
+	    if(S["hero.cta"]) $("#heroCta").textContent = S["hero.cta"];
+	    if(S["hero.cta2"]) $("#heroCta2").textContent = S["hero.cta2"];
+	    if(S["contact.facebook"]){ $("#navFb").href = S["contact.facebook"]; }
+
+	    // قسم عن الدكتورة
+	    if(S["about.title"]) $("#aboutTitle").textContent = S["about.title"];
+	    if(S["about.subtitle"]) $("#aboutSubtitle").textContent = S["about.subtitle"];
+	    ["card1","card2","card3","card4"].forEach(function(c){
+	      var n = c.slice(4);
+	      if(S["about."+c+".title"]) { var h = document.querySelector('#aboutCards h3[data-c="'+n+'"]'); if(h) h.textContent = S["about."+c+".title"]; }
+	      if(S["about."+c+".text"])  { var p = document.querySelector('#aboutCards p[data-c="'+n+'"]');  if(p) p.textContent = S["about."+c+".text"]; }
+	    });
+
+	    // أقسام show/hide
+	    ["about","tools","intake","faq","contact"].forEach(function(s){
+	      var el = document.getElementById(s);
+	      if(el) el.style.display = S["sections."+s] === "hide" ? "none" : "";
+	    });
+
+	    // عيادة ومحتوى
+	    if(S["contact.address"]) CFG.address = S["contact.address"];
+	    if(S["contact.hours"]) CFG.hours = S["contact.hours"];
+	    if(S["contact.phone"]) CFG.phone = S["contact.phone"];
+	    if(S["photo"]) CFG.photo = S["photo"];
+	    if(S["reviews"]) { try { CFG.reviews = JSON.parse(S["reviews"]); } catch(e) {} }
+
+	    // إعادة تطبيق عيادة + آراء
+	    if(CFG.photo && !$("#ab img").length){var im=new Image();im.src=CFG.photo;im.alt="د/ علا خالد";im.className="dp";$("#ab").append(im);}
+	    var L=$("#loc");
+	    if(CFG.address && !L.innerHTML.includes("📍")){L.append("📍 "+CFG.address,document.createElement("br"));}
+	    if(CFG.hours && !L.innerHTML.includes("🕒")){L.append("🕒 "+CFG.hours,document.createElement("br"));}
+	    if(CFG.reviews.length){$("#rev").style.display="";CFG.reviews.forEach(function(r){var d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("b");d.className="card rv";p.textContent="“"+r.text+"”";b.textContent="— "+r.name;d.append(p,b);$("#rl").append(d);io.observe(d);});}
+	  })
+	  .catch(function(){});
+
+	/* إشعار منبثق */
+	function showToast(text,kind){
+	 var t=document.createElement("div");t.className="toast "+(kind||"");t.textContent=text;document.body.append(t);
+	 setTimeout(function(){t.classList.add("show");},20);
+	 setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},300);},2600);
+	}
+
+	/* زر العودة للأعلى */
+	const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.innerHTML="↑";document.body.append(btt);
+	window.addEventListener("scroll",function(){btt.classList.toggle("show",window.scrollY>400);});
+	btt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
 </script>
 </body>
 </html>

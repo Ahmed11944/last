@@ -6,55 +6,158 @@
 <title>استمارة بيانات المريض | د/ علا خالد</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-body { margin: 0; background: #f4faf8; color: #1b2b27; font-family: Cairo, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; }
-.w { max-width: 720px; margin: 0 auto; padding: 16px; }
-h1 { font-size: 1.4rem; margin: 8px 0 4px; }
-h2 { font-size: 1.05rem; margin: 0 0 10px; color: #0f766e; }
-p.s { color: #62736e; margin: 0 0 14px; }
-.c { background: #fff; border: 1px solid #d8e2de; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-label { display: block; font-size: 0.92rem; margin: 10px 0 4px; }
-input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d8e2de; border-radius: 8px; background: #f6f8f7; color: #1b2b27; font: inherit; }
-.g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.ck { display: flex; flex-wrap: wrap; gap: 8px; }
-.ck label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: 1px solid #d8e2de; border-radius: 20px; cursor: pointer; }
-.ck input { width: auto; }
-button { background: #0f766e; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
-button.o { background: transparent; color: #0f766e; border: 1px solid #0f766e; }
-button:disabled { opacity: .6; cursor: not-allowed; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; justify-content: space-between; align-items: center; }
-.ok { color: #15803d; font-weight: 600; }
-.it { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
-.it small { color: #62736e; }
-.kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font-size: 0.93rem; }
-.kv b { color: #62736e; font-weight: 500; }
-.tag { display: inline-block; background: #f6f8f7; border: 1px solid #d8e2de; border-radius: 12px; padding: 1px 9px; margin: 2px; font-size: 0.85rem; }
-.hide { display: none !important; }
-.np { display: none; }
-:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1b2b27;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 6px 24px #0004;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:50}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
-.toast.ok{background:#15803d}
-.toast.bad{background:#b91c1c}
-@media print { body { background: #fff; } .np { display: inline-block !important; } .hide-print { display: none !important; } }
-.top { background: linear-gradient(135deg,#0f766e,#14b8a6); color: #fff; padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
-.top div { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.top b { font-weight: 800; }
-.top a { color: #fff; text-decoration: none; background: #ffffff2b; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; }
+  * { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg, #f4faf8);
+    color: var(--ink, #12302c);
+    font: 16px/1.75 Cairo, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :root {
+    --g: #0f766e;
+    --g-hover: #115e59;
+    --g2: #2dd4bf;
+    --bg: #f4faf8;
+    --surface: #ffffff;
+    --ink: #12302c;
+    --m: #5b716c;
+    --line: #e4efec;
+    --r: 16px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out),
+                  border-color 160ms var(--ease-out), background 160ms var(--ease-out);
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; }
+  .w { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 4px; letter-spacing: -0.02em; font-weight: 800; }
+  h2 { font-size: 1.1rem; margin: 0 0 10px; color: var(--g); font-weight: 800; }
+  p.s { color: var(--m); margin: 0 0 14px; font-size: 0.95rem; }
+  .c {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(15,118,110,0.06);
+    transition: var(--transition);
+  }
+  .c:hover { border-color: #b9d7d2; }
+  label { display: block; font-size: 0.9rem; font-weight: 700; color: #3d524d; margin: 10px 0 5px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d8e2de;
+    border-radius: 10px;
+    background: #f6f8f7;
+    color: #1b2b27;
+    font: inherit;
+    transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--g);
+    box-shadow: 0 0 0 4px rgba(15,118,110,0.12);
+  }
+  .g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ck { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ck label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 7px 12px;
+    border: 1px solid #d8e2de;
+    border-radius: 24px;
+    cursor: pointer;
+    background: #fff;
+    transition: var(--transition);
+    font-weight: 600;
+  }
+  .ck label:hover { border-color: var(--g); background: #eef8f6; }
+  .ck input { width: auto; margin: 0; }
+  button { background: var(--g); color: #fff; border-radius: 12px; padding: 12px 20px; font: inherit; font-weight: 700; transition: var(--transition); }
+  button:hover { background: var(--g-hover); transform: translateY(-1px); }
+  button:active { transform: scale(0.98); }
+  button.o { background: transparent; color: var(--g); border: 1px solid var(--g); }
+  button.o:hover { background: #eef8f6; border-color: var(--g-hover); }
+  button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; justify-content: space-between; align-items: center; }
+  .ok { color: #15803d; font-weight: 600; }
+  .tag { display: inline-block; background: #f6f8f7; border: 1px solid #d8e2de; border-radius: 12px; padding: 2px 10px; margin: 2px; font-size: 0.85rem; }
+  .hide { display: none !important; }
+  .np { display: none; }
+  :focus-visible { outline: 3px solid var(--g); outline-offset: 2px; }
+  @media print { body { background: #fff; } .np { display: inline-block !important; } .hide-print { display: none !important; } }
+  .top {
+    background: linear-gradient(135deg, var(--g), #14b8a6);
+    color: #fff;
+    padding: 16px 18px;
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  }
+  .top div { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .top b { font-weight: 800; font-size: 1.05rem; }
+  .top a { color: #fff; text-decoration: none; background: #ffffff2b; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; font-weight: 600; }
+  .top a:hover { background: #ffffff40; }
 
-/* Multi-step form */
-.step { display: none; }
-.step.active { display: block; animation: fade .25s ease; }
-@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.progress { display: flex; gap: 6px; margin-bottom: 14px; }
-.prog-step { flex: 1; height: 6px; background: #d8e2de; border-radius: 3px; position: relative; overflow: hidden; }
-.prog-step.done { background: #0f766e; }
-.prog-step.active { background: #0f766e; opacity: .55; }
-.prog-step.done::after { content: ""; position: absolute; left: 0; top: 0; height: 100%; width: 100%; background: #fff; opacity: .25; }
-.nav-buttons { display: flex; gap: 10px; margin-top: 16px; justify-content: space-between; }
-.btn.small { padding: 10px 18px; font-size: 0.95rem; }
-.validation-msg { color: #b91c1c; font-size: 0.9rem; margin-top: 6px; display: none; }
+  /* Multi-step form entry (Emil: @starting-style preference, ease-out, <300ms) */
+  .step { display: none; }
+  .step.active {
+    display: block;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: stepEntry 320ms var(--ease-out) forwards;
+  }
+  @keyframes stepEntry { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .step.active { animation: none; opacity: 1; transform: none; }
+  }
+  .progress { display: flex; gap: 8px; margin-bottom: 18px; }
+  .prog-step {
+    flex: 1;
+    height: 7px;
+    background: #d8e2de;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: background 200ms var(--ease-out);
+  }
+  .prog-step.done { background: var(--g); }
+  .prog-step.active { background: var(--g); opacity: 0.7; }
+  .prog-step.done::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background: #fff;
+    opacity: 0.3;
+  }
+  .nav-buttons { display: flex; gap: 10px; margin-top: 18px; justify-content: space-between; }
+  .btn.small { padding: 10px 18px; font-size: 0.95rem; border-radius: 10px; }
+  .validation-msg { color: #b91c1c; font-size: 0.9rem; margin-top: 6px; display: none; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px;
+    font-size: 15px; box-shadow: 0 6px 24px rgba(0,0,0,0.15); opacity: 0;
+    transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+    pointer-events: none; z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.ok { background: #15803d; }
+  .toast.bad { background: #b91c1c; }
+
+  @media(max-width:640px){
+    .w{padding:12px}
+    .g{grid-template-columns:1fr}
+    .c{padding:14px}
+    .progress{gap:6px}
+  }
 </style>
 </head>
 <body>
@@ -312,20 +415,44 @@ function validateStep(idx) {
   var stepEl = document.getElementById("step" + idx);
   var msg = document.getElementById("msg");
   msg.style.display = "none";
-  var required = [];
   if (idx === 0) {
-    required.push(["name", "الاسم"]);
-    required.push(["phone", "التليفون"]);
-    if (!document.getElementById("sex").value) { required.push(null); } // handled below
-    if (!document.getElementById("height").value) { required.push(null); }
-    if (!document.getElementById("weight").value) { required.push(null); }
+    var checks = [
+      { el: document.getElementById("name"), label: "الاسم" },
+      { el: document.getElementById("phone"), label: "التليفون" },
+      { el: document.getElementById("sex"), label: "النوع" },
+      { el: document.getElementById("height"), label: "الطول" },
+      { el: document.getElementById("weight"), label: "الوزن" }
+    ];
+    for (var c = 0; c < checks.length; c++) {
+      var el = checks[c].el;
+      if (el && !el.value) {
+        el.focus();
+        msg.style.color = "#b91c1c";
+        msg.textContent = "لازم تكمل " + checks[c].label;
+        msg.style.display = "block";
+        return false;
+      }
+    }
+    return true;
   }
   if (idx === 3) {
-    // habits - meals required
-    if (!document.getElementById("meals").value) { required.push(null); }
-    if (!document.getElementById("water").value) { required.push(null); }
-    if (!document.getElementById("act").value) { required.push(null); }
-    if (!document.getElementById("goal").value) { required.push(null); }
+    var checks = [
+      { el: document.getElementById("meals"), label: "عدد الوجبات" },
+      { el: document.getElementById("water"), label: "كمية المياه" },
+      { el: document.getElementById("act"), label: "مستوى النشاط" },
+      { el: document.getElementById("goal"), label: "الهدف" }
+    ];
+    for (var c = 0; c < checks.length; c++) {
+      var el = checks[c].el;
+      if (el && !el.value) {
+        el.focus();
+        msg.style.color = "#b91c1c";
+        msg.textContent = "لازم تكمل " + checks[c].label;
+        msg.style.display = "block";
+        return false;
+      }
+    }
+    return true;
   }
   if (idx === 4) {
     if (!document.getElementById("cs").checked) {
@@ -334,49 +461,12 @@ function validateStep(idx) {
     }
     return true;
   }
-  // generic required inputs in current step
-  var inputs = stepEl.querySelectorAll("input[required], select[required], textarea[required]");
-  // we check the explicitly named ones above; fall back to HTML required attr
-  for (var k = 0; k < inputs.length; k++) {
-    if (!inputs[k].value) {
-      inputs[k].focus();
-      msg.style.color = "#b91c1c";
-      msg.textContent = "لازم تكمل كل الحقول في هذه الخطوة";
-      msg.style.display = "block";
-      return false;
-    }
-  }
-  // check specific ones
-  var checks = [
-    { el: document.getElementById("name"), label: "الاسم" },
-    { el: document.getElementById("phone"), label: "التليفون" },
-    { el: document.getElementById("sex"), label: "النوع" },
-    { el: document.getElementById("height"), label: "الطول" },
-    { el: document.getElementById("weight"), label: "الوزن" },
-    { el: document.getElementById("meals"), label: "عدد الوجبات" },
-    { el: document.getElementById("water"), label: "كمية المياه" },
-    { el: document.getElementById("act"), label: "مستوى النشاط" },
-    { el: document.getElementById("goal"), label: "الهدف" }
-  ];
-  for (var c = 0; c < checks.length; c++) {
-    var el = checks[c].el;
-    if (el && el.closest("#step" + idx) && !el.value) {
-      el.focus();
-      msg.style.color = "#b91c1c";
-      msg.textContent = "لازم تكمل " + checks[c].label;
-      msg.style.display = "block";
-      return false;
-    }
-  }
   return true;
 }
 
 function bindForm() {
-  // form is no longer a single form; we handle per-step
-
   /* job box visibility */
   var hasJobYes = document.getElementById("hasJobYes");
-  var hasJobNo = document.getElementById("hasJobNo");
   var jobBox = document.getElementById("jobBox");
   var walkBox = document.getElementById("walkBox");
   var walkWorkYes = document.getElementById("walkWorkYes");
@@ -386,7 +476,7 @@ function bindForm() {
     if (walkBox) walkBox.classList.toggle("hide", !yes || !(walkWorkYes && walkWorkYes.checked));
   }
   if (hasJobYes) hasJobYes.addEventListener("change", toggleJob);
-  if (hasJobNo) hasJobNo.addEventListener("change", toggleJob);
+  if (document.getElementById("hasJobNo")) document.getElementById("hasJobNo").addEventListener("change", toggleJob);
   if (walkWorkYes) walkWorkYes.addEventListener("change", function() {
     if (jobBox) jobBox.classList.toggle("hide", !(hasJobYes && hasJobYes.checked));
     if (walkBox) walkBox.classList.toggle("hide", !this.checked || !(hasJobYes && hasJobYes.checked));
@@ -447,12 +537,12 @@ function bindForm() {
   var btnNext = document.getElementById("btnNext");
   var btnSubmit = document.getElementById("btnSubmit");
   if (btnPrev) btnPrev.onclick = function() {
-    savedData = collect(); // حفظ البيانات قبل التنقل
+    savedData = collect();
     if (currentStep > 0) { currentStep--; render(); }
   };
   if (btnNext) btnNext.onclick = function() {
     if (!validateStep(currentStep)) return;
-    savedData = collect(); // حفظ البيانات قبل التنقل
+    savedData = collect();
     currentStep++;
     render();
   };
@@ -480,9 +570,7 @@ function bindForm() {
 
 function collect() {
   var formData = {};
-  // gather from all inputs in the DOM (all steps are in DOM but hidden)
   var allInputs = document.querySelectorAll("input, select, textarea");
-  var entries = [];
   for (var i = 0; i < allInputs.length; i++) {
     var el = allInputs[i];
     if (el.type === "checkbox") {
@@ -543,8 +631,7 @@ function sendData(o) {
   if (sending) return;
   sending = true;
   var btn = document.getElementById("btnSubmit");
-  var spin = document.getElementById("sbSpin");
-  if (btn) { btn.disabled = true; if (spin) spin.style.display = "inline"; }
+  if (btn) btn.disabled = true;
   var msg = document.getElementById("msg");
   msg.style.color = "";
   msg.textContent = "جاري الإرسال...";
@@ -557,10 +644,10 @@ function sendData(o) {
     return r.json().then(function(j) { return { ok: r.ok, j: j }; });
   }).then(function(x) {
     sending = false;
-    if (btn) { btn.disabled = false; if (spin) spin.style.display = "none"; }
+    if (btn) btn.disabled = false;
     if (x.ok) {
       showToast("تم إرسال بياناتك بنجاح، هنتواصل معاك قريبًا","ok");
-      setTimeout(function(){ app.innerHTML = '<div class="c" style="text-align:center"><h2 class="ok">تم إرسال بياناتك بنجاح ✓</h2><p class="s">هيتم التواصل معاك قريبًا.</p><a href="/" style="color:#0f766e;font-weight:600">رجوع للصفحة الرئيسية</a></div>'; window.scrollTo(0, 0); }, 800);
+      setTimeout(function(){ app.innerHTML = '<div class="c" style="text-align:center"><h2 class="ok">تم إرسال بياناتك بنجاح ✓</h2><p class="s">هيتم التواصل معاك قريبًا.</p><a href="/" style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--g') || '#0f766e') + ';font-weight:600">رجوع للصفحة الرئيسية</a></div>'; window.scrollTo(0, 0); }, 800);
     } else {
       showToast(x.j.error || "حصل خطأ، حاول تاني","bad");
       msg.style.color = "#b91c1c";
@@ -569,7 +656,7 @@ function sendData(o) {
     }
   }).catch(function() {
     sending = false;
-    if (btn) { btn.disabled = false; if (spin) spin.style.display = "none"; }
+    if (btn) btn.disabled = false;
     showToast("تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني","bad");
     msg.style.color = "#b91c1c";
     msg.textContent = "تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني";

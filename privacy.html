@@ -9,35 +9,61 @@
 <meta name="twitter:title" content="سياسة الخصوصية | د/ علا خالد">
 <meta name="twitter:description" content="privacy policy for Life Style Not Diet Style clinic">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font:16px/1.9 Cairo,system-ui,sans-serif;background:#f4faf8;color:#12302c}
-.top{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:14px 16px}
-.top div{max-width:720px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.top a{color:#fff;text-decoration:none;background:#ffffff2b;padding:6px 14px;border-radius:99px;font-size:.9rem}
-main{max-width:720px;margin:24px auto;padding:0 16px 40px}
-.c{background:#fff;border:1px solid #e4efec;border-radius:16px;padding:22px}
-h1{font-size:1.5rem;margin-bottom:10px}h2{font-size:1.1rem;color:#0f766e;margin:18px 0 4px}
-p,li{color:#3d524d}ul{padding-inline-start:22px}:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
-@media(max-width:640px){main{padding:0 12px 40px}.top{padding:10px 12px}}:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+  *{box-sizing:border-box;margin:0}
+  body{font:16px/1.8 Cairo,system-ui,sans-serif;background:var(--bg,#f4faf8);color:var(--ink,#12302c);-webkit-font-smoothing:antialiased}
+  :root {
+    --g: #0f766e;
+    --g-hover: #115e59;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .top{
+    background:linear-gradient(135deg,var(--g),#14b8a6);
+    color:#fff;
+    padding:16px 18px;
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  }
+  .top div{max-width:720px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+  .top a{
+    color:#fff;text-decoration:none;background:#ffffff2b;
+    padding:6px 14px;border-radius:99px;font-size:.9rem;font-weight:600;
+    transition:background 160ms var(--ease-out);
+  }
+  .top a:hover{background:#ffffff40}
+  main{max-width:720px;margin:28px auto;padding:0 16px 40px}
+  .c{
+    background:#fff;border:1px solid #e4efec;border-radius:16px;padding:28px;
+    box-shadow:0 4px 16px rgba(15,118,110,0.06);
+    transition:border-color 160ms var(--ease-out);
+  }
+  .c:hover{border-color:#b9d7d2}
+  h1{font-size:1.6rem;margin-bottom:12px;color:var(--ink);font-weight:800;letter-spacing:-0.02em}
+  h2{font-size:1.15rem;color:var(--g);margin:22px 0 6px;font-weight:800}
+  p,li{color:#3d524d;line-height:1.75}
+  ul{padding-inline-start:22px;margin-top:8px}
+  li{margin-bottom:8px}
+  :focus-visible{outline:3px solid var(--g);outline-offset:2px}
+  @media(max-width:640px){main{padding:0 12px 40px}.top{padding:12px 14px}.c{padding:18px}}
 </style>
 </head>
 <body>
 <div class="top"><div><b>Life Style Not Diet Style</b><a href="/">الرئيسية ←</a></div></div>
 <main><div class="c">
 <h1>سياسة الخصوصية</h1>
-<p>خصوصيتك مهمة لنا. الصفحة دي بتوضح إيه اللي بنجمعه وليه.</p>
-<h2>البيانات اللي بنجمعها</h2>
-<p>اللي بتكتبه في استمارة البيانات: الاسم ورقم التليفون والسن والطول والوزن والحالة الصحية والتحاليل والأدوية وعادات الأكل والنوم والنشاط، وأي ملاحظات تضيفها.</p>
-<h2>ليه بنجمعها</h2>
-<p>عشان د/ علا خالد تجهز لك خطة نمط حياة وتغذية مناسبة لحالتك، وتتواصل معاك للمتابعة.</p>
-<h2>مين يشوف بياناتك</h2>
-<ul><li>د/ علا خالد وفريق العيادة المصرّح له فقط، من خلال لوحة محمية بكلمة سر.</li>
-<li>مبنبيعش بياناتك ومبنشاركهاش مع جهات إعلانية.</li>
-<li>بتتخزن على خدمة قاعدة بيانات سحابية (Supabase). وأي إشعار بيتبعت للدكتورة فيه الاسم ورقم التليفون بس.</li></ul>
+<p>خصوصيتك مهمة لنا. هذه الصفحة توضح البيانات التي نجمعها والأسباب وراء ذلك وكيفية حمايتها.</p>
+<h2>البيانات التي نجمعها</h2>
+<p>البيانات التي تُدخلها في استمارة البيانات: الاسم، رقم التليفون، السن، الطول، الوزن، الحالة الصحية، التحاليل الطبية، الأدوية، عادات الأكل والنوم والنشاط، وأي ملاحظات إضافية.</p>
+<h2>لماذا نجمعها</h2>
+<p>لكي تتمكن د/ علا خالد من تجهيز خطة نمط حياة وتغذية مخصصة ومناسبة تماماً لحالتك الصحية ويومك، وللتواصل معك للمتابعة المستمرة.</p>
+<h2>من يمكنه رؤية بياناتك</h2>
+<ul>
+  <li>د/ علا خالد وفريق العيادة المصرّح له فقط، من خلال لوحة تحكم محمية بكلمة مرور مشفرة.</li>
+  <li>لا نبيع بياناتك أبداً ولا نشاركها مع أي جهات إعلانية أو خارجية.</li>
+  <li>تُخزن البيانات على قاعدة بيانات سحابية مؤمنة (Supabase). وعند إرسال إشعار للدكتورة عبر الإيميل، يصلها الاسم ورقم التليفون فقط.</li>
+</ul>
 <h2>مدة الاحتفاظ وحقوقك</h2>
-<p>بنحتفظ ببياناتك طول فترة المتابعة، وتقدر في أي وقت تطلب الاطلاع عليها أو تعديلها أو حذفها نهائيًا بالتواصل معنا على <a href="tel:+201110912456" style="direction:ltr;display:inline-block">01110912456</a>.</p>
-<h2>تنويه</h2>
-<p>المحتوى والأدوات في الموقع توعوية ولا تغني عن الكشف والاستشارة الطبية.</p>
+<p>نحتفظ ببياناتك طوال فترة المتابعة، ويحق لك في أي وقت طلب الاطلاع على بياناتك أو تعديلها أو حذفها نهائياً بالتواصل معنا مباشرة على الرقم <a href="tel:+201110912456" style="direction:ltr;display:inline-block;font-weight:600;color:var(--g)">01110912456</a>.</p>
+<h2>تنويه طبي</h2>
+<p>المحتوى والأدوات التفاعلية الموجودة على الموقع هي لأغراض التوعية والإرشاد ولا تعد بديلًا عن الكشف الطبي والاستشارة السريرية المباشرة.</p>
 </div></main>
 </body>
 </html>

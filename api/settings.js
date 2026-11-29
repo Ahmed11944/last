@@ -3,7 +3,7 @@ const h = (s) => crypto.createHash("sha256").update(String(s)).digest();
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (!["GET", "POST"].includes(req.method)) {
+  if (!["GET", "POST", "DELETE"].includes(req.method)) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
@@ -39,6 +39,43 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ key: k, value: String(value) })
     });
     if (!r.ok) return res.status(500).json({ error: "تعذر حفظ البيانات" });
+    return res.status(200).json({ ok: true });
+  }
+
+  if (req.method === "DELETE") {
+    // حذف إعدادsite - تتطلب مصادقة الأدمن
+    const admin = process.env.ADMIN_PASSWORD;
+    const pw = req.headers["x-admin-password"] || "";
+    if (!admin || !crypto.timingSafeEqual(h(pw), h(admin))) {
+      await new Promise((r) => setTimeout(r, 800));
+      return res.status(401).json({ error: "unauthorized" });
+    }
+
+    // استخراج المفتاح من المعلمات أو الجسم
+    let key = req.query.key;
+    if (!key && req.method === "DELETE") {
+      try {
+        const body = req.body;
+        if (typeof body === "string") {
+          try { body = JSON.parse(body); } catch (e) { body = null; }
+        }
+        if (body && typeof body === "object" && body.key) {
+          key = body.key;
+        }
+      } catch (e) {
+        return res.status(400).json({ error: "مفتاح غير صالح" });
+      }
+    }
+
+    if (!key) {
+      return res.status(400).json({ error: "مفتاح غير موجود" });
+    }
+
+    const r = await fetch(base + "?key=" + encodeURIComponent(key), {
+      method: "DELETE",
+      headers: H
+    });
+    if (!r.ok) return res.status(500).json({ error: "تعذر حذف البيانات" });
     return res.status(200).json({ ok: true });
   }
 

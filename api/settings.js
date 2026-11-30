@@ -7,9 +7,11 @@ const L = require("./_lib");
 const KEY_RE = /^[A-Za-z0-9._-]{1,80}$/;
 
 // المفاتيح اللي يحق للزائر قراءتها من غير تسجيل دخول (الصفحة الرئيسية بتستخدمها)
-const PUBLIC_PREFIX = ["theme.", "nav.", "hero.", "about.", "tools.", "intake.", "faq.", "reviews.", "contact.", "footer.", "myths.", "sections."];
+const PUBLIC_PREFIX = ["theme.", "nav.", "hero.", "about.", "tools.", "intake.", "faq.", "reviews.", "contact.", "footer.", "myths.", "sections.", "stats.", "booking.", "form.", "seo."];
 const PUBLIC_KEYS = ["photo", "habits", "myths", "faqs", "reviews"];
 const publicKey = (k) => PUBLIC_KEYS.indexOf(k) >= 0 || PUBLIC_PREFIX.some((p) => String(k).indexOf(p) === 0);
+// القائمة المسموحة للكتابة (whitelist): نفس مفاتيح الموقع العامة بس. أي مفتاح تاني بيترفض.
+const writable = (k) => publicKey(k);
 const MAX_VALUE = 400000;   // يكفي صورة مصغّرة محفوظة كنص
 const MAX_ITEMS = 100;
 
@@ -64,6 +66,7 @@ module.exports = async (req, res) => {
     const save = [], remove = [];
     for (const it of items) {
       if (!it || !KEY_RE.test(String(it.key || ""))) return res.status(400).json({ error: "مفتاح غير صالح" });
+      if (!writable(it.key)) return res.status(400).json({ error: "مفتاح غير مسموح: " + String(it.key).slice(0, 40) });
       if (it.value === undefined || it.value === null) return res.status(400).json({ error: "مفتاح وقيمة مطلوبة" });
       const v = String(it.value);
       if (v.length > MAX_VALUE) return res.status(413).json({ error: "القيمة كبيرة جدًا" });

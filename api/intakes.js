@@ -23,6 +23,13 @@ module.exports = async (req, res) => {
   const headers = { apikey: key, Authorization: "Bearer " + key };
   const q = req.query || {};
   const done = (r, msg) => (r.ok ? res.status(200).json({ ok: true }) : res.status(500).json({ error: msg }));
+  // بصمة دائمة للحالات اللي وصلت "تمت المتابعة": بتتسجل مرة واحدة، ومش بتتمسح لو السجل اتحذف
+  const markFollowup = (id) =>
+    fetch(process.env.SUPABASE_URL + "/rest/v1/followup_marks?on_conflict=intake_id", {
+      method: "POST",
+      headers: Object.assign({ "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=minimal" }, headers),
+      body: JSON.stringify([{ intake_id: id }]),
+    }).catch(() => null);
   const patch = (id, body) =>
     fetch(base + "?id=eq." + id, {
       method: "PATCH",
@@ -52,8 +59,12 @@ module.exports = async (req, res) => {
 
     if (req.method === "POST") {
       if (q.action === "status") {
-        if (STATUS.indexOf(String(q.value)) < 0) return res.status(400).json({ error: "حالة غير صالحة" });
-        return done(await patch(id, { status: String(q.value) }), "تعذر تغيير الحالة (شغّلي SQL الترقية أولًا)");
+        const v = String(q.value);
+        if (STATUS.indexOf(v) < 0) return res.status(400).json({ error: "حالة غير صالحة" });
+        const r = await patch(id, { status: v });
+        // الـ trigger في قاعدة البيانات هو المصدر الأساسي للبصمة (ذرّي مع تغيير الحالة). النداء ده احتياطي لو الـ trigger لسه ما اتشغلش.
+        if (r.ok && v === "done") await markFollowup(id);
+        return done(r, "تعذر تغيير الحالة (شغّلي SQL الترقية أولًا)");
       }
       if (q.action === "note") {
         let b = req.body;

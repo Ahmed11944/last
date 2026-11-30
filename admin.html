@@ -505,15 +505,15 @@ function showDetail(r) {
   rows.push(row("السن / النوع", esc(r.age || "—") + " / " + esc(r.sex || "—")));
   rows.push(row("الطول / الوزن", r.height || r.weight ? esc(r.height || "—") + " سم / " + esc(r.weight || "—") + " كجم" : null));
   rows.push(row("BMI", bmi !== "—" ? bmi : null));
-  rows.push(row("يعمل؟", r.hasJob || null));
-  rows.push(row("الوظيفة", r.job || null));
-  rows.push(row("طبيعة الشغل", r.jobType || null));
-  rows.push(row("بيمشي للشغل", r.walkWork || null));
+  rows.push(row("يعمل؟", r.hasJob ? esc(r.hasJob) : null));
+  rows.push(row("الوظيفة", r.job ? esc(r.job) : null));
+  rows.push(row("طبيعة الشغل", r.jobType ? esc(r.jobType) : null));
+  rows.push(row("بيمشي للشغل", r.walkWork ? esc(r.walkWork) : null));
   rows.push(row("مدة المشي (ساعة)", r.walkHours ? esc(r.walkHours) + " ساعة" : null));
-  rows.push(row("الشكوى", r.complaint || null));
+  rows.push(row("الشكوى", r.complaint ? esc(r.complaint) : null));
   if (r.dis && r.dis.length) rows.push(row("أمراض مزمنة", tags(r.dis)));
   rows.push(row("قياس الضغط", r.bpSys && r.bpDia ? `<span style="direction:ltr">${esc(r.bpSys)} / ${esc(r.bpDia)} mmHg</span>` : null));
-  rows.push(row("نوع السكر", r.diabType || null));
+  rows.push(row("نوع السكر", r.diabType ? esc(r.diabType) : null));
   rows.push(row("السكر التراكمي", r.hba1c ? esc(r.hba1c) + " %" : null));
   rows.push(row("سكر صائم", r.fbs ? esc(r.fbs) + " mg/dL" : null));
   rows.push(row("سكر فاطر", r.ppbs ? esc(r.ppbs) + " mg/dL" : null));
@@ -523,12 +523,12 @@ function showDetail(r) {
   if (thy) rows.push(row("الغدة الدرقية", esc(thy)));
   const an = parts([(r.hb ? "Hb: " + r.hb : ""), (r.ferr ? "فيريتين: " + r.ferr : ""), (r.iron ? "حديد: " + r.iron : ""), (r.b12 ? "B12: " + r.b12 : "")]);
   if (an) rows.push(row("الأنيميا", esc(an)));
-  rows.push(row("أمراض أخرى", r.disOther || null));
-  rows.push(row("الأدوية", r.meds || null));
+  rows.push(row("أمراض أخرى", r.disOther ? esc(r.disOther) : null));
+  rows.push(row("الأدوية", r.meds ? esc(r.meds) : null));
   if (r.famHas === "نعم" && r.famDis && r.famDis.length) rows.push(row("أمراض في العائلة", tags(r.famDis)));
-  rows.push(row("القرابة", r.famWho || null));
-  rows.push(row("عمليات/إصابات", r.surg || null));
-  rows.push(row("حمل/رضاعة", r.preg || null));
+  rows.push(row("القرابة", r.famWho ? esc(r.famWho) : null));
+  rows.push(row("عمليات/إصابات", r.surg ? esc(r.surg) : null));
+  rows.push(row("حمل/رضاعة", r.preg ? esc(r.preg) : null));
   if (r.alg && r.alg.length) rows.push(row("حساسية الأكل", tags(r.alg)));
   if (r.algD && r.algD.length) {
     r.algD.forEach((item) => {
@@ -536,18 +536,18 @@ function showDetail(r) {
       if (sub) rows.push(row("حساسية " + esc(item.a), sub));
     });
   }
-  rows.push(row("يحب", r.like || null));
-  rows.push(row("لا يحب", r.dislike || null));
-  rows.push(row("عدد الوجبات", r.meals || null));
+  rows.push(row("يحب", r.like ? esc(r.like) : null));
+  rows.push(row("لا يحب", r.dislike ? esc(r.dislike) : null));
+  rows.push(row("عدد الوجبات", r.meals ? esc(r.meals) : null));
   if (r.mealList && r.mealList.length) {
     const mh = r.mealList.map((m, ml) => `<span style="background:#f6f8f7;border:1px solid #d8e2de;border-radius:12px;padding:2px 10px;margin:2px;display:inline-block;font-size:0.85rem">${ml + 1}. ${esc(m.t)}${m.h ? " — " + esc(m.h) : ""}</span>`).join("");
     rows.push(row("الوجبات ومواعيدها", mh));
   }
-  rows.push(row("المياه", r.water || null));
-  rows.push(row("النشاط", r.act || null));
-  rows.push(row("النوم (ساعة)", r.sleep || null));
-  rows.push(row("الهدف", r.goal || null));
-  rows.push(row("ملاحظات", r.notes || null));
+  rows.push(row("المياه", r.water ? esc(r.water) : null));
+  rows.push(row("النشاط", r.act ? esc(r.act) : null));
+  rows.push(row("النوم (ساعة)", r.sleep ? esc(r.sleep) : null));
+  rows.push(row("الهدف", r.goal ? esc(r.goal) : null));
+  rows.push(row("ملاحظات", r.notes ? esc(r.notes) : null));
 
   let html = `<div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">

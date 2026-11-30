@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
   if (!url || !key) return res.status(500).json({ error: "السيرفر غير مُعدّ" });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || String((req.socket && req.socket.remoteAddress) || "");
-  const ipHash = crypto.createHash("sha256").update(ip + (process.env.ADMIN_PASSWORD || "")).digest("hex").slice(0, 32);
+  const ipHash = crypto.createHash("sha256").update(ip + (process.env.IP_SALT || process.env.ADMIN_PASSWORD || "")).digest("hex").slice(0, 32);
   const H = { apikey: key, Authorization: "Bearer " + key };
 
   try {

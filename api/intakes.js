@@ -3,9 +3,8 @@
 // POST   /api/intakes?action=restore&id=UUID  -> استرجاع سجل من السلة
 // DELETE /api/intakes?id=UUID&permanent=1     -> حذف نهائي (لسجل في السلة فقط)
 // DELETE /api/intakes?empty=1                 -> إفراغ السلة
-// كله للدكتور فقط (كلمة السر)
-const crypto = require("crypto");
-const h = (s) => crypto.createHash("sha256").update(String(s)).digest();
+// كله للدكتورة فقط (جلسة الدخول: كوكي + هيدر x-req للتعديل)
+const L = require("./_lib");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 module.exports = async (req, res) => {
@@ -14,12 +13,7 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const admin = process.env.ADMIN_PASSWORD;
-  const pw = req.headers["x-admin-password"] || "";
-  if (!admin || !crypto.timingSafeEqual(h(pw), h(admin))) {
-    await new Promise((r) => setTimeout(r, 800));
-    return res.status(401).json({ error: "unauthorized" });
-  }
+  if (!L.requireAuth(req, res)) return;
 
   const base = process.env.SUPABASE_URL + "/rest/v1/intakes";
   const key = process.env.SUPABASE_SERVICE_KEY;

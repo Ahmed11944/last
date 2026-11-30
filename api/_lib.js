@@ -12,7 +12,7 @@ const sb = (path, opt = {}) =>
 
 function ipHash(req) {
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || String((req.socket && req.socket.remoteAddress) || "");
-  return crypto.createHash("sha256").update(ip + (process.env.ADMIN_PASSWORD || "")).digest("hex").slice(0, 32);
+  return crypto.createHash("sha256").update(ip + (process.env.IP_SALT || process.env.ADMIN_PASSWORD || "")).digest("hex").slice(0, 32);
 }
 
 async function audit(action, detail, ip) {
@@ -26,8 +26,9 @@ async function audit(action, detail, ip) {
 }
 
 // ---------- الجلسة (كوكي HttpOnly موقّع) ----------
-// تغيير ADMIN_PASSWORD أو SESSION_SECRET أو TOTP_SECRET بيلغي كل الجلسات القديمة تلقائيًا
-const sessKey = () => sha("sess|" + (process.env.SESSION_SECRET || "") + "|" + (process.env.ADMIN_PASSWORD || "") + "|" + (process.env.TOTP_SECRET || ""));
+// تغيير SESSION_SECRET أو TOTP_SECRET بيلغي كل الجلسات القديمة تلقائيًا
+// (لو SESSION_SECRET مش متظبط بنرجع لـ ADMIN_PASSWORD عشان الموقع ميوقفش، بس الأفضل تظبطه)
+const sessKey = () => sha("sess|" + (process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD || "") + "|" + (process.env.TOTP_SECRET || ""));
 
 function signSession(ttlSec) {
   const p = Buffer.from(JSON.stringify({ exp: Date.now() + ttlSec * 1000 })).toString("base64url");
@@ -173,4 +174,4 @@ function sanitizeContent(c) {
   };
 }
 
-module.exports = { mail, sanitizeContent, S, sha, safeEq, sb, ipHash, audit, signSession, verifySession, setSession, clearSession, requireAuth, totp, verifyTotp, encStr, decStr, encObj, decObj };
+module.exports = { mail, sanitizeContent, S, sha, safeEq, sb, ipHash, audit, signSession, verifySession, setSession, clearSession, getCookie, requireAuth, totp, verifyTotp, encStr, decStr, encObj, decObj };

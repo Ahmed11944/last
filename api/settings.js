@@ -3,9 +3,13 @@
 // POST   /api/settings  {items:[{key,value}]} -> حفظ مجموعة إعدادات مرة واحدة
 //                                              (value فاضي = حذف الإعداد ورجوع النص الأصلي)
 // DELETE /api/settings?key=xxx              -> حذف إعداد                  (الدكتورة فقط)
-const crypto = require("crypto");
-const h = (s) => crypto.createHash("sha256").update(String(s)).digest();
+const L = require("./_lib");
 const KEY_RE = /^[A-Za-z0-9._-]{1,80}$/;
+
+// المفاتيح اللي يحق للزائر قراءتها من غير تسجيل دخول (الصفحة الرئيسية بتستخدمها)
+const PUBLIC_PREFIX = ["theme.", "nav.", "hero.", "about.", "tools.", "intake.", "faq.", "reviews.", "contact.", "footer.", "myths.", "sections."];
+const PUBLIC_KEYS = ["photo", "habits", "myths", "faqs", "reviews"];
+const publicKey = (k) => PUBLIC_KEYS.indexOf(k) >= 0 || PUBLIC_PREFIX.some((p) => String(k).indexOf(p) === 0);
 const MAX_VALUE = 400000;   // يكفي صورة مصغّرة محفوظة كنص
 const MAX_ITEMS = 100;
 
@@ -26,16 +30,14 @@ module.exports = async (req, res) => {
     if (req.method === "GET") {
       const r = await fetch(base + "?select=key,value&order=key.asc", { headers: H });
       if (!r.ok) return res.status(500).json({ error: "تعذر جلب البيانات" });
-      return res.status(200).json(await r.json());
+      const rows = await r.json();
+      // لوحة التحكم (بجلسة) بتشوف كل المفاتيح، والزائر بيشوف المفاتيح العامة بس
+      if (L.verifySession(L.getCookie(req, "sid"))) return res.status(200).json(rows);
+      return res.status(200).json(rows.filter((x) => publicKey(x.key)));
     }
 
-    // أي كتابة أو حذف = كلمة سر الدكتورة
-    const admin = process.env.ADMIN_PASSWORD;
-    const pw = req.headers["x-admin-password"] || "";
-    if (!admin || !crypto.timingSafeEqual(h(pw), h(admin))) {
-      await new Promise((r) => setTimeout(r, 800));
-      return res.status(401).json({ error: "unauthorized" });
-    }
+    // أي كتابة أو حذف = جلسة الدكتورة (كوكي + هيدر x-req)
+    if (!L.requireAuth(req, res)) return;
 
     const del = (keys) =>
       fetch(base + "?key=in.(" + keys.map(encodeURIComponent).join(",") + ")", {

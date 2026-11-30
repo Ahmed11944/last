@@ -189,13 +189,16 @@ const esc = function(s) {
 
 const app = document.getElementById("app");
 /* ---------- Language (AR / EN) ---------- */
-var EN = {"استمارة بيانات المريض": "Patient intake form", "من فضلك املأ البيانات بدقة لتجهيز برنامج مناسب لحالتك.": "Please fill in your details accurately so we can prepare a plan that fits your case.", "البيانات الأساسية": "Basic information", "الاسم بالكامل": "Full name", "رقم التليفون": "Phone number", "السن": "Age", "النوع": "Sex", "اختر": "Select", "ذكر": "Male", "أنثى": "Female", "الطول (سم)": "Height (cm)", "الوزن (كجم)": "Weight (kg)", "الوظيفة": "Job", "نعم": "Yes", "لا": "No", "طبيعة الشغل": "Type of work", "مكتبي": "Desk job", "حركي": "Active job", "بتمشي لشغلك؟": "Do you walk to work?", "مدة المشي للشغل (بالساعات)": "Walking time to work (hours)", "الحالة الصحية": "Health status", "الشكوى الرئيسية": "Main complaint", "الأمراض المزمنة": "Chronic diseases", "سكر": "Diabetes", "ضغط": "Blood pressure", "كوليسترول/دهون": "Cholesterol/lipids", "غدة درقية": "Thyroid", "تكيسات المبايض": "PCOS", "أمراض قلب": "Heart disease", "أنيميا": "Anemia", "كلى": "Kidney", "كبد": "Liver", "قولون عصبي": "IBS", "سمنة": "Obesity", "هشاشة عظام": "Osteoporosis", "نقرس": "Gout", "حساسية صدر/ربو": "Chest allergy/asthma", "نوع السكر": "Diabetes type", "النوع الأول": "Type 1", "النوع الثاني": "Type 2", "السكر التراكمي (%)": "HbA1c (%)", "تحاليل السكر": "Blood sugar tests", "صائم": "Fasting", "فاطر": "Post-meal", "السكر الصائم (mg/dL)": "Fasting blood sugar (mg/dL)", "السكر الفاطر (mg/dL)": "Post-meal blood sugar (mg/dL)", "قياس الضغط الحالي (mmHg)": "Current blood pressure (mmHg)", "الانقباضي (العلوي) مثل 120": "Systolic (upper), e.g. 120", "الانبساطي (السفلي) مثل 80": "Diastolic (lower), e.g. 80", "تحليل الكوليسترول (mg/dL)": "Cholesterol test (mg/dL)", "الكوليسترول الكلي": "Total cholesterol", "الضار LDL": "LDL (bad)", "النافع HDL": "HDL (good)", "الدهون الثلاثية": "Triglycerides", "تحليل الغدة الدرقية": "Thyroid test", "تحليل الأنيميا": "Anemia test", "الهيموجلوبين Hb (g/dL)": "Hemoglobin Hb (g/dL)", "الفيريتين (ng/mL)": "Ferritin (ng/mL)", "الحديد (µg/dL)": "Iron (µg/dL)", "فيتامين B12 (pg/mL)": "Vitamin B12 (pg/mL)", "أمراض أخرى": "Other conditions", "الأدوية الحالية": "Current medications", "هل أحد من العائلة يعاني من أمراض مزمنة؟": "Does anyone in your family have chronic diseases?", "نوع المرض": "Type of disease", "من هو الشخص؟ (مثل الأب، الأم، الأخ)": "Who is the person? (e.g. father, mother, brother)", "عمليات جراحية / إصابات سابقة": "Previous surgeries / injuries", "حمل أو رضاعة (للسيدات)": "Pregnancy or breastfeeding (women)", "لا ينطبق": "Not applicable", "حامل": "Pregnant", "مرضعة": "Breastfeeding", "العادات الغذائية": "Eating habits", "حساسية الأكل": "Food allergies", "لاكتوز (لبن)": "Lactose (milk)", "جلوتين (قمح)": "Gluten (wheat)", "مكسرات": "Nuts", "بيض": "Eggs", "أسماك/مأكولات بحرية": "Fish/seafood", "فول سوداني": "Peanuts", "لبن": "Milk", "جبنة": "Cheese", "زبادي": "Yogurt", "آيس كريم": "Ice cream", "منتجات ألبان أخرى": "Other dairy products", "عيش": "Bread", "مكرونة": "Pasta", "بسكويت/معجنات": "Biscuits/pastries", "شوربة/صلصات فيها دقيق": "Soups/sauces containing flour", "لوز": "Almonds", "فستق": "Pistachios", "جوز": "Walnuts", "بندق": "Hazelnuts", "كاجو": "Cashews", "بياض البيض": "Egg white", "صفار البيض": "Egg yolk", "كيك/مايونيز": "Cake/mayonnaise", "جمبري": "Shrimp", "سمك": "Fish", "كابوريا": "Crab", "سبيط/كاليماري": "Squid/calamari", "فول سوداني نيء": "Raw peanuts", "زبدة فول سوداني": "Peanut butter", "سناكس/حلويات بفول سوداني": "Snacks/sweets with peanuts", "الأعراض": "Symptoms", "مثل: حكة، تورم، إسهال، ضيق تنفس...": "e.g. itching, swelling, diarrhea, shortness of breath...", "أكل تحبه": "Foods you like", "مثل: كشري، دجاج، فواكه...": "e.g. koshari, chicken, fruit...", "أكل لا تحبه أو تتجنبه": "Foods you dislike or avoid", "عدد الوجبات في اليوم": "Meals per day", "كمية المياه يوميًا": "Daily water intake", "أقل من لتر": "Less than 1 liter", "1-2 لتر": "1-2 liters", "2-3 لتر": "2-3 liters", "أكثر من 3 لتر": "More than 3 liters", "مستوى النشاط": "Activity level", "خامل (جلوس معظم اليوم)": "Sedentary (sitting most of the day)", "نشاط خفيف": "Light activity", "نشاط متوسط": "Moderate activity", "نشاط عالي": "High activity", "ساعات النوم": "Hours of sleep", "الهدف": "Goal", "إنقاص وزن": "Lose weight", "زيادة وزن": "Gain weight", "تثبيت وزن": "Maintain weight", "دعم التعافي من إصابة": "Support injury recovery", "تحسين الصحة العامة": "Improve general health", "ملاحظات إضافية": "Additional notes", "فطار": "Breakfast", "سناك صباحي": "Morning snack", "غداء": "Lunch", "سناك عصر": "Afternoon snack", "عشاء": "Dinner", "سناك قبل النوم": "Bedtime snack", "موعدها": "Time", "موافقة على استخدام البيانات": "Consent to use your data", "بياناتك تستخدم لتجهيز خطة مناسبة لحالتك، ولن تُشارك مع أي جهات إعلانية.": "Your data is used to prepare a plan that fits your case and will not be shared with any advertisers.", "أوافق على استخدام بياناتي في العيادة": "I agree to the clinic using my data", "لازم توافق أولًا لاستكمال الإرسال": "You must agree first to submit", "السابق": "Previous", "التالي": "Next", "إرسال المعلومات": "Submit", "جاري الإرسال...": "Sending...", "تم إرسال بياناتك بنجاح، هنتواصل معاك قريبًا": "Your data was sent successfully. We will contact you soon.", "تم إرسال بياناتك بنجاح ✓": "Your data was sent successfully ✓", "هيتم التواصل معاك قريبًا.": "We will contact you soon.", "رجوع للصفحة الرئيسية": "Back to home", "حصل خطأ، حاول تاني": "Something went wrong, please try again", "تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني": "Could not reach the server. Check your internet and try again.", "اكتب الاسم ورقم التليفون أولاً": "Please enter your name and phone number first", "الاسم": "name", "التليفون": "phone number", "الطول": "height", "الوزن": "weight", "عدد الوجبات": "number of meals", "كمية المياه": "water intake"};
+var EN = {"استمارة بيانات المريض": "Patient intake form", "من فضلك املأ البيانات بدقة لتجهيز برنامج مناسب لحالتك.": "Please fill in your details accurately so we can prepare a plan that fits your case.", "البيانات الأساسية": "Basic information", "الاسم بالكامل": "Full name", "رقم التليفون": "Phone number", "السن": "Age", "النوع": "Sex", "اختر": "Select", "ذكر": "Male", "أنثى": "Female", "الطول (سم)": "Height (cm)", "الوزن (كجم)": "Weight (kg)", "الوظيفة": "Job", "نعم": "Yes", "لا": "No", "طبيعة الشغل": "Type of work", "مكتبي": "Desk job", "حركي": "Active job", "بتمشي لشغلك؟": "Do you walk to work?", "مدة المشي للشغل (بالساعات)": "Walking time to work (hours)", "الحالة الصحية": "Health status", "الشكوى الرئيسية": "Main complaint", "الأمراض المزمنة": "Chronic diseases", "سكر": "Diabetes", "ضغط": "Blood pressure", "كوليسترول/دهون": "Cholesterol/lipids", "غدة درقية": "Thyroid", "تكيسات المبايض": "PCOS", "أمراض قلب": "Heart disease", "أنيميا": "Anemia", "كلى": "Kidney", "كبد": "Liver", "قولون عصبي": "IBS", "سمنة": "Obesity", "هشاشة عظام": "Osteoporosis", "نقرس": "Gout", "حساسية صدر/ربو": "Chest allergy/asthma", "نوع السكر": "Diabetes type", "النوع الأول": "Type 1", "النوع الثاني": "Type 2", "السكر التراكمي (%)": "HbA1c (%)", "تحاليل السكر": "Blood sugar tests", "صائم": "Fasting", "فاطر": "Post-meal", "السكر الصائم (mg/dL)": "Fasting blood sugar (mg/dL)", "السكر الفاطر (mg/dL)": "Post-meal blood sugar (mg/dL)", "قياس الضغط الحالي (mmHg)": "Current blood pressure (mmHg)", "الانقباضي (العلوي) مثل 120": "Systolic (upper), e.g. 120", "الانبساطي (السفلي) مثل 80": "Diastolic (lower), e.g. 80", "تحليل الكوليسترول (mg/dL)": "Cholesterol test (mg/dL)", "الكوليسترول الكلي": "Total cholesterol", "الضار LDL": "LDL (bad)", "النافع HDL": "HDL (good)", "الدهون الثلاثية": "Triglycerides", "تحليل الغدة الدرقية": "Thyroid test", "تحليل الأنيميا": "Anemia test", "الهيموجلوبين Hb (g/dL)": "Hemoglobin Hb (g/dL)", "الفيريتين (ng/mL)": "Ferritin (ng/mL)", "الحديد (µg/dL)": "Iron (µg/dL)", "فيتامين B12 (pg/mL)": "Vitamin B12 (pg/mL)", "أمراض أخرى": "Other conditions", "الأدوية الحالية": "Current medications", "هل أحد من العائلة يعاني من أمراض مزمنة؟": "Does anyone in your family have chronic diseases?", "نوع المرض": "Type of disease", "من هو الشخص؟ (مثل الأب، الأم، الأخ)": "Who is the person? (e.g. father, mother, brother)", "عمليات جراحية / إصابات سابقة": "Previous surgeries / injuries", "حمل أو رضاعة (للسيدات)": "Pregnancy or breastfeeding (women)", "لا ينطبق": "Not applicable", "حامل": "Pregnant", "مرضعة": "Breastfeeding", "العادات الغذائية": "Eating habits", "حساسية الأكل": "Food allergies", "لاكتوز (لبن)": "Lactose (milk)", "جلوتين (قمح)": "Gluten (wheat)", "مكسرات": "Nuts", "بيض": "Eggs", "أسماك/مأكولات بحرية": "Fish/seafood", "فول سوداني": "Peanuts", "لبن": "Milk", "جبنة": "Cheese", "زبادي": "Yogurt", "آيس كريم": "Ice cream", "منتجات ألبان أخرى": "Other dairy products", "عيش": "Bread", "مكرونة": "Pasta", "بسكويت/معجنات": "Biscuits/pastries", "شوربة/صلصات فيها دقيق": "Soups/sauces containing flour", "لوز": "Almonds", "فستق": "Pistachios", "جوز": "Walnuts", "بندق": "Hazelnuts", "كاجو": "Cashews", "بياض البيض": "Egg white", "صفار البيض": "Egg yolk", "كيك/مايونيز": "Cake/mayonnaise", "جمبري": "Shrimp", "سمك": "Fish", "كابوريا": "Crab", "سبيط/كاليماري": "Squid/calamari", "فول سوداني نيء": "Raw peanuts", "زبدة فول سوداني": "Peanut butter", "سناكس/حلويات بفول سوداني": "Snacks/sweets with peanuts", "الأعراض": "Symptoms", "مثل: حكة، تورم، إسهال، ضيق تنفس...": "e.g. itching, swelling, diarrhea, shortness of breath...", "أكل تحبه": "Foods you like", "مثل: كشري، دجاج، فواكه...": "e.g. koshari, chicken, fruit...", "أكل لا تحبه أو تتجنبه": "Foods you dislike or avoid", "عدد الوجبات في اليوم": "Meals per day", "كمية المياه يوميًا": "Daily water intake", "أقل من لتر": "Less than 1 liter", "1-2 لتر": "1-2 liters", "2-3 لتر": "2-3 liters", "أكثر من 3 لتر": "More than 3 liters", "مستوى النشاط": "Activity level", "خامل (جلوس معظم اليوم)": "Sedentary (sitting most of the day)", "نشاط خفيف": "Light activity", "نشاط متوسط": "Moderate activity", "نشاط عالي": "High activity", "ساعات النوم": "Hours of sleep", "الهدف": "Goal", "إنقاص وزن": "Lose weight", "زيادة وزن": "Gain weight", "تثبيت وزن": "Maintain weight", "دعم التعافي من إصابة": "Support injury recovery", "تحسين الصحة العامة": "Improve general health", "ملاحظات إضافية": "Additional notes", "فطار": "Breakfast", "سناك صباحي": "Morning snack", "غداء": "Lunch", "سناك عصر": "Afternoon snack", "عشاء": "Dinner", "سناك قبل النوم": "Bedtime snack", "موعدها": "Time", "موافقة على استخدام البيانات": "Consent to use your data", "بياناتك تستخدم لتجهيز خطة مناسبة لحالتك، ولن تُشارك مع أي جهات إعلانية.": "Your data is used to prepare a plan that fits your case and will not be shared with any advertisers.", "أوافق على استخدام بياناتي في العيادة": "I agree to the clinic using my data", "لازم توافق أولًا لاستكمال الإرسال": "You must agree first to submit", "السابق": "Previous", "التالي": "Next", "إرسال المعلومات": "Submit", "جاري الإرسال...": "Sending...", "تم إرسال بياناتك بنجاح، هنتواصل معاك قريبًا": "Your data was sent successfully. We will contact you soon.", "تم إرسال بياناتك بنجاح": "Your data was sent successfully", "هيتم التواصل معاك قريبًا.": "We will contact you soon.", "رجوع للصفحة الرئيسية": "Back to home", "حصل خطأ، حاول تاني": "Something went wrong, please try again", "تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني": "Could not reach the server. Check your internet and try again.", "اكتب الاسم ورقم التليفون أولاً": "Please enter your name and phone number first", "الاسم": "name", "التليفون": "phone number", "الطول": "height", "الوزن": "weight", "عدد الوجبات": "number of meals", "كمية المياه": "water intake"};
 var LANG = "ar";
 try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
 function t(s) { return (LANG === "en" && EN.hasOwnProperty(s)) ? EN[s] : s; }
 function trStr(s) {
   var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim();
   if (!core) return s;
+  var o = ovr(core);
+  if (o) return lead + o + trail;
+  if (LANG !== "en") return s;
   if (EN.hasOwnProperty(core)) return lead + EN[core] + trail;
   var m = core.match(/^الوجبة (\d+) — النوع$/);
   if (m) return lead + "Meal " + m[1] + " — type" + trail;
@@ -211,22 +214,40 @@ function trStr(s) {
 }
 /* Translate visible text only. Option values / checkbox values stay Arabic (payload unchanged). */
 function translateDom(root) {
-  if (LANG !== "en") return;
-  root.querySelectorAll("option").forEach(function(o) {
+  if (LANG !== "en" && !Object.keys(FS).length) return;
+  if (LANG === "en") root.querySelectorAll("option").forEach(function(o) {
     if (!o.hasAttribute("value")) o.setAttribute("value", o.textContent);
   });
   var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, nodes = [];
   while ((n = w.nextNode())) nodes.push(n);
   nodes.forEach(function(x) { x.nodeValue = trStr(x.nodeValue); });
-  root.querySelectorAll("[placeholder]").forEach(function(e) { e.setAttribute("placeholder", t(e.getAttribute("placeholder"))); });
+  if (LANG === "en") root.querySelectorAll("[placeholder]").forEach(function(e) { e.setAttribute("placeholder", t(e.getAttribute("placeholder"))); });
 }
 function applyChrome() {
   var en = LANG === "en";
   document.documentElement.lang = en ? "en" : "ar";
   document.documentElement.dir = en ? "ltr" : "rtl";
-  document.title = en ? "Patient intake form | Dr. Ola Khaled" : "استمارة بيانات المريض | د/ علا خالد";
+  var ttl = FS[en ? "form.title.en" : "form.title"];
+  document.title = (ttl && ttl.trim() ? ttl : (en ? "Patient intake form" : "استمارة بيانات المريض")) + (en ? " | Dr. Ola Khaled" : " | د/ علا خالد");
   var lb = document.getElementById("langBtn"); if (lb) lb.textContent = en ? "ع" : "EN";
   var hl = document.getElementById("homeLink"); if (hl) hl.textContent = en ? "\u2190 Home" : "الرئيسية \u2190";
+}
+/* نصوص قابلة للتعديل من لوحة التحكم (form.*). لو فاضية بنرجع للنص الأصلي */
+var FS = {};
+var FORMKEYS = {
+  "استمارة بيانات المريض": "form.title",
+  "من فضلك املأ البيانات بدقة لتجهيز برنامج مناسب لحالتك.": "form.subtitle",
+  "موافقة على استخدام البيانات": "form.consent.title",
+  "بياناتك تستخدم لتجهيز خطة مناسبة لحالتك، ولن تُشارك مع أي جهات إعلانية.": "form.consent.text",
+  "أوافق على استخدام بياناتي في العيادة": "form.consent.label",
+  "تم إرسال بياناتك بنجاح": "form.success.title",
+  "هيتم التواصل معاك قريبًا.": "form.success.text"
+};
+function ovr(core) {
+  var k = FORMKEYS[core];
+  if (!k) return null;
+  var v = FS[LANG === "en" ? k + ".en" : k];
+  return (typeof v === "string" && v.trim()) ? v : null;
 }
 var doneState = false;
 function setLang(en) {
@@ -690,7 +711,7 @@ function showToast(text,kind){
 
 var sending = false;
 function showDone() {
-  app.innerHTML = '<div class="c" style="text-align:center"><h2 class="ok">تم إرسال بياناتك بنجاح ✓</h2><p class="s">هيتم التواصل معاك قريبًا.</p><a href="/" style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--g') || '#0f766e') + ';font-weight:600">رجوع للصفحة الرئيسية</a></div>';
+  app.innerHTML = '<div class="c" style="text-align:center"><h2 class="ok">تم إرسال بياناتك بنجاح</h2><p class="s">هيتم التواصل معاك قريبًا.</p><a href="/" style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--g') || '#0f766e') + ';font-weight:600">رجوع للصفحة الرئيسية</a></div>';
   translateDom(app);
   window.scrollTo(0, 0);
 }
@@ -818,6 +839,24 @@ function printView(r) {
 window.render = render;
 applyChrome();
 render();
+
+/* ألوان ونصوص من لوحة التحكم (آمن: لو الطلب فشل الصفحة تفضل زي ما هي) */
+fetch("/api/settings", { cache: "no-store" }).then(function(r) { return r.ok ? r.json() : []; }).then(function(list) {
+  if (!Array.isArray(list) || !list.length) return;
+  var HEX = /^#[0-9a-f]{6}$/i, root = document.documentElement.style;
+  list.forEach(function(x) {
+    if (x.key.indexOf("form.") === 0 && typeof x.value === "string") FS[x.key] = x.value.slice(0, 600);
+    var m = { "theme.primary": "--g", "theme.secondary": "--g2", "theme.bg": "--bg", "theme.surface": "--surface", "theme.ink": "--ink", "theme.muted": "--m" }[x.key];
+    if (m && HEX.test(x.value)) root.setProperty(m, x.value);
+    if (x.key === "theme.primary" && HEX.test(x.value)) {
+      var n = parseInt(x.value.slice(1), 16), f = function(v) { return Math.max(0, Math.round(v * 0.8)); };
+      root.setProperty("--g-hover", "rgb(" + f(n >> 16) + "," + f((n >> 8) & 255) + "," + f(n & 255) + ")");
+    }
+  });
+  applyChrome();
+  if (!doneState && document.getElementById("cs")) { savedData = collect(); render(); }
+  else if (doneState) showDone();
+}).catch(function() {});
 
 </script>
 </body>

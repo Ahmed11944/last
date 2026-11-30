@@ -1009,12 +1009,12 @@ function statHtml(n) {
   let live = "";
   if (n === 2) {
     live = `<div class="notice" style="margin:0">الرقم ده تراكمي: بيزيد أول مرة تخلّي حالة استمارة "تمت المتابعة"، ومبيقلش لو حذفتي السجل أو رجّعتي حالته. وكل استمارة بتتحسب مرة واحدة بس.</div>
-      <div class="field"><label>رقم أساس يبدأ منه العدّاد (اختياري)</label><input type="number" min="0" max="999999999" data-fk="stats.2.base" value="${esc(effective("stats.2.base"))}" dir="ltr"></div>
+      <div class="field"><label>رقم أساس يبدأ منه العدّاد (اختياري)</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="9" data-fk="stats.2.base" value="${esc(effective("stats.2.base"))}" dir="ltr"></div>
       <span class="field-hint">الرقم في الموقع = الأساس + عدد حالات المتابعة، وبيتحدّث لوحده. حقل "الرقم" فوق الموقع بيتجاهله في الرقم ده.</span>`;
   }
   return `<div class="stat-edit"><div class="stat-edit-h">رقم ${n}</div>
     <div class="stat-row">
-      <div class="field"><label>الرقم</label><input type="number" min="0" max="999999999" data-fk="${kv}" value="${esc(effective(kv))}" dir="ltr"></div>
+      <div class="field"><label>الرقم</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="9" data-fk="${kv}" value="${esc(effective(kv))}" dir="ltr"></div>
       <div class="field"><label>الرمز بعد الرقم</label><select data-fk="${ks}"><option value="none"${sv === "none" ? " selected" : ""}>بدون</option><option value="+"${sv === "+" ? " selected" : ""}>+</option><option value="%"${sv === "%" ? " selected" : ""}>%</option></select></div>
     </div>
     <div class="field"><label>الوصف</label><div class="bi"><div><span class="lang-tag">عربي</span>${fieldInput(kl, {}, effective(kl), false)}</div><div><span class="lang-tag">English</span>${fieldInput(kl + ".en", {}, effective(kl + ".en"), true)}</div></div></div>${live}</div>`;
@@ -1172,6 +1172,7 @@ function bindEditor() {
     const k = t.dataset.fk; if (!k) return;
     if (t.dataset.color) { const tx = root.querySelector(`[data-colortext][data-fk="${k}"]`); tx.value = t.value; }
     if (t.dataset.colortext) { if (!/^#[0-9a-f]{6}$/i.test(t.value)) return; const sw = root.querySelector(`[data-color][data-fk="${k}"]`); sw.value = t.value; }
+    if (/^stats\.\d\.(value|base)$/.test(k)) { const nv = t.value.replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, (c) => c.charCodeAt(0) - 0x6F0).replace(/\D/g, ""); if (nv !== t.value) t.value = nv; }
     draft[k] = t.dataset.check ? (t.checked ? "show" : "hide") : t.value;
     if (k.startsWith("theme.")) paintPreview();
     updateBar();

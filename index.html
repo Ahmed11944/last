@@ -875,7 +875,7 @@ function applySettings(S){
 
  // الأرقام: القيمة والرمز (+ أو %) والاسم بالعربي والإنجليزي
  $$("#stats .stat").forEach((st,i)=>{const n=i+1,c=st.querySelector(".cnt"),v=S["stats."+n+".value"],sf=S["stats."+n+".suffix"];
-  if(c&&/^\d{1,9}$/.test(v||"")){c.dataset.n=v;c.textContent=v}
+  if(c&&/^\d{1,9}$/.test(v||"")){c.dataset.n=v;if(c._seen&&!c.dataset.live)countTo(c);else if(!c._seen)c.textContent=0}
   if(sf!=null&&sf!==""){let f=st.querySelector(".suf");if(!f){f=el("span","suf");c.after(f)}f.textContent=sf==="none"?"":sf}});
 
  if(S["seo.title"])document.title=S["seo.title"];
@@ -951,12 +951,13 @@ rio.observe($("#results"));
 /* عدّاد الأرقام في شريط الإحصائيات */
 function countTo(el,dec,ms){
  if(!el)return;
- const to=+el.dataset.n||0,d=ms||1200,t0=performance.now();
- (function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3),v=to*e;
+ const d=ms||1200,t0=performance.now(),tok=(el._tk=(el._tk||0)+1);
+ (function tick(t){if(el._tk!==tok)return;
+  const to=+el.dataset.n||0,p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3),v=to*e;
   el.textContent=dec?v.toFixed(dec):Math.round(v);
   if(p<1)requestAnimationFrame(tick);else el.textContent=dec?to.toFixed(dec):to})(t0);
 }
-const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);countTo(x.target)}),{threshold:.4});
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);x.target._seen=1;countTo(x.target)}),{threshold:.4});
 $$(".cnt").forEach(el=>cio.observe(el));
 
 /* عدّاد حالات المتابعة: بياخد الرقم من /api/public-stats حسب اللي الدكتورة تحسبه في الأدمن */

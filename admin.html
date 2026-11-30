@@ -294,18 +294,18 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<"
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-let pw = "";
 let tab = "records";
 let settings = {};   // key -> value
 let rows = [];       // patients
 let trash = [];
 
 /* ---------- API ---------- */
+// الدخول بكوكي جلسة HttpOnly (من /api/login). أي تعديل يبعت هيدر x-req ضد CSRF.
 function apiIntakes(method, qs) {
-  return fetch("/api/intakes" + (qs || ""), { method: method, headers: { "x-admin-password": pw } });
+  return fetch("/api/intakes" + (qs || ""), { method: method, headers: method === "GET" ? {} : { "x-req": "1" } });
 }
 function apiSettings(method, body) {
-  const headers = { "x-admin-password": pw };
+  const headers = method === "GET" ? {} : { "x-req": "1" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   return fetch("/api/settings", { method: method, headers: headers, body: body === undefined ? undefined : JSON.stringify(body) });
 }
@@ -327,8 +327,11 @@ function saveSetting(key, value) {
 }
 
 /* ---------- Auth ---------- */
-function clearPw() { pw = ""; try { sessionStorage.removeItem("pw"); localStorage.removeItem("pw"); } catch (e) {} }
-function loginView(msg) {
+// كلمة السر لا تُخزن في المتصفح أبدًا؛ الجلسة كوكي HttpOnly فقط
+function doLogout() {
+  fetch("/api/logout", { method: "POST", headers: { "x-req": "1" } }).catch(() => {}).then(() => loginView());
+}
+function loginView(msg, needTotp) {
   document.body.classList.remove("logged-in");
   $("#mainArea").style.minHeight = "100vh";
   $("#mainArea").style.display = "grid";
@@ -339,9 +342,10 @@ function loginView(msg) {
       <p style="color:var(--m);font-size:0.95rem;margin-bottom:18px">سجّل الدخول لإدارة الموقع والمرضى</p>
       <form id="lf" onsubmit="return false;">
         <div class="field"><label>كلمة السر</label><input id="pw" name="password" type="password" autocomplete="current-password"></div>
+        <div class="field" id="totpField" style="${needTotp ? "" : "display:none"}"><label>كود التحقق (من تطبيق المصادقة)</label><input id="tc" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr"></div>
         <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
-          <input type="checkbox" id="rm" style="width:auto;height:auto" checked>
-          <label for="rm" style="margin:0;font-size:0.9rem;color:var(--m);cursor:pointer">تذكرني على الجهاز ده</label>
+          <input type="checkbox" id="rm" style="width:auto;height:auto">
+          <label for="rm" style="margin:0;font-size:0.9rem;color:var(--m);cursor:pointer">فضّلني مسجل على الجهاز ده</label>
         </div>
         <button id="lb" class="btn full" style="margin-top:14px">دخول</button>
       </form>
@@ -349,10 +353,25 @@ function loginView(msg) {
     </div>`;
   document.getElementById("lf").onsubmit = (e) => {
     e.preventDefault();
-    pw = document.getElementById("pw").value;
-    if (document.getElementById("rm").checked) { try { localStorage.setItem("pw", pw); } catch(e){} }
-    else { try { sessionStorage.setItem("pw", pw); } catch(e){} }
-    loadAll();
+    const btn = document.getElementById("lb");
+    btn.disabled = true;
+    fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-req": "1" },
+      body: JSON.stringify({
+        password: document.getElementById("pw").value,
+        code: document.getElementById("tc").value.trim(),
+        persist: document.getElementById("rm").checked
+      })
+    })
+      .then((r) => r.json().then((j) => ({ status: r.status, j: j })))
+      .then((x) => {
+        btn.disabled = false;
+        if (x.j && x.j.ok) { loadAll(); return; }
+        if (x.j && x.j.error === "totp_required") { loginView("أدخل كود التحقق من تطبيق المصادقة", true); return; }
+        loginView((x.j && x.j.error) || "كلمة السر غير صحيحة. حاول مرة أخرى.", needTotp);
+      })
+      .catch(() => { btn.disabled = false; loginView("تعذر الاتصال بالسيرفر", needTotp); });
   };
 }
 
@@ -361,7 +380,7 @@ function loadAll() {
   $("#app").innerHTML = '<div class="card" style="padding:20px"><p style="color:var(--m)">جاري التحميل...</p></div>';
   Promise.all([apiIntakes("GET"), apiIntakes("GET", "?trash=1"), apiSettings("GET")])
     .then((rs) => {
-      if (rs[0].status === 401) { clearPw(); loginView("كلمة السر غير صحيحة. حاول مرة أخرى."); return null; }
+      if (rs[0].status === 401) { loginView(); return null; }
       if (!rs[0].ok || !rs[1].ok || !rs[2].ok) throw new Error("x");
       return Promise.all([rs[0].json(), rs[1].json(), rs[2].json()]);
     })
@@ -374,7 +393,7 @@ function loadAll() {
       tab = "records";
       return loadDefaults().then(render);
     })
-    .catch(() => { clearPw(); loginView("تعذر التحميل. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."); });
+    .catch(() => { loginView("تعذر التحميل. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."); });
 }
 function mapRows(j) {
   return j.map((x) => {
@@ -406,7 +425,7 @@ function render() {
     </div>
     <div id="tabContent"></div>
   `;
-  document.getElementById("btnLogout").onclick = () => { clearPw(); loginView(); };
+  document.getElementById("btnLogout").onclick = doLogout;
 
   $$(".sidebar-item").forEach((el) => {
     el.classList.toggle("active", el.dataset.tab === active);
@@ -455,7 +474,7 @@ function attachTabHandlers(active) {
     document.getElementById("t1").onclick = () => { tab = "records"; render(); };
     document.getElementById("t2").onclick = () => { tab = "trash"; render(); };
     document.getElementById("ex").onclick = exportCsv;
-    document.getElementById("lo").onclick = () => { clearPw(); loginView(); };
+    document.getElementById("lo").onclick = doLogout;
     const em = document.getElementById("em");
     if (em) em.onclick = emptyTrash;
     document.getElementById("q").oninput = drawList;
@@ -568,24 +587,24 @@ function act(a, i) {
   const id = encodeURIComponent(r.id), name = r.name || "";
   if (a === "del") {
     if (!confirm("هل أنت متأكد من نقل سجل " + name + " إلى سلة المحذوفات؟")) return;
-    fetch("/api/intakes?id=" + id, { method: "DELETE", headers: { "x-admin-password": pw } })
+    fetch("/api/intakes?id=" + id, { method: "DELETE", headers: { "x-req": "1" } })
       .then((res) => { if (!res.ok) throw new Error(); rows.splice(i, 1); r.del = Date.now(); trash.unshift(r); render(); })
       .catch(() => alert("تعذر تنفيذ العملية"));
   } else if (a === "restore") {
     if (!confirm("هل تريد استرجاع سجل " + name + "؟")) return;
-    fetch("/api/intakes?action=restore&id=" + id, { method: "POST", headers: { "x-admin-password": pw } })
+    fetch("/api/intakes?action=restore&id=" + id, { method: "POST", headers: { "x-req": "1" } })
       .then((res) => { if (!res.ok) throw new Error(); trash.splice(i, 1); r.del = 0; rows.push(r); rows.sort((x, y) => y.ts - x.ts); render(); })
       .catch(() => alert("تعذر تنفيذ العملية"));
   } else if (a === "perm") {
     if (!confirm("حذف نهائي لسجل " + name + "؟ لا يمكن التراجع.")) return;
-    fetch("/api/intakes?id=" + id + "&permanent=1", { method: "DELETE", headers: { "x-admin-password": pw } })
+    fetch("/api/intakes?id=" + id + "&permanent=1", { method: "DELETE", headers: { "x-req": "1" } })
       .then((res) => { if (!res.ok) throw new Error(); trash.splice(i, 1); render(); })
       .catch(() => alert("تعذر تنفيذ العملية"));
   }
 }
 function emptyTrash() {
   if (!confirm("سيُحذف كل السجلات في السلة نهائيًا (" + trash.length + "). متأكد؟")) return;
-  fetch("/api/intakes?empty=1", { method: "DELETE", headers: { "x-admin-password": pw } })
+  fetch("/api/intakes?empty=1", { method: "DELETE", headers: { "x-req": "1" } })
     .then((res) => { if (!res.ok) throw new Error(); trash = []; render(); })
     .catch(() => alert("تعذر تنفيذ العملية"));
 }
@@ -942,15 +961,15 @@ window.updateSetting = (k) => {
 };
 window.deleteSetting = (k) => {
   if (!confirm("احذف الإعداد " + k + "؟")) return;
-  fetch("/api/settings?key=" + encodeURIComponent(k), { method: "DELETE", headers: { "x-admin-password": pw } })
+  fetch("/api/settings?key=" + encodeURIComponent(k), { method: "DELETE", headers: { "x-req": "1" } })
     .then((r) => { if (!r.ok) throw new Error(); delete settings[k]; render(); toast("تم الحذف", "ok"); })
     .catch(() => toast("فشل الحذف", "bad"));
 };
 
 /* ---------- Init ---------- */
-var saved = "";
-try { saved = localStorage.getItem("pw") || sessionStorage.getItem("pw") || ""; } catch (e) {}
-if (saved) { pw = saved; loadAll(); } else loginView();
+// نظّف أي كلمة سر متخزنة من النظام القديم، وادخل بالجلسة لو لسه صالحة
+try { localStorage.removeItem("pw"); sessionStorage.removeItem("pw"); } catch (e) {}
+loadAll();
 </script>
 
 </body>

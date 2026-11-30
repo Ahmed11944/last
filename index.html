@@ -266,16 +266,14 @@ h2{
 /* BMI & water tools */
 input[type=range]{width:100%;accent-color:var(--g)}
 .big{font-size:44px;font-weight:800;color:var(--g);line-height:1.2}
-.bar{height:12px;border-radius:9px;direction:ltr;position:relative;margin:18px 0 8px;background:#ece5d3}
-.bar-fill{
-  position:absolute;
-  top:0;left:0;bottom:0;
-  background:linear-gradient(90deg,#60a5fa 0 14%,#34d399 14% 40%,#fbbf24 40% 60%,#f87171 60%);
-  border-radius:9px;
-  width:50%;
-  transition:width 400ms var(--ease-out);
-}
-.mk{position:absolute;top:-6px;width:8px;height:24px;background:var(--ink);border-radius:6px;transition:left 400ms var(--ease-out)}
+.bar{height:14px;border-radius:9px;direction:ltr;position:relative;margin:20px 0 6px;background:linear-gradient(90deg,#3b82f6 0 14%,#22a05a 14% 40%,#f59e0b 40% 60%,#ea580c 60% 80%,#b91c1c 80% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.bar:after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(90deg,transparent calc(14% - 1px),#fff calc(14% - 1px) 14%,transparent 14% calc(40% - 1px),#fff calc(40% - 1px) 40%,transparent 40% calc(60% - 1px),#fff calc(60% - 1px) 60%,transparent 60% calc(80% - 1px),#fff calc(80% - 1px) 80%,transparent 80%);opacity:.9;pointer-events:none}
+.mk{position:absolute;top:-7px;width:10px;height:28px;margin-left:-5px;background:#fff;border:3px solid var(--bc,var(--ink));border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left 400ms var(--ease-out),border-color 300ms;z-index:1}
+.scale{position:relative;height:16px;direction:ltr;font-size:11px;color:var(--m);font-weight:700}
+.scale span{position:absolute;transform:translateX(-50%)}
+.bmi-res{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bmi-res .big{color:var(--bc,var(--g));transition:color 300ms}
+.bc-pill{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:800;font-size:15px;color:var(--bc,var(--g));border:2px solid var(--bc,var(--g));background:#fff;transition:color 300ms,border-color 300ms}
 .wt{display:flex;gap:16px;align-items:center;margin-top:16px}
 .gl{width:60px;height:96px;border:3px solid var(--g);border-radius:6px 6px 18px 18px;overflow:hidden;position:relative;flex:none}
 .gl i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#7dd3fc,#38bdf8);transition:height .6s var(--ease-out)}
@@ -305,11 +303,12 @@ input[type=range]{width:100%;accent-color:var(--g)}
   height:130px;
   border-radius:50%;
   margin:16px auto 8px;
-  background:conic-gradient(var(--g) calc(var(--p)*1deg),#ece5d3 0);
+  --rc:var(--g);background:conic-gradient(var(--rc) calc(var(--p)*3.6deg),#ece5d3 0);
   display:grid;
   place-items:center;
   transition:background 400ms var(--ease-out);
 }
+#hm{transition:color 300ms}
 .ring b{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--ink)}
 .bc{
   width:130px;
@@ -608,8 +607,8 @@ nav .l:hover::after{width:100%}
 <div class="grid">
 <div><label for="bh"><span data-en="Height">الطول</span>: <b id="bhv"></b> <span data-en="cm">سم</span></label><input type="range" id="bh" name="height" min="130" max="210" value="165">
 <label for="bw"><span data-en="Weight">الوزن</span>: <b id="bwv"></b> <span data-en="kg">كجم</span></label><input type="range" id="bw" name="weight" min="35" max="160" value="70"></div>
-<div><div class="big"><span id="bv"></span> <small style="font-size:16px;color:var(--m)">BMI</small></div><b id="bc"></b>
-<div class="bar"><span class="mk" id="mk"></span></div></div>
+<div id="bmir"><div class="bmi-res"><div class="big"><span id="bv"></span> <small style="font-size:16px;color:var(--m)">BMI</small></div><b id="bc" class="bc-pill"></b></div>
+<div class="bar" role="img" aria-label="BMI scale"><span class="mk" id="mk"></span></div><div class="scale" aria-hidden="true"><span style="left:14%">18.5</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:80%">35</span></div></div>
 <div class="wt"><div class="gl"><i id="gf"></i></div><div><span data-en="Approx. daily water">مياه يوميًا تقريبًا</span><div class="big"><span id="wl"></span> <span data-en="L">لتر</span></div><small><span data-en="about">حوالي</span> <span id="wg"></span> <span data-en="cups">كوب</span></small></div></div>
 </div></div>
 
@@ -688,19 +687,22 @@ addEventListener("scroll",()=>navEl.classList.toggle("sc",scrollY>8),{passive:tr
 
 /* حاسبة BMI والمياه */
 const isEn=()=>document.documentElement.lang==="en";
-function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.033;
+const BMI_C=["#1d4ed8","#15803d","#c2410c","#b91c1c","#7f1d1d"];
+function bmiLevel(b){return b<18.5?0:b<25?1:b<30?2:b<35?3:4}
+function bmiLabel(i){return [["أقل من الطبيعي","Below normal"],["وزن صحي","Healthy weight"],["زيادة وزن","Overweight"],["سمنة","Obese"],["سمنة شديدة","Severely obese"]][i][isEn()?1:0]}
+function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.033,lv=bmiLevel(b);
 $("#bhv").textContent=h;$("#bwv").textContent=w;$("#bv").textContent=b.toFixed(1);
-$("#bc").textContent=b<18.5?(isEn()?"Below normal":"أقل من الطبيعي"):b<25?(isEn()?"Healthy weight":"وزن صحي"):b<30?(isEn()?"Overweight":"زيادة وزن"):(isEn()?"Obese":"سمنة");
-$("#mk").style.left=Math.min(97,Math.max(0,(b-15)/25*100))+"%";
+$("#bc").textContent=bmiLabel(lv);$("#bmir").style.setProperty("--bc",BMI_C[lv]);
+$("#mk").style.left=Math.min(98,Math.max(2,(b-15)/25*100))+"%";
 $("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
 $("#bh").oninput=$("#bw").oninput=calc;calc();
 
 /* عادات (الأزرار نفسها ممكن تتعدل من لوحة التحكم) */
 function habitsMsg(p){return p>=80?(isEn()?"Excellent! Keep it up":"ممتاز! كمّل على كده"):p>=50?(isEn()?"Good, add one more habit tomorrow":"كويس، زوّد عادة واحدة بكرة"):(isEn()?"Start with one small habit":"ابدأ بعادة واحدة صغيرة")}
-function habitsReset(){$("#ring").style.setProperty("--p",0);$("#rv").textContent="0%";$("#hm").textContent=habitsMsg(0)}
+function habitsReset(){$("#ring").style.setProperty("--p",0);$("#ring").style.setProperty("--rc","var(--g)");$("#hm").style.color="";$("#rv").textContent="0%";$("#hm").textContent=habitsMsg(0)}
 $("#hbs").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");
  const total=$$("#hbs .chip").length||1,p=Math.round($$("#hbs .on").length/total*100);
- $("#ring").style.setProperty("--p",p);$("#rv").textContent=p+"%";
+ const hc=p>=80?"#15803d":p>=50?"#d97706":p>0?"#c2410c":"var(--g)";$("#ring").style.setProperty("--p",p);$("#ring").style.setProperty("--rc",hc);$("#hm").style.color=p>0?(p>=80?"#15803d":p>=50?"#b45309":"#c2410c"):"";$("#rv").textContent=p+"%";
  $("#hm").textContent=habitsMsg(p)};
 
 /* تنفس */

@@ -137,6 +137,56 @@ async function mail(subject, text) {
   } catch (e) {}
 }
 
+
+// ---------- إشعار الاستمارة الجديدة: تليجرام (الأساسي) + إيميل (اختياري) ----------
+// بنبعت الاسم والتليفون بس، من غير أي بيانات صحية. أي فشل هنا مبيأثرش على حفظ الاستمارة.
+// المتغيرات: TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID (تليجرام)، و RESEND_API_KEY و NOTIFY_EMAIL (إيميل اختياري)، و SITE_URL اختياري
+const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001F\u007F\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const siteUrl = () => String(process.env.SITE_URL || "https://life-style-not-diet-style.vercel.app").replace(/\/$/, "");
+async function tgSend(text) {
+  const t = process.env.TELEGRAM_BOT_TOKEN, c = process.env.TELEGRAM_CHAT_ID;
+  if (!t || !c) return "not_configured";
+  try {
+    const r = await fetch("https://api.telegram.org/bot" + encodeURIComponent(t) + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: String(c).trim(), text, disable_web_page_preview: true }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (r.ok) return "ok";
+    let d = ""; try { d = (await r.json()).description || ""; } catch (e) {}
+    return "error: " + r.status + " " + clean(d, 120);
+  } catch (e) { return "error: " + clean(e && e.name, 40); }
+}
+async function mailSend(subject, text) {
+  const k = process.env.RESEND_API_KEY, to = process.env.NOTIFY_EMAIL;
+  if (!k || !to) return "not_configured";
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: "Clinic <onboarding@resend.dev>", to: [to], subject, text }),
+      signal: AbortSignal.timeout(4000),
+    });
+    return r.ok ? "ok" : "error: " + r.status;
+  } catch (e) { return "error: " + clean(e && e.name, 40); }
+}
+async function notifyNew(name, phone) {
+  const n = clean(name, 60), p = clean(phone, 30), link = siteUrl() + "/admin";
+  const [telegram, email] = await Promise.all([
+    tgSend("استمارة جديدة وصلت\nالاسم: " + n + "\nالتليفون: " + p + "\n\nلوحة التحكم: " + link),
+    mailSend("استمارة جديدة من " + n, "وصلت استمارة جديدة.\nالاسم: " + n + "\nالتليفون: " + p + "\n\nافتحي لوحة التحكم لعرض التفاصيل: " + link),
+  ]).catch(() => ["error", "error"]);
+  return { telegram, email };
+}
+async function notifyTest() {
+  const [telegram, email] = await Promise.all([
+    tgSend("رسالة تجربة من موقع العيادة: الإشعارات شغالة."),
+    mailSend("تجربة إشعار الموقع", "رسالة تجربة: الإشعارات شغالة."),
+  ]).catch(() => ["error", "error"]);
+  return { telegram, email };
+}
+
 // ---------- تنظيف محتوى الموقع (whitelist) ----------
 const S = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n);
 const imgOk = (u) => {
@@ -174,4 +224,4 @@ function sanitizeContent(c) {
   };
 }
 
-module.exports = { mail, sanitizeContent, S, sha, safeEq, sb, ipHash, audit, signSession, verifySession, setSession, clearSession, getCookie, requireAuth, totp, verifyTotp, encStr, decStr, encObj, decObj };
+module.exports = { notifyNew, notifyTest, mail, sanitizeContent, S, sha, safeEq, sb, ipHash, audit, signSession, verifySession, setSession, clearSession, getCookie, requireAuth, totp, verifyTotp, encStr, decStr, encObj, decObj };

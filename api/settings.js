@@ -7,10 +7,12 @@ const L = require("./_lib");
 const KEY_RE = /^[A-Za-z0-9._-]{1,80}$/;
 
 // المفاتيح اللي يحق للزائر قراءتها من غير تسجيل دخول (الصفحة الرئيسية بتستخدمها)
-const PUBLIC_PREFIX = ["theme.", "nav.", "hero.", "about.", "tools.", "intake.", "faq.", "reviews.", "contact.", "footer.", "myths.", "sections.", "stats.", "booking.", "form.", "seo."];
+const PUBLIC_PREFIX = ["theme.", "nav.", "hero.", "about.", "tools.", "intake.", "faq.", "reviews.", "contact.", "footer.", "myths.", "sections.", "stats.", "booking.", "form.", "seo.", "results."];
 const PUBLIC_KEYS = ["photo", "habits", "myths", "faqs", "reviews"];
 const publicKey = (k) => PUBLIC_KEYS.indexOf(k) >= 0 || PUBLIC_PREFIX.some((p) => String(k).indexOf(p) === 0);
 // القائمة المسموحة للكتابة (whitelist): نفس مفاتيح الموقع العامة بس. أي مفتاح تاني بيترفض.
+// صور قبل/بعد تقيلة: مش بترجع مع الإعدادات العادية، الصفحة بتطلبها لوحدها (?imgs=1) لما القسم يقرّب
+const isImg = (k) => /^results\.\d+\.(before|after)$/.test(String(k));
 const writable = (k) => publicKey(k);
 const MAX_VALUE = 400000;   // يكفي صورة مصغّرة محفوظة كنص
 const MAX_ITEMS = 100;
@@ -35,7 +37,12 @@ module.exports = async (req, res) => {
       const rows = await r.json();
       // لوحة التحكم (بجلسة) بتشوف كل المفاتيح، والزائر بيشوف المفاتيح العامة بس
       if (L.verifySession(L.getCookie(req, "sid"))) return res.status(200).json(rows);
-      return res.status(200).json(rows.filter((x) => publicKey(x.key)));
+      if (String((req.query && req.query.imgs) || "") === "1") {
+        // الصور بترجع بس للخانات اللي الدكتورة أكدت فيها موافقة المريض (results.N.ok = show)
+        const okSlots = new Set(rows.filter((x) => /^results\.\d+\.ok$/.test(x.key) && x.value === "show").map((x) => x.key.split(".")[1]));
+        return res.status(200).json(rows.filter((x) => isImg(x.key) && okSlots.has(x.key.split(".")[1])));
+      }
+      return res.status(200).json(rows.filter((x) => publicKey(x.key) && !isImg(x.key)));
     }
 
     // أي كتابة أو حذف = جلسة الدكتورة (كوكي + هيدر x-req)

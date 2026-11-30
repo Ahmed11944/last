@@ -1,23 +1,7 @@
 // POST /api/submit -> يحفظ استمارة المريض في Supabase (مع حماية من الإرسال الوهمي)
 const crypto = require("crypto");
 
-// إشعار إيميل اختياري (Resend). بنبعت الاسم والتليفون بس، من غير أي بيانات صحية.
-async function notify(name, phone) {
-  const k = process.env.RESEND_API_KEY, to = process.env.NOTIFY_EMAIL;
-  if (!k || !to) return;
-  try {
-    await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: "Clinic <onboarding@resend.dev>",
-        to: [to],
-        subject: "استمارة جديدة من " + name,
-        text: "وصلت استمارة جديدة.\nالاسم: " + name + "\nالتليفون: " + phone + "\n\nافتح لوحة الدكتورة (/admin) لعرض التفاصيل.",
-      }),
-    });
-  } catch (e) {}
-}
+const L = require("./_lib");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
@@ -66,7 +50,8 @@ module.exports = async (req, res) => {
       console.error("Supabase error", r.status, await r.text());
       return res.status(500).json({ error: "تعذر حفظ البيانات" });
     }
-    await notify(name, phone);
+    // إشعار الدكتورة (تليجرام/إيميل): بيستنى 4 ثواني بالكتير ومبيفشلش الإرسال أبدًا
+    try { await L.notifyNew(name, phone); } catch (e) {}
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error(e);

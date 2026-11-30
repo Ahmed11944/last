@@ -784,7 +784,7 @@ $("#bc").textContent=bmiLabel(lv);$("#bmir").style.setProperty("--bc",BMI_C[lv])
 $("#mk").style.left=Math.min(98,Math.max(2,(b-15)/25*100))+"%";
 if(!clDirty&&$("#clH")){$("#clH").value=h;$("#clW").value=w;if(typeof calCal==="function")calCal()}
 $("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
-$("#bh").oninput=$("#bw").oninput=calc;calc();
+$("#bh").oninput=$("#bw").oninput=function(){numStop=true;calc()};calc();
 
 /* حاسبة السعرات (ميفلين سانت جيور) */
 function clv(id){return parseFloat($("#"+id).value)}
@@ -802,10 +802,10 @@ function calCal(){
  $("#clMk").style.borderColor=C;
  $("#clN").textContent=g==="lose"&&tdee-500<floor?(isEn()?"The target is kept at a safe minimum. Slow, supervised loss is better.":"الرقم متثبت عند حد أدنى آمن. النزول البطيء بمتابعة أحسن."):(isEn()?"An approximate daily target. Your plan with Dr. Ola is built around your real food.":"هدف يومي تقريبي. خطتك مع الدكتورة بتتبني على أكلك الحقيقي.");
 }
-function setSex(m){clSex=m?"m":"f";$("#clM").classList.toggle("on",m);$("#clF").classList.toggle("on",!m);$("#clM").setAttribute("aria-pressed",m);$("#clF").setAttribute("aria-pressed",!m);calCal()}
+function setSex(m){numStop=true;clSex=m?"m":"f";$("#clM").classList.toggle("on",m);$("#clF").classList.toggle("on",!m);$("#clM").setAttribute("aria-pressed",m);$("#clF").setAttribute("aria-pressed",!m);calCal()}
 $("#clM").onclick=()=>setSex(true);$("#clF").onclick=()=>setSex(false);
-["clA","clH","clW"].forEach(i=>$("#"+i).oninput=()=>{clDirty=true;calCal()});
-$("#clX").onchange=$("#clG").onchange=calCal;
+["clA","clH","clW"].forEach(i=>$("#"+i).oninput=()=>{numStop=true;clDirty=true;calCal()});
+$("#clX").onchange=$("#clG").onchange=function(){numStop=true;calCal()};
 calCal();
 
 /* عادات (الأزرار نفسها ممكن تتعدل من لوحة التحكم) */
@@ -949,24 +949,44 @@ const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)resLoa
 rio.observe($("#results"));
 
 /* عدّاد الأرقام في شريط الإحصائيات */
-const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
- const t0=performance.now(),d=1200;
- (function tick(t){if(x.target.dataset.live==="1"){x.target.textContent=x.target.dataset.n;return}const n=+x.target.dataset.n||0,p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);x.target.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(tick)})(t0);
-}),{threshold:.4});
+function countTo(el,dec,ms){
+ if(!el)return;
+ const to=+el.dataset.n||0,d=ms||1200,t0=performance.now();
+ (function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3),v=to*e;
+  el.textContent=dec?v.toFixed(dec):Math.round(v);
+  if(p<1)requestAnimationFrame(tick);else el.textContent=dec?to.toFixed(dec):to})(t0);
+}
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);countTo(x.target)}),{threshold:.4});
 $$(".cnt").forEach(el=>cio.observe(el));
 
 /* عدّاد حالات المتابعة: بياخد الرقم من /api/public-stats حسب اللي الدكتورة تحسبه في الأدمن */
 function applyLiveStats(S){
  const c=$("#stats .cnt[data-live='intakes']");if(!c)return;
  const raw=(S&&S["stats.2.base"])||"",base=Math.max(0,parseInt(raw,10)||0);
- const rule=["done","started","all"].indexOf((S&&S["stats.2.rule"])||"")>=0?S["stats.2.rule"]:"done";
- const paint=(n)=>{c.dataset.n=n;c.dataset.live="1";c.textContent=n;
-  const f=c.parentNode&&c.parentNode.querySelector(".suf");if(f&&n===0)f.textContent=""};
+ // الرقم تراكمي: بيزيد أول ما الحالة تبقى "تمت المتابعة" ومبيقلش بعد كده
+ const paint=(n)=>{c.dataset.n=n;
+  const f=c.parentNode&&c.parentNode.querySelector(".suf");if(f&&n===0)f.textContent="";
+  countTo(c)};
  fetch("/api/public-stats",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
-  if(!j||!j.ok||typeof j[rule]!=="number")return paint(base);
-  paint(base+j[rule]);
+  if(!j||!j.ok||typeof j.followups!=="number")return paint(base);
+  paint(base+j.followups);
  }).catch(()=>paint(base));
 }
+
+/* أرقام الحاسبات: بتتحرك من صفر للقيمة أول ما قسم الأدوات يظهر، وبعد كده أي تغيير فوري */
+let numStop=false;
+function animNum(el,dec){
+ if(!el||numStop)return;
+ const to=parseFloat(String(el.textContent).replace(/[^\d.]/g,""));
+ if(!isFinite(to))return;
+ const d=900,t0=performance.now();
+ (function tick(t){if(numStop)return;const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3),v=to*e;
+  el.textContent=dec?v.toFixed(dec):Math.round(v);
+  if(p<1)requestAnimationFrame(tick);else el.textContent=dec?to.toFixed(dec):to})(t0);
+}
+function animCalcNums(){[[$("#bv"),1],[$("#wl"),1],[$("#wg"),0],[$("#clT"),0],[$("#clB"),0],[$("#clK"),0]].forEach(function(p){animNum(p[0],p[1])})}
+const nio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;nio.unobserve(x.target);animCalcNums()}),{threshold:.2});
+if($("#tools"))nio.observe($("#tools"));
 
 /* تبديل اللغة عربي / English (القوائم والعناوين الرئيسية) */
 const langBtn=$("#langBtn");

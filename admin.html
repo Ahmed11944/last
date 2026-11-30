@@ -1003,16 +1003,14 @@ function slotHtml(n) {
     <label class="toggle consent-t"><input type="checkbox" data-fk="${p}ok" data-check="1" ${on ? "checked" : ""}><span class="toggle-slider"></span>عندي موافقة كتابية من المريض على نشر الصورتين</label>
     <span class="field-hint">الحالة مش هتظهر في الموقع غير لما الموافقة تكون متأكدة والصورتين موجودتين.</span></div>`;
 }
-const LIVE_RULES = [["done", "الحالات اللي تمت متابعتها فعلًا (حالة: تمت المتابعة)"], ["started", "الحالات اللي بدأت متابعة (تم التواصل + تمت المتابعة)"], ["all", "كل الاستمارات المستلمة"]];
 function statHtml(n) {
   const kv = "stats." + n + ".value", ks = "stats." + n + ".suffix", kl = "stats." + n + ".label";
   const sv = effective(ks) || "none";
   let live = "";
   if (n === 2) {
-    const rule = effective("stats.2.rule") || "done";
-    live = `<div class="field"><label>مين يتحسب في الرقم ده؟</label><select data-fk="stats.2.rule">${LIVE_RULES.map((o) => `<option value="${o[0]}"${rule === o[0] ? " selected" : ""}>${esc(o[1])}</option>`).join("")}</select></div>
+    live = `<div class="notice" style="margin:0">الرقم ده تراكمي: بيزيد أول مرة تخلّي حالة استمارة "تمت المتابعة"، ومبيقلش لو حذفتي السجل أو رجّعتي حالته. وكل استمارة بتتحسب مرة واحدة بس.</div>
       <div class="field"><label>رقم أساس يبدأ منه العدّاد (اختياري)</label><input type="number" min="0" max="999999999" data-fk="stats.2.base" value="${esc(effective("stats.2.base"))}" dir="ltr"></div>
-      <span class="field-hint">الرقم في الموقع = الأساس + عدد الحالات المحسوبة من الاستمارات، وبيتحدّث لوحده كل ما تغيّري حالة استمارة. حقل "الرقم" فوق الموقع بيتجاهله في الرقم ده.</span>`;
+      <span class="field-hint">الرقم في الموقع = الأساس + عدد حالات المتابعة، وبيتحدّث لوحده. حقل "الرقم" فوق الموقع بيتجاهله في الرقم ده.</span>`;
   }
   return `<div class="stat-edit"><div class="stat-edit-h">رقم ${n}</div>
     <div class="stat-row">

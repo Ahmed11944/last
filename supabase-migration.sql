@@ -29,3 +29,7 @@ create table if not exists site_content (
   updated_at timestamptz not null default now()
 );
 alter table site_content enable row level security;
+
+-- 4) حالة الاستمارة وملاحظات الدكتورة (للوحة التحكم الجديدة)
+alter table intakes add column if not exists status text not null default 'new';
+alter table intakes add column if not exists admin_note text;

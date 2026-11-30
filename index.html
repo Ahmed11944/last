@@ -6,6 +6,10 @@
 <title>د/ علا خالد | Life Style Not Diet Style</title>
 <meta name="description" content="عيادة د/ علا خالد: أسلوب حياة صحي مش دايت مؤقت. أدوات تفاعلية واستمارة بيانات.">
 <meta name="theme-color" content="#1b4332">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Life Style Not Diet Style">
+<meta property="og:image:alt" content="د/ علا خالد | Life Style Not Diet Style">
+<meta name="twitter:image" content="https://life-style-not-diet-style.vercel.app/og-image.jpg">
 <link rel="canonical" href="https://life-style-not-diet-style.vercel.app/">
 <meta property="og:url" content="https://life-style-not-diet-style.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
@@ -14,6 +18,7 @@
 <meta property="og:image" content="https://life-style-not-diet-style.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@drolakhaled36">
 <meta name="twitter:creator" content="@drolakhaled36">
@@ -278,6 +283,38 @@ input[type=range]{width:100%;accent-color:var(--g)}
 .gl{width:60px;height:96px;border:3px solid var(--g);border-radius:6px 6px 18px 18px;overflow:hidden;position:relative;flex:none}
 .gl i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#7dd3fc,#38bdf8);transition:height .6s var(--ease-out)}
 .note{font-size:13px;color:var(--m);margin-top:10px}
+
+/* حاسبة السعرات */
+.cal-grid{display:grid;gap:22px;grid-template-columns:1fr 1fr;align-items:start;margin-top:14px}
+.cal-form{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.cal-form .full{grid-column:1/-1}
+.cal-form label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+.cal-form input,.cal-form select{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #ddd3bd;border-radius:12px;padding:10px 12px;min-height:44px}
+.cal-form input:focus,.cal-form select:focus{outline:none;border-color:var(--g)}
+.seg{display:flex;gap:8px}.seg .chip{flex:1;text-align:center}
+.cal-res{--cc:var(--g);background:color-mix(in srgb,var(--cc) 7%,var(--surface));border:2px solid color-mix(in srgb,var(--cc) 35%,transparent);border-radius:20px;padding:20px;text-align:center;transition:background 300ms,border-color 300ms}
+.cal-res .big{color:var(--cc);transition:color 300ms}
+.cal-res .bc-pill{color:var(--cc);border-color:var(--cc)}
+.cal-sub{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.cal-sub div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:14px;color:var(--m)}
+.cal-sub b{display:block;color:var(--ink);font-size:20px}
+.cal-bar{height:10px;border-radius:9px;direction:ltr;position:relative;margin:16px 4px 4px;background:linear-gradient(90deg,#15803d 0 33%,#1d4ed8 33% 66%,#c2410c 66%)}
+.cal-bar .mk{top:-9px;height:28px;width:10px}
+/* قبل وبعد */
+.res-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.res-card{padding:16px}
+.res-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res-pair figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#ece5d3;aspect-ratio:3/4}
+.res-pair img{width:100%;height:100%;object-fit:cover;display:block}
+.res-pair figcaption{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:800;font-size:13px;padding:3px 12px;border-radius:99px}
+.res-card h3{margin:14px 0 4px;font-size:18px}
+.res-card p{color:var(--m);margin:0}
+.res-per{display:inline-block;margin-top:8px;font-weight:800;font-size:13px;color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--surface));padding:3px 12px;border-radius:99px}
+.res-empty{text-align:center;padding:34px 20px;border:2px dashed #d9cdb2;background:transparent;box-shadow:none}
+.res-empty svg{width:44px;height:44px;color:var(--g);opacity:.7;margin-bottom:8px}
+.res-empty b{display:block;font-size:18px}
+.res-empty p{color:var(--m);margin:6px 0 0}
+@media(max-width:700px){.cal-grid{grid-template-columns:1fr}.res-grid{grid-template-columns:1fr}}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{
   border:2px solid #ddd3bd;
@@ -612,6 +649,30 @@ nav .l:hover::after{width:100%}
 <div class="wt"><div class="gl"><i id="gf"></i></div><div><span data-en="Approx. daily water">مياه يوميًا تقريبًا</span><div class="big"><span id="wl"></span> <span data-en="L">لتر</span></div><small><span data-en="about">حوالي</span> <span id="wg"></span> <span data-en="cups">كوب</span></small></div></div>
 </div></div>
 
+<div class="card rv" id="calCard" style="grid-column:1/-1">
+<h3 data-k="tools.cal.title" data-en="Daily calorie calculator">حاسبة السعرات اليومية</h3>
+<p class="note" style="margin:0" data-k="tools.cal.note" data-en="An estimate using the Mifflin-St Jeor equation. For awareness only and not a medical prescription.">تقدير بمعادلة ميفلين سانت جيور. للتوعية فقط وليس وصفة طبية.</p>
+<div class="cal-grid">
+<div class="cal-form">
+<div class="full"><label id="clSexL" data-en="Sex">النوع</label><div class="seg" role="group" aria-labelledby="clSexL"><button type="button" class="chip on" id="clF" aria-pressed="true" data-en="Female">أنثى</button><button type="button" class="chip" id="clM" aria-pressed="false" data-en="Male">ذكر</button></div></div>
+<div><label for="clA" data-en="Age (years)">السن (سنة)</label><input type="number" id="clA" inputmode="numeric" min="15" max="90" value="30"></div>
+<div><label for="clH" data-en="Height (cm)">الطول (سم)</label><input type="number" id="clH" inputmode="numeric" min="120" max="220" value="165"></div>
+<div><label for="clW" data-en="Weight (kg)">الوزن (كجم)</label><input type="number" id="clW" inputmode="decimal" min="30" max="250" value="70"></div>
+<div><label for="clG" data-en="Goal">الهدف</label><select id="clG"><option value="lose" data-en="Lose weight">إنقاص الوزن</option><option value="keep" data-en="Maintain weight">تثبيت الوزن</option><option value="gain" data-en="Gain weight">زيادة الوزن</option></select></div>
+<div class="full"><label for="clX" data-en="Activity level">مستوى النشاط</label><select id="clX"><option value="1.2" data-en="Little or no exercise">قليل الحركة</option><option value="1.375" data-en="Light (1-3 days a week)" selected>نشاط خفيف (1-3 أيام في الأسبوع)</option><option value="1.55" data-en="Moderate (3-5 days a week)">نشاط متوسط (3-5 أيام)</option><option value="1.725" data-en="High (6-7 days a week)">نشاط عالي (6-7 أيام)</option><option value="1.9" data-en="Very high (physical job or training twice a day)">نشاط عالي جدًا (شغل بدني أو تمرين مرتين يوميًا)</option></select></div>
+</div>
+<div class="cal-res" id="clRes" aria-live="polite">
+<span data-en="Suggested daily calories">السعرات اليومية المقترحة</span>
+<div class="big"><span id="clT">0</span> <small style="font-size:16px;color:var(--m)" data-en="kcal">سعر</small></div>
+<b class="bc-pill" id="clP"></b>
+<div class="cal-bar" aria-hidden="true"><span class="mk" id="clMk"></span></div>
+<div class="cal-sub"><div><span data-en="Resting (BMR)">الأساسي (BMR)</span><b id="clB">0</b></div><div><span data-en="Maintenance">للتثبيت</span><b id="clK">0</b></div></div>
+<p class="note" id="clN" style="margin-top:10px"></p>
+</div>
+</div>
+<p class="note" data-k="tools.cal.disc" data-en="This number is an estimate. Needs differ with health conditions, medications and pregnancy, so check with Dr. Ola before changing your intake.">الرقم تقديري. الاحتياج بيختلف مع الحالة الصحية والأدوية والحمل، فاستشيري الدكتورة قبل ما تغيري أكلك.</p>
+</div>
+
 <div class="card rv" style="text-align:center"><h3 data-k="tools.habits.title" data-en="Check today's habits">فحص عاداتك النهارده</h3><p class="note" style="margin:0" data-k="tools.habits.note" data-en="Tap what you did">اضغط على اللي عملته</p>
 <div class="chips" id="hbs" style="justify-content:center;margin-top:10px">
 <button type="button" class="chip" data-en="Slept 7+ hours">نمت 7 ساعات أو أكتر</button><button type="button" class="chip" data-en="Drank enough water">شربت مياه كفاية</button><button type="button" class="chip" data-en="Walked 30 minutes">مشيت 30 دقيقة</button><button type="button" class="chip" data-en="Ate vegetables and fruit">أكلت خضار وفاكهة</button><button type="button" class="chip" data-en="Avoided sugary drinks">تجنبت المشروبات المحلاة</button><button type="button" class="chip" data-en="Less phone before bed">قللت الموبايل قبل النوم</button>
@@ -629,6 +690,15 @@ nav .l:hover::after{width:100%}
 <div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f" data-en="Is walking useless without a gym?">المشي مالوش لازمة من غير جيم؟</div><div class="fs b" data-en="Regular walking makes a real difference for blood sugar, blood pressure, mood and sleep.">المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم.</div></div></div>
 <div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f" data-en="Are carbs your enemy?">الكربوهيدرات عدوّك؟</div><div class="fs b" data-en="Type and amount are what matter. Whole grains are part of a balanced diet.">المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن.</div></div></div>
 </div>
+</div></section>
+
+<section id="results"><div class="w">
+<h2 class="rv" data-k="results.title" data-en="Before and after">قبل وبعد</h2>
+<p class="sub rv" data-k="results.sub" data-en="Real journeys, shared with the written consent of the patients.">رحلات حقيقية بموافقة كتابية من أصحابها.</p>
+<div class="res-grid" id="resGrid">
+<div class="card rv res-empty" id="resEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><b data-k="results.empty" data-en="Success stories are coming soon">قصص النجاح قريبًا</b><p data-k="results.emptysub" data-en="Before and after photos will appear here, only with the patient's consent.">صور قبل وبعد هتظهر هنا، وبس بموافقة صاحبها.</p></div>
+</div>
+<p class="note rv" style="text-align:center" data-k="results.consent" data-en="Photos are published with the written consent of the patients. Results vary from person to person.">الصور بتتنشر بموافقة كتابية من أصحابها. النتائج بتختلف من شخص لآخر.</p>
 </div></section>
 
 <section id="intake"><div class="w" style="max-width:720px"><div class="card rv" style="text-align:center;padding:36px 22px">
@@ -687,6 +757,7 @@ addEventListener("scroll",()=>navEl.classList.toggle("sc",scrollY>8),{passive:tr
 
 /* حاسبة BMI والمياه */
 const isEn=()=>document.documentElement.lang==="en";
+var clSex="f",clDirty=false;
 const BMI_C=["#1d4ed8","#15803d","#c2410c","#b91c1c","#7f1d1d"];
 function bmiLevel(b){return b<18.5?0:b<25?1:b<30?2:b<35?3:4}
 function bmiLabel(i){return [["أقل من الطبيعي","Below normal"],["وزن صحي","Healthy weight"],["زيادة وزن","Overweight"],["سمنة","Obese"],["سمنة شديدة","Severely obese"]][i][isEn()?1:0]}
@@ -694,8 +765,31 @@ function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.
 $("#bhv").textContent=h;$("#bwv").textContent=w;$("#bv").textContent=b.toFixed(1);
 $("#bc").textContent=bmiLabel(lv);$("#bmir").style.setProperty("--bc",BMI_C[lv]);
 $("#mk").style.left=Math.min(98,Math.max(2,(b-15)/25*100))+"%";
+if(!clDirty&&$("#clH")){$("#clH").value=h;$("#clW").value=w;if(typeof calCal==="function")calCal()}
 $("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
 $("#bh").oninput=$("#bw").oninput=calc;calc();
+
+/* حاسبة السعرات (ميفلين سانت جيور) */
+function clv(id){return parseFloat($("#"+id).value)}
+function calCal(){
+ const a=clv("clA"),h=clv("clH"),w=clv("clW"),act=clv("clX"),g=$("#clG").value,res=$("#clRes");
+ const ok=a>=15&&a<=90&&h>=120&&h<=220&&w>=30&&w<=250;
+ if(!ok){$("#clT").textContent="-";$("#clB").textContent="-";$("#clK").textContent="-";$("#clP").textContent="";$("#clN").textContent=isEn()?"Enter age 15-90, height 120-220 cm and weight 30-250 kg.":"اكتبي سن من 15 إلى 90، وطول من 120 إلى 220 سم، ووزن من 30 إلى 250 كجم.";return}
+ const bmr=10*w+6.25*h-5*a+(clSex==="m"?5:-161),tdee=bmr*act,floor=clSex==="m"?1500:1200;
+ let t=g==="lose"?Math.max(floor,tdee-500):g==="gain"?tdee+300:tdee;
+ const r10=x=>Math.round(x/10)*10,C={lose:"#15803d",keep:"#1d4ed8",gain:"#c2410c"}[g];
+ $("#clT").textContent=r10(t);$("#clB").textContent=r10(bmr);$("#clK").textContent=r10(tdee);
+ $("#clP").textContent={lose:["للتنحيف","To lose weight"],keep:["للتثبيت","To maintain"],gain:["للزيادة","To gain weight"]}[g][isEn()?1:0];
+ res.style.setProperty("--cc",C);
+ $("#clMk").style.left=Math.min(98,Math.max(2,g==="lose"?16:g==="keep"?50:83))+"%";
+ $("#clMk").style.borderColor=C;
+ $("#clN").textContent=g==="lose"&&tdee-500<floor?(isEn()?"The target is kept at a safe minimum. Slow, supervised loss is better.":"الرقم متثبت عند حد أدنى آمن. النزول البطيء بمتابعة أحسن."):(isEn()?"An approximate daily target. Your plan with Dr. Ola is built around your real food.":"هدف يومي تقريبي. خطتك مع الدكتورة بتتبني على أكلك الحقيقي.");
+}
+function setSex(m){clSex=m?"m":"f";$("#clM").classList.toggle("on",m);$("#clF").classList.toggle("on",!m);$("#clM").setAttribute("aria-pressed",m);$("#clF").setAttribute("aria-pressed",!m);calCal()}
+$("#clM").onclick=()=>setSex(true);$("#clF").onclick=()=>setSex(false);
+["clA","clH","clW"].forEach(i=>$("#"+i).oninput=()=>{clDirty=true;calCal()});
+$("#clX").onchange=$("#clG").onchange=calCal;
+calCal();
 
 /* عادات (الأزرار نفسها ممكن تتعدل من لوحة التحكم) */
 function habitsMsg(p){return p>=80?(isEn()?"Excellent! Keep it up":"ممتاز! كمّل على كده"):p>=50?(isEn()?"Good, add one more habit tomorrow":"كويس، زوّد عادة واحدة بكرة"):(isEn()?"Start with one small habit":"ابدأ بعادة واحدة صغيرة")}
@@ -780,6 +874,24 @@ function applySettings(S){
   const h=$('#aboutCards h3[data-c="'+n+'"]'),p=$('#aboutCards p[data-c="'+n+'"]');
   if(t&&h)h.textContent=t;if(x&&p)p.textContent=x});
 
+
+ // SEO والمشاركة (جوجل بيقرا التعديلات دي. معاينة واتساب وفيسبوك بتقرا الوسوم الثابتة في الملف)
+ const meta=(sel,v)=>{const m=document.querySelector(sel);if(m&&v)m.setAttribute("content",v)};
+ if(S["seo.title"]){meta('meta[property="og:title"]',S["seo.title"]);meta('meta[name="twitter:title"]',S["seo.title"])}
+ if(S["seo.description"]){meta('meta[property="og:description"]',S["seo.description"]);meta('meta[name="twitter:description"]',S["seo.description"])}
+ if(URLOK.test(S["seo.image"]||"")){meta('meta[property="og:image"]',S["seo.image"]);meta('meta[name="twitter:image"]',S["seo.image"])}
+ try{const ld=document.querySelector('script[type="application/ld+json"]'),o=JSON.parse(ld.textContent);
+  if(S["seo.title"])o.name=S["seo.title"];
+  if(S["seo.description"])o.description=S["seo.description"];
+  if(URLOK.test(S["seo.image"]||""))o.image=S["seo.image"];
+  if(S["contact.phone"]){const t=telHref(S["contact.phone"]);if(t)o.telephone=t}
+  if(S["contact.address"])o.address={"@type":"PostalAddress","streetAddress":S["contact.address"],"addressCountry":"EG"};
+  if(S["contact.hours"])o.openingHours=S["contact.hours"];
+  if(URLOK.test(S["contact.facebook"]||""))o.sameAs=[S["contact.facebook"]];
+  ld.textContent=JSON.stringify(o)}catch(e){}
+
+ // قبل وبعد: الصور بتتحمل لوحدها لما القسم يقرّب، وبس للخانات اللي موافقة المريض متأكدة فيها
+ RES_S=S;
  let L;
  if(L=parseList(S["about.cards"]))fill($("#aboutCards"),L,c=>{const d=el("div","card rv"),ic=el("span","ic");setIcon(ic,c.icon);d.append(ic,withEn(el("h3",0,c.title||""),c.title,c.title_en),withEn(el("p",0,c.text||""),c.text,c.text_en));return d});
  if(L=parseList(S.myths))fill($("#myths"),L,m=>{const d=el("div","fl rv"),i=el("div","fi");d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-pressed","false");
@@ -789,10 +901,35 @@ function applySettings(S){
   if(!L.length)S["sections.reviews"]="hide"}
  if(L=parseList(S.habits)){fill($("#hbs"),L,h=>{const b=withEn(el("button","chip",h.t||""),h.t,h.t_en);b.type="button";return b});habitsReset()}
 
- ["stats","about","tools","intake","faq","rev","contact"].forEach(s=>{
+ ["stats","about","tools","results","intake","faq","rev","contact"].forEach(s=>{
   const n=document.getElementById(s),k=s==="rev"?"reviews":s;
   if(n)n.style.display=S["sections."+k]==="hide"?"none":""});
 }
+
+/* قبل وبعد */
+var RES_S=null,resLoaded=false;
+function resLoad(){
+ if(resLoaded||!RES_S)return;
+ const slots=[1,2,3,4].filter(n=>RES_S["results."+n+".ok"]==="show");
+ if(!slots.length)return;
+ resLoaded=true;
+ fetch("/api/settings?imgs=1",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(list=>{
+  const I={};(list||[]).forEach(x=>I[x.key]=x.value);
+  const cards=slots.filter(n=>IMGOK.test(I["results."+n+".before"]||"")&&IMGOK.test(I["results."+n+".after"]||"")).map(n=>{
+   const c=el("div","card rv res-card"),p=el("div","res-pair");
+   [["before","قبل","Before"],["after","بعد","After"]].forEach(a=>{const f=el("figure"),i=new Image();i.src=I["results."+n+"."+a[0]];i.alt=a[1];i.loading="lazy";i.decoding="async";f.append(i,withEn(el("figcaption",0,a[1]),a[1],a[2]));p.append(f)});
+   c.append(p);
+   const cap=RES_S["results."+n+".caption"],per=RES_S["results."+n+".period"];
+   if(cap)c.append(withEn(el("h3",0,cap),cap,RES_S["results."+n+".caption.en"]));
+   if(per)c.append(withEn(el("span","res-per",per),per,RES_S["results."+n+".period.en"]));
+   return c});
+  if(!cards.length){resLoaded=false;return}
+  $("#resGrid").replaceChildren(...cards);
+  cards.forEach(c=>c.classList.add("in"));setLang(isEn())
+ }).catch(()=>{resLoaded=false});
+}
+const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)resLoad()}),{rootMargin:"400px"});
+rio.observe($("#results"));
 
 /* عدّاد الأرقام في شريط الإحصائيات */
 const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
@@ -809,7 +946,7 @@ function setLang(en){
  $$("[data-en]").forEach(n=>{const h=n.hasAttribute("data-html");if(!n.dataset.ar)n.dataset.ar=h?n.innerHTML:n.textContent;const v=en?n.dataset.en:n.dataset.ar;if(h)n.innerHTML=safeHtml(v);else n.textContent=v});
  if(langBtn)langBtn.textContent=en?"ع":"EN";
  try{localStorage.setItem("lang",en?"en":"ar")}catch(e){}
- calc();
+ calc();if(typeof calCal==="function")calCal();
  if(!br){const c=$("#bcv");if(c)c.textContent=en?"Ready":"جاهز"}
  const bg=$("#bgo");if(bg)bg.textContent=br?(en?"Stop":"إيقاف"):(en?"Start":"ابدأ");
  const t=$$("#hbs .chip").length||1,hm=$("#hm");if(hm)hm.textContent=habitsMsg(Math.round($$("#hbs .on").length/t*100));

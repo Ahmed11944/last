@@ -327,6 +327,27 @@
     .bi, .stat-row { grid-template-columns: 1fr; }
     .li-side { margin-right: 0; width: 100%; }
   }
+  .slot-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; background: #fbfdfc; }
+  .img-slot { aspect-ratio: 3/4; max-width: 200px; border-radius: 12px; border: 2px dashed #cfdcd7; background: #f3f8f6; overflow: hidden; display: grid; place-items: center; }
+  .img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--m); font-size: 0.85rem; }
+  .consent-t { margin-top: 6px; font-weight: 700; }
+  /* قائمة قابلة للطي والإخفاء */
+  .admin-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  #sbToggle { flex-shrink: 0; white-space: nowrap; }
+  body.sb-off .admin-sidebar { display: none !important; }
+  body.sb-off.logged-in .admin-main { margin-right: 0 !important; }
+  .sb-group { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; font: inherit; font-size: 0.75rem; font-weight: 800; color: var(--m); cursor: pointer; text-align: right; }
+  .sb-group:hover { color: var(--g); }
+  .sb-group .ico { transition: transform 200ms; }
+  .sb-group[aria-expanded="false"] .ico { transform: rotate(90deg); }
+  .sb-items.collapsed { display: none; }
+  .menu-group { margin-bottom: 14px; }
+  .menu-group > b { display: block; margin-bottom: 8px; color: var(--g); }
+  @media (max-width: 768px) {
+    .sb-items, .sb-items.collapsed { display: contents; }
+    .sb-group { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -360,6 +381,7 @@ const IC = {
   faq: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
   reviews: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   contact: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  results: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
   formpage: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   design: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 21c-1.5 0-2-1-2-2 0-1.2 1-2 2-2h2a3 3 0 0 0 3-3"/>',
   advanced: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9c.6.5 1.3.9 2 1.2l.4 2.6h4l.4-2.6c.7-.3 1.4-.7 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>',
@@ -367,6 +389,7 @@ const IC = {
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/>',
   ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', chev: '<path d="M6 9l6 6 6-6"/>',
   up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>'
 };
 const ico = (n, s) => `<svg class="ico" viewBox="0 0 24 24" width="${s || 20}" height="${s || 20}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ""}</svg>`;
@@ -491,7 +514,7 @@ const STATUS = { new: "جديد", contacted: "تم التواصل", done: "تم�
 /* ---------- القائمة الجانبية والصفحات ---------- */
 const NAV = [
   { h: "الاستمارات", items: [["dash", "نظرة عامة"], ["records", "الاستمارات"]] },
-  { h: "محتوى الموقع", items: [["hero", "الواجهة والأرقام"], ["about", "عن الدكتورة"], ["tools", "الأدوات التفاعلية"], ["faq", "الأسئلة الشائعة"], ["reviews", "آراء المرضى"], ["contact", "التواصل وأسفل الصفحة"], ["formpage", "صفحة الاستمارة"]] },
+  { h: "محتوى الموقع", items: [["hero", "الواجهة والأرقام"], ["about", "عن الدكتورة"], ["tools", "الأدوات التفاعلية"], ["faq", "الأسئلة الشائعة"], ["results", "قبل وبعد"], ["reviews", "آراء المرضى"], ["contact", "التواصل وأسفل الصفحة"], ["formpage", "صفحة الاستمارة"]] },
   { h: "الموقع", items: [["design", "التصميم والأقسام"], ["advanced", "متقدم"]] }
 ];
 const PAGE_SUB = {
@@ -501,28 +524,64 @@ const PAGE_SUB = {
   about: "الصورة والعنوان وبطاقات التعريف",
   tools: "نصوص الأدوات، عادات اليوم، كروت صح ولا غلط",
   faq: "الأسئلة وإجاباتها بالعربي والإنجليزي",
+  results: "صور قبل وبعد بموافقة المريض، مع النصوص والعناوين",
   reviews: "آراء المرضى (بإذنهم)",
   contact: "التليفون، الواتساب، العنوان، المواعيد، الخريطة، فيسبوك، أسفل الصفحة",
   formpage: "عنوان صفحة الاستمارة ونص الموافقة ورسالة النجاح",
   design: "ألوان الموقع وإظهار وإخفاء الأقسام",
+  menu: "اختاري أنهي أقسام تظهر في القائمة الجانبية",
   advanced: "المفاتيح الخام المسموح بتعديلها"
 };
-function pageTitle(p) { for (const g of NAV) for (const it of g.items) if (it[0] === p) return it[1]; return p; }
+function pageTitle(p) { if (p === "menu") return "تخصيص القائمة"; for (const g of NAV) for (const it of g.items) if (it[0] === p) return it[1]; return p; }
 function newCount() { return rows.filter((r) => r.status === "new").length; }
+/* ---------- إعدادات القائمة (محفوظة في المتصفح بس، مش في إعدادات الموقع) ---------- */
+const LOCKED = ["dash", "records", "advanced"];   // دول مبيتشالوش عشان ترجعي لأي حاجة
+const MENU_KEY = "adm.menu.v1";
+let MENU = { c: {}, h: {}, s: 0 };   // c: مجموعات مطويّة، h: صفحات مخفية، s: القائمة كلها مخفية
+try { const m = JSON.parse(localStorage.getItem(MENU_KEY) || "null"); if (m && typeof m === "object") MENU = { c: m.c || {}, h: m.h || {}, s: m.s ? 1 : 0 }; } catch (e) {}
+function saveMenu() { try { localStorage.setItem(MENU_KEY, JSON.stringify(MENU)); } catch (e) {} }
+function applySbState() { document.body.classList.toggle("sb-off", !!MENU.s); const b = $("#sbToggle"); if (b) { b.setAttribute("aria-expanded", MENU.s ? "false" : "true"); b.querySelector("span").textContent = MENU.s ? "إظهار القائمة" : "إخفاء القائمة"; } }
+function toggleSidebar() { MENU.s = MENU.s ? 0 : 1; saveMenu(); applySbState(); }
 function buildSidebar() {
-  $("#sidebar").innerHTML = `<div class="admin-brand">${ico("dash", 22)}<span>لوحة التحكم</span></div>` +
-    NAV.map((g) => `<div class="sb-group">${esc(g.h)}</div>` + g.items.map((it) => {
-      const badge = it[0] === "records" && newCount() ? `<span class="sb-badge">${newCount()}</span>` : "";
-      return `<div class="sidebar-item${it[0] === page ? " active" : ""}" data-tab="${it[0]}" role="button" tabindex="0">${ico(it[0])}<span>${esc(it[1])}</span>${badge}</div>`;
-    }).join("")).join("") +
-    `<div class="sb-spacer"></div><a class="sidebar-item" href="/" target="_blank" rel="noopener">${ico("ext")}<span>فتح الموقع</span></a>` +
+  applySbState();
+  const groups = NAV.map((g, gi) => {
+    const items = g.items.filter((it) => LOCKED.indexOf(it[0]) >= 0 || !MENU.h[it[0]]);
+    if (!items.length) return "";
+    const col = !!MENU.c[gi];
+    return `<button type="button" class="sb-group" data-g="${gi}" aria-expanded="${col ? "false" : "true"}"><span>${esc(g.h)}</span>${ico("chev", 16)}</button>` +
+      `<div class="sb-items${col ? " collapsed" : ""}" data-gi="${gi}">` + items.map((it) => {
+        const badge = it[0] === "records" && newCount() ? `<span class="sb-badge">${newCount()}</span>` : "";
+        return `<div class="sidebar-item${it[0] === page ? " active" : ""}" data-tab="${it[0]}" role="button" tabindex="0">${ico(it[0])}<span>${esc(it[1])}</span>${badge}</div>`;
+      }).join("") + `</div>`;
+  }).join("");
+  $("#sidebar").innerHTML = `<div class="admin-brand">${ico("dash", 22)}<span>لوحة التحكم</span></div>` + groups +
+    `<div class="sb-spacer"></div><div class="sidebar-item${page === "menu" ? " active" : ""}" data-tab="menu" role="button" tabindex="0">${ico("menu")}<span>تخصيص القائمة</span></div>` +
+    `<a class="sidebar-item" href="/" target="_blank" rel="noopener">${ico("ext")}<span>فتح الموقع</span></a>` +
     `<div class="sidebar-item" id="sbLogout" role="button" tabindex="0">${ico("logout")}<span>تسجيل خروج</span></div>`;
   $$("#sidebar [data-tab]").forEach((el) => {
     const go = () => { page = el.dataset.tab; if (page === "records") { recTab = "active"; } render(); window.scrollTo(0, 0); };
     el.onclick = go;
     el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
   });
+  $$("#sidebar [data-g]").forEach((b) => {
+    b.onclick = () => { const gi = b.dataset.g; MENU.c[gi] = MENU.c[gi] ? 0 : 1; saveMenu(); b.setAttribute("aria-expanded", MENU.c[gi] ? "false" : "true"); const box = document.querySelector(`#sidebar [data-gi="${gi}"]`); if (box) box.classList.toggle("collapsed", !!MENU.c[gi]); };
+  });
   $("#sbLogout").onclick = doLogout;
+}
+function menuView() {
+  return `<div class="card"><div class="section-title">اختاري القوائم اللي تظهر</div>
+    <div class="section-desc">الاختيار ده بيتحفظ على الجهاز ده بس ومبيغيّرش حاجة في الموقع. نظرة عامة والاستمارات ومتقدم ثابتين عشان ترجعي لأي حاجة.</div>
+    ${NAV.map((g) => `<div class="menu-group"><b>${esc(g.h)}</b><div class="toggles">${g.items.map((it) => {
+      const lk = LOCKED.indexOf(it[0]) >= 0;
+      return `<label class="toggle"><input type="checkbox" data-mi="${it[0]}" ${lk || !MENU.h[it[0]] ? "checked" : ""} ${lk ? "disabled" : ""}><span class="toggle-slider"></span>${esc(it[1])}${lk ? " (ثابت)" : ""}</label>`;
+    }).join("")}</div></div>`).join("")}
+    <div class="btn-row"><button type="button" class="btn o sm" id="menuAll">إظهار الكل</button><button type="button" class="btn o sm" id="menuReset">رجوع للوضع الافتراضي</button></div></div>`;
+}
+function attachMenu() {
+  $$("#tabContent [data-mi]").forEach((c) => { c.onchange = () => { if (c.checked) delete MENU.h[c.dataset.mi]; else MENU.h[c.dataset.mi] = 1; saveMenu(); buildSidebar(); }; });
+  const done = () => { saveMenu(); buildSidebar(); $("#tabContent").innerHTML = menuView(); attachMenu(); };
+  $("#menuAll").onclick = () => { MENU.h = {}; done(); };
+  $("#menuReset").onclick = () => { MENU = { c: {}, h: {}, s: MENU.s }; done(); };
 }
 
 /* ---------- Render ---------- */
@@ -535,10 +594,13 @@ function render() {
   $("#app").innerHTML = `
     <div class="admin-header">
       <div><div class="admin-title">${esc(title)}</div><div class="admin-sub">${esc(PAGE_SUB[page] || "")}</div></div>
+      <button type="button" class="btn o sm" id="sbToggle" aria-controls="sidebar" aria-expanded="true">${ico("menu", 18)}<span>إخفاء القائمة</span></button>
     </div>
     <div id="tabContent"></div>`;
+  $("#sbToggle").onclick = toggleSidebar; applySbState();
   const c = $("#tabContent");
-  if (page === "dash") { c.innerHTML = dashView(); attachDash(); }
+  if (page === "menu") { c.innerHTML = menuView(); attachMenu(); }
+  else if (page === "dash") { c.innerHTML = dashView(); attachDash(); }
   else if (page === "records") { c.innerHTML = recordsView(); attachRecords(); }
   else if (page === "design") { c.innerHTML = designView(); attachEditor(); }
   else if (page === "advanced") { c.innerHTML = advancedView(); attachAdvanced(); }
@@ -788,7 +850,7 @@ const COLORS = [
   ["theme.ink", "لون النص الأساسي", "#12302c"],
   ["theme.muted", "لون النص الثانوي", "#5b716c"]
 ];
-const SECTIONS = [["stats", "شريط الأرقام"], ["about", "عن الدكتورة"], ["tools", "الأدوات التفاعلية"], ["intake", "دعوة الاستمارة"], ["faq", "الأسئلة الشائعة"], ["reviews", "آراء المرضى"], ["contact", "التواصل"]];
+const SECTIONS = [["stats", "شريط الأرقام"], ["about", "عن الدكتورة"], ["tools", "الأدوات التفاعلية"], ["results", "قبل وبعد"], ["intake", "دعوة الاستمارة"], ["faq", "الأسئلة الشائعة"], ["reviews", "آراء المرضى"], ["contact", "التواصل"]];
 const ICON_NAMES = [["leaf", "ورقة"], ["pulse", "نبض"], ["plus", "علامة زائد"], ["chart", "رسم بياني"], ["heart", "قلب"], ["shield", "درع"], ["clock", "ساعة"], ["star", "نجمة"], ["drop", "قطرة"], ["apple", "تفاحة"], ["phone", "تليفون"]];
 
 const LISTS = {
@@ -807,7 +869,7 @@ const CONTENT = {
     { g: "أول الصفحة", items: [{ k: "hero.badge", l: "الشارة الصغيرة", en: 1 }, { k: "hero.title", l: "العنوان الكبير", en: 1, hint: "الكلمة المميزة بلون مختلف تحطها بين <em> و </em>" }, { k: "hero.description", l: "الوصف", ta: 1, en: 1 }, { k: "hero.cta", l: "الزر الأول", en: 1 }, { k: "hero.cta2", l: "الزر الثاني", en: 1 }] },
     { g: "شريط الأرقام", desc: "الأرقام الحالية توضيحية. اكتبي الأرقام الحقيقية قبل النشر.", items: STAT_ITEMS },
     { g: "الحجز والسعر", items: [{ k: "booking.price", l: "سعر الكشف (سطر يظهر تحت زر البداية)", en: 1, hint: "سيبيه فاضي لو مش عايزة السعر يظهر. مثال: الكشف 300 جنيه" }, { k: "booking.link", l: "نص رابط الحجز", en: 1 }] },
-    { g: "ظهور الموقع في جوجل", items: [{ k: "seo.title", l: "عنوان التبويب" }, { k: "seo.description", l: "وصف الموقع (يظهر في نتائج البحث)", ta: 1 }] }
+    { g: "ظهور الموقع في جوجل", items: [{ k: "seo.title", l: "عنوان التبويب" }, { k: "seo.description", l: "وصف الموقع (يظهر في نتائج البحث)", ta: 1 }, { k: "seo.image", l: "صورة المشاركة (اختياري)", dir: "ltr", hint: "رابط https لصورة 1200x630. جوجل بيقراها من هنا، لكن معاينة واتساب وفيسبوك بتاخد صورة الموقع الأصلية (og-image.jpg)." }] }
   ],
   about: [
     { g: "التعريف", items: [{ photo: 1 }, { k: "about.title", l: "العنوان", en: 1 }, { k: "about.subtitle", l: "الجملة التعريفية", ta: 1, en: 1 }] },
@@ -816,10 +878,15 @@ const CONTENT = {
   tools: [
     { g: "عنوان القسم", items: [{ k: "tools.title", l: "العنوان", en: 1 }, { k: "tools.sub", l: "الجملة تحت العنوان", ta: 1, en: 1 }] },
     { g: "حاسبة الوزن والمياه", items: [{ k: "tools.calc.title", l: "العنوان", en: 1 }] },
+    { g: "حاسبة السعرات", items: [{ k: "tools.cal.title", l: "العنوان", en: 1 }, { k: "tools.cal.note", l: "التلميح تحت العنوان", ta: 1, en: 1 }, { k: "tools.cal.disc", l: "تنويه التقدير (أسفل الحاسبة)", ta: 1, en: 1 }] },
     { g: "فحص العادات", items: [{ k: "tools.habits.title", l: "العنوان", en: 1 }, { k: "tools.habits.note", l: "التلميح", en: 1 }, { list: "habits" }] },
     { g: "تمرين التنفس", items: [{ k: "tools.breath.title", l: "العنوان", en: 1 }, { k: "tools.breath.note", l: "التلميح", en: 1 }] },
     { g: "صح ولا غلط", items: [{ k: "myths.title", l: "العنوان", en: 1 }, { k: "myths.sub", l: "التلميح", en: 1 }, { list: "myths" }] },
     { g: "دعوة الاستمارة (الشريط الأخضر)", items: [{ k: "intake.title", l: "العنوان", en: 1 }, { k: "intake.sub", l: "النص", ta: 1, en: 1 }, { k: "intake.cta", l: "نص الزر", en: 1 }] }
+  ],
+  results: [
+    { g: "عنوان القسم", desc: "القسم بيظهر بصور بس للخانات اللي أكدتي فيها موافقة المريض. لو مفيش صور بيظهر كارت \"قريبًا\".", items: [{ k: "results.title", l: "العنوان", en: 1 }, { k: "results.sub", l: "الجملة تحت العنوان", ta: 1, en: 1 }, { k: "results.consent", l: "نص الموافقة (يظهر تحت الصور)", ta: 1, en: 1 }, { k: "results.empty", l: "عنوان كارت \"قريبًا\"", en: 1 }, { k: "results.emptysub", l: "نص كارت \"قريبًا\"", ta: 1, en: 1 }] },
+    { g: "حالات قبل وبعد", desc: "أربع خانات. كل خانة: صورة قبل وصورة بعد وتأكيد الموافقة.", items: [{ slots: 1 }] }
   ],
   faq: [{ g: "الأسئلة الشائعة", items: [{ k: "faq.title", l: "العنوان", en: 1 }, { k: "faq.sub", l: "جملة تحت العنوان (اختياري)", en: 1 }, { list: "faqs" }] }],
   reviews: [{ g: "آراء المرضى", items: [{ k: "reviews.title", l: "العنوان", en: 1 }, { k: "reviews.sub", l: "الجملة تحت العنوان", en: 1 }, { list: "reviews" }] }],
@@ -910,11 +977,31 @@ function fieldInput(k, it, v, isEn) {
 }
 function itemHtml(it) {
   if (it.photo) return photoHtml();
+  if (it.slots) return [1, 2, 3, 4].map(slotHtml).join("");
   if (it.list) return `<div class="field"><label>${esc(LISTS[it.list].title)}</label><div id="list_${it.list.replace(/\./g, "_")}" data-listbox="${it.list}"></div></div>`;
   if (it.stat) return statHtml(it.stat);
   const hint = it.hint ? `<span class="field-hint">${esc(it.hint)}</span>` : "";
   if (it.en) return `<div class="field"><label>${esc(it.l)}</label><div class="bi"><div><span class="lang-tag">عربي</span>${fieldInput(it.k, it, effective(it.k), false)}</div><div><span class="lang-tag">English</span>${fieldInput(it.k + ".en", it, effective(it.k + ".en"), true)}</div></div>${hint}</div>`;
   return `<div class="field"><label>${esc(it.l)}</label>${fieldInput(it.k, it, effective(it.k), false)}${hint}</div>`;
+}
+function imgField(k, label) {
+  const v = effective(k);
+  return `<div class="field"><label>${esc(label)}</label>
+    <div class="img-slot" data-imgk="${k}">
+      <img alt="" ${v ? `src="${esc(v)}"` : 'style="display:none"'}>
+      <div class="img-empty"${v ? ' style="display:none"' : ""}>${ico("results", 28)}<span>مفيش صورة</span></div>
+    </div>
+    <div class="row" style="margin-top:8px"><label class="btn o sm" style="cursor:pointer">اختاري صورة<input type="file" accept="image/*" hidden data-imgfile="${k}"></label>
+    <button type="button" class="btn danger sm" data-imgdel="${k}">شيل</button></div></div>`;
+}
+function slotHtml(n) {
+  const p = "results." + n + ".", on = effective(p + "ok") === "show";
+  return `<div class="slot-card"><div class="stat-edit-h">الحالة ${n}</div>
+    <div class="bi">${imgField(p + "before", "صورة قبل")}${imgField(p + "after", "صورة بعد")}</div>
+    <div class="field"><label>وصف قصير (اختياري، من غير أسماء)</label><div class="bi"><div><span class="lang-tag">عربي</span>${fieldInput(p + "caption", {}, effective(p + "caption"), false)}</div><div><span class="lang-tag">English</span>${fieldInput(p + "caption.en", {}, effective(p + "caption.en"), true)}</div></div></div>
+    <div class="field"><label>المدة (اختياري)، مثال: 3 شهور</label><div class="bi"><div><span class="lang-tag">عربي</span>${fieldInput(p + "period", {}, effective(p + "period"), false)}</div><div><span class="lang-tag">English</span>${fieldInput(p + "period.en", {}, effective(p + "period.en"), true)}</div></div></div>
+    <label class="toggle consent-t"><input type="checkbox" data-fk="${p}ok" data-check="1" ${on ? "checked" : ""}><span class="toggle-slider"></span>عندي موافقة كتابية من المريض على نشر الصورتين</label>
+    <span class="field-hint">الحالة مش هتظهر في الموقع غير لما الموافقة تكون متأكدة والصورتين موجودتين.</span></div>`;
 }
 function statHtml(n) {
   const kv = "stats." + n + ".value", ks = "stats." + n + ".suffix", kl = "stats." + n + ".label";
@@ -970,12 +1057,34 @@ function attachEditor() {
   Object.keys(LISTS).forEach(drawEditList);
   bindEditor();
   paintPreview();
+  $$("[data-imgfile]").forEach((inp) => { inp.onchange = () => { if (inp.files[0]) shrinkImg(inp.files[0], 720, 0.78, (d) => setImg(inp.dataset.imgfile, d)); }; });
+  $$("[data-imgdel]").forEach((b) => { b.onclick = () => setImg(b.dataset.imgdel, ""); });
   const pf = $("#photoFile");
   if (pf) pf.onchange = () => { if (pf.files[0]) shrinkPhoto(pf.files[0]); };
   const pd = $("#photoDel");
   if (pd) pd.onclick = () => { setPhoto(""); };
   const pu = $("#photoUrl");
   if (pu) pu.oninput = () => { const v = pu.value.trim(); if (!v || /^https:\/\//i.test(v)) setPhoto(v, true); };
+}
+function setImg(k, v) {
+  draft[k] = v;
+  const box = document.querySelector(`[data-imgk="${k}"]`);
+  if (box) { const im = box.querySelector("img"), em = box.querySelector(".img-empty"); if (v) { im.src = v; im.style.display = ""; em.style.display = "none"; } else { im.removeAttribute("src"); im.style.display = "none"; em.style.display = ""; } }
+  updateBar();
+}
+function shrinkImg(file, side, q, cb) {
+  if (!/^image\//.test(file.type)) return toast("الملف مش صورة", "bad");
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const sc = Math.min(1, side / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    cb(c.toDataURL("image/jpeg", q));
+    toast("تم تجهيز الصورة. اضغطي حفظ", "ok");
+  };
+  img.onerror = () => toast("تعذر قراءة الصورة", "bad");
+  img.src = url;
 }
 function setPhoto(v, keepUrlBox) {
   draft.photo = v;
@@ -1084,11 +1193,17 @@ function validate(key, v) {
   if (key.startsWith("theme.") && !/^#[0-9a-f]{6}$/i.test(v)) return "اللون لازم يكون بصيغة #RRGGBB";
   if ((key === "contact.facebook" || key === "contact.map") && v && !/^https:\/\//i.test(v)) return "الرابط لازم يبدأ بـ https://";
   if ((key === "contact.phone" || key === "contact.whatsapp") && v && v.replace(/\D/g, "").length < 6) return "رقم التليفون غير صالح";
+  if (/^results\.\d\.(before|after)$/.test(key) && v && !/^data:image\/(jpeg|png|webp);base64,/.test(v)) return "الصورة غير صالحة";
+  if (key === "seo.image" && v && !/^https:\/\//i.test(v)) return "رابط الصورة لازم يبدأ بـ https://";
   if (/^stats\.\d\.value$/.test(key) && v !== "" && !/^\d{1,9}$/.test(v)) return "الرقم في شريط الأرقام لازم يكون أرقام بس";
   return "";
 }
 function saveAll() {
   const items = [];
+  for (let n = 1; n <= 4; n++) {
+    const p = "results." + n + ".";
+    if (effective(p + "ok") === "show" && (!effective(p + "before") || !effective(p + "after"))) return toast("الحالة " + n + " في قبل وبعد: محتاجة الصورتين قبل تأكيد الموافقة", "bad");
+  }
   for (const k of Object.keys(draft)) {
     const v = draft[k], def = defOf(k), cur = settings[k] !== undefined ? settings[k] : def;
     if (v === cur) continue;
@@ -1118,9 +1233,12 @@ function saveAll() {
 
 /* ---------- متقدم: المفاتيح الخام ---------- */
 function advancedView() {
-  const entries = Object.entries(settings).sort((a, b) => a[0].localeCompare(b[0]));
+  const entries = Object.entries(settings).filter((e) => !/^results\.\d\.(before|after)$/.test(e[0])).sort((a, b) => a[0].localeCompare(b[0]));
   return `
-    <div class="notice">للاستخدام المتقدم بس. التعديل هنا بيتحفظ فورًا. السيرفر بيقبل مفاتيح الموقع المعروفة بس (theme, nav, hero, stats, about, tools, intake, faq, reviews, contact, footer, myths, sections, booking, form, seo, photo, habits, myths, faqs).</div>
+    <div class="card"><div class="section-title">إشعار الاستمارات الجديدة</div>
+      <div class="section-desc">كل ما مريض يبعت استمارة، بتوصل الدكتورة رسالة على تليجرام فيها الاسم والتليفون بس. بتشتغل بعد ما تضيفي TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID في Vercel (الخطوات في ملف SETUP).</div>
+      <div class="row"><button class="btn o" id="ntTest" type="button">ابعت رسالة تجربة</button><span id="ntRes" class="field-hint" role="status"></span></div></div>
+    <div class="notice">للاستخدام المتقدم بس. التعديل هنا بيتحفظ فورًا. السيرفر بيقبل مفاتيح الموقع المعروفة بس (theme, nav, hero, stats, about, tools, intake, faq, reviews, results, contact, footer, myths, sections, booking, form, seo, photo, habits, faqs).</div>
     <div class="settings-grid">${entries.map(([k, v]) => settingRow(k, v)).join("") || '<div class="empty">لا توجد إعدادات محفوظة. الموقع شغال بالنصوص الأصلية.</div>'}</div>
     <div class="card" style="margin-top:16px">
       <div class="section-title">إضافة إعداد جديد</div>
@@ -1152,6 +1270,18 @@ function attachAdvanced() {
         .then((r) => { if (!r.ok) throw new Error(); delete settings[k]; render(); toast("تم الحذف", "ok"); })
         .catch(() => toast("فشل الحذف", "bad"));
     }
+  };
+  $("#ntTest").onclick = () => {
+    const out = $("#ntRes"), b = $("#ntTest"); b.disabled = true; out.textContent = "جاري الإرسال...";
+    fetch("/api/notify-test", { method: "POST", headers: { "x-req": "1" } })
+      .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
+      .then((x) => {
+        if (!x.ok) throw new Error();
+        const t = x.j.telegram, m = x.j.email;
+        out.textContent = t === "ok" ? "وصلت رسالة التجربة على تليجرام." : t === "not_configured" ? (m === "ok" ? "تليجرام مش مظبوط، لكن الإيميل اتبعت." : "الإشعارات لسه مش متظبطة. أضيفي المتغيرات في Vercel وبعدين اعملي Redeploy.") : "تليجرام رجّع مشكلة (" + t.replace(/^error:\s*/, "") + "). راجعي التوكن ورقم المحادثة وإنك ضغطتي Start على البوت.";
+      })
+      .catch(() => { out.textContent = "تعذر الإرسال. تأكدي إنك مسجلة دخول وإن الموقع متحدّث."; })
+      .then(() => { b.disabled = false; });
   };
   $("#addSetting").onclick = () => {
     const k = $("#newKey").value.trim(), v = $("#newValue").value.trim();

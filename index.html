@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>د/ علا خالد | Life Style Not Diet Style</title>
 <meta name="description" content="عيادة د/ علا خالد: أسلوب حياة صحي مش دايت مؤقت. أدوات تفاعلية واستمارة بيانات.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#1b4332">
 <link rel="canonical" href="https://life-style-not-diet-style.vercel.app/">
 <meta property="og:url" content="https://life-style-not-diet-style.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
@@ -19,21 +19,22 @@
 <meta name="twitter:creator" content="@drolakhaled36">
 <meta name="twitter:title" content="د/ علا خالد | Life Style Not Diet Style">
 <meta name="twitter:description" content="مش دايت مؤقت… أسلوب حياة صحي. أدوات تفاعلية واستمارة بيانات للحجز.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231b4332'/><path d='M32 66c16-3 28-15 32-32-16 3-28 15-32 32z' fill='%23e8a33d'/></svg>">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"عيادة د/ علا خالد - Life Style Not Diet Style","telephone":"+201110912456","url":"https://life-style-not-diet-style.vercel.app/","sameAs":["https://www.facebook.com/drolakhaled36"],"image":"https://life-style-not-diet-style.vercel.app/og-image.jpg","description":"أسلوب حياة صحي مش دايت مؤقت. أدوات تفاعلية واستمارة بيانات للحجز."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --g:#0f766e;
-  --g2:#2dd4bf;
+  /* باليت هادية: كريمي + أخضر غامق + لمسة دافية (تتغير كلها من لوحة التحكم) */
+  --g:#1b4332;
+  --g2:#74c69d;
   --g-hover:color-mix(in srgb,var(--g) 80%,#000);
-  --accent:#fde68a;
-  --bg:#f4faf8;
-  --surface:#ffffff;
-  --ink:#12302c;
-  --m:#5b716c;
-  --line:#e4efec;
+  --accent:#e8a33d;
+  --bg:#faf6ee;
+  --surface:#fffdf8;
+  --ink:#1f2d2a;
+  --m:#5f6f6a;
+  --line:#ece4d6;
   --r:20px;
   --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
@@ -47,10 +48,11 @@ a{color:inherit;text-decoration:none}
 .w{max-width:1040px;margin:auto;padding:0 18px}
 
 /* Navigation */
-nav{position:sticky;top:0;z-index:50;background:#fffffff0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;background:#fffdf8f0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;gap:16px;height:64px}
 .logo{font-weight:800;color:var(--g);font-size:1.125rem;letter-spacing:-0.02em}
 nav .l{color:var(--m);font-size:14px;font-weight:600}
+nav .btn{white-space:nowrap}
 .sp{margin-inline-start:auto}
 
 /* Buttons (Emil: scale on press, exact transition props, ease-out) */
@@ -71,7 +73,7 @@ nav .l{color:var(--m);font-size:14px;font-weight:600}
   background:var(--g-hover);
   border-color:var(--g-hover);
   transform:translateY(-2px);
-  box-shadow:0 8px 20px #0f766e44;
+  box-shadow:0 8px 20px #1b433244;
 }
 .btn:active{
   transform:scale(0.97);
@@ -154,6 +156,50 @@ nav .l{color:var(--m);font-size:14px;font-weight:600}
 .hero .btn:first-of-type{background:#fff;color:var(--g);border-color:#fff}
 .hero .btn:first-of-type:hover{background:#fff;color:var(--g-hover);box-shadow:0 8px 20px rgba(0,0,0,.12)}
 
+/* Hero CTA: زر أساسي واحد واضح + لينك ثانوي هادي */
+.hero-cta{display:flex;flex-direction:column;align-items:center;gap:14px}
+.big-cta{font-size:19px;padding:15px 44px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.hero-link{color:#fff;opacity:.92;font-weight:600;text-decoration:underline;text-underline-offset:5px;transition:var(--transition)}
+.hero-link:hover{opacity:1;color:var(--accent)}
+.price-line{margin-top:18px;background:#ffffff22;border:1px solid #ffffff3d;border-radius:99px;padding:8px 22px;display:inline-block;font-weight:600;backdrop-filter:blur(6px)}
+.price-line[hidden]{display:none}
+.price-line a{color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+
+/* شريط الأرقام */
+#stats{padding:34px 0;background:var(--surface);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+.stat{padding:10px 6px;border-radius:16px;transition:var(--transition)}
+.stat:hover{background:var(--bg);transform:translateY(-3px)}
+.stat-n{display:flex;align-items:baseline;justify-content:center;gap:1px;font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--g);line-height:1.15;direction:ltr}
+.stat-n .cnt,.stat-n .suf{font-size:inherit;line-height:1}
+.stat>span:last-child{color:var(--m);font-size:14px;font-weight:600}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* أزرار عائمة ثابتة: حجز + واتساب */
+.fabs{position:fixed;bottom:18px;left:18px;z-index:50;display:flex;flex-direction:column;gap:12px}
+.fab{
+  width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;
+  color:#fff;font-size:24px;text-decoration:none;
+  box-shadow:0 8px 22px #0003;
+  transition:var(--transition);
+}
+.fab:hover{transform:translateY(-3px) scale(1.06)}
+.fab.book{background:var(--g)}
+.fab.book:hover{box-shadow:0 10px 26px #1b433255}
+.fab.wa-fab{background:#25d366;animation:pulse 2.6s var(--ease-in-out) infinite}
+.fab.wa-fab:hover{box-shadow:0 10px 26px #25d36655}
+@keyframes pulse{0%,100%{box-shadow:0 8px 22px #0003,0 0 0 0 #25d36655}50%{box-shadow:0 8px 22px #0003,0 0 0 12px #25d36600}}
+@media(prefers-reduced-motion:reduce){.fab.wa-fab{animation:none}}
+
+/* زر اللغة */
+.langbtn{
+  border:2px solid var(--line);background:transparent;color:var(--m);
+  border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;font-size:13px;
+  cursor:pointer;transition:var(--transition);
+}
+.langbtn:hover{border-color:var(--g);color:var(--g)}
+
 /* Sections */
 section{padding:60px 0}
 h2{
@@ -172,16 +218,18 @@ h2{
   border-radius:var(--r);
   padding:24px;
   border:1px solid var(--line);
-  box-shadow:0 4px 16px #0f766e0c;
+  box-shadow:0 4px 16px #1b43320c;
   transition:var(--transition);
 }
 .card:hover{
   transform:translateY(-4px);
-  box-shadow:0 12px 32px #0f766e18;
-  border-color:#cfe3de;
+  box-shadow:0 12px 32px #1b433218;
+  border-color:#d8e6c9;
 }
 .card h3{margin-bottom:10px;font-size:1.15rem;font-weight:800}
 .ic{font-size:34px;display:block;margin-bottom:8px}
+.ic svg{width:38px;height:38px;color:var(--g)}
+#loc svg{width:15px;height:15px;color:var(--g);vertical-align:-2px}
 
 /* Reveal animation */
 .rv{
@@ -197,13 +245,16 @@ h2{
 @media(prefers-reduced-motion:reduce){
   .rv{opacity:1!important;transform:none!important;transition:none!important}
   .hero h1{animation:none!important;opacity:1!important;transform:none!important}
+  .hero{animation:none}
+  .hero .bdg,.hero p,.hero-cta{animation:none;opacity:1}
+  .card:hover>.ic,.fl:not(.on):hover .fi,.stat:hover .stat-n{transform:none}
 }
 @media(max-width:640px){.rv{opacity:1!important;transform:none!important}}
 
 /* Pills */
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{
-  background:#e6f6f2;
+  background:#eef0e2;
   color:var(--g);
   padding:5px 16px;
   border-radius:99px;
@@ -215,7 +266,7 @@ h2{
 /* BMI & water tools */
 input[type=range]{width:100%;accent-color:var(--g)}
 .big{font-size:44px;font-weight:800;color:var(--g);line-height:1.2}
-.bar{height:12px;border-radius:9px;direction:ltr;position:relative;margin:18px 0 8px;background:#e3eeeb}
+.bar{height:12px;border-radius:9px;direction:ltr;position:relative;margin:18px 0 8px;background:#ece5d3}
 .bar-fill{
   position:absolute;
   top:0;left:0;bottom:0;
@@ -231,7 +282,7 @@ input[type=range]{width:100%;accent-color:var(--g)}
 .note{font-size:13px;color:var(--m);margin-top:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{
-  border:2px solid #d5e5e1;
+  border:2px solid #ddd3bd;
   background:#fff;
   border-radius:999px;
   padding:8px 18px;
@@ -246,7 +297,7 @@ input[type=range]{width:100%;accent-color:var(--g)}
   background:var(--g);
   border-color:var(--g);
   color:#fff;
-  box-shadow:0 4px 12px #0f766e33;
+  box-shadow:0 4px 12px #1b433233;
 }
 .ring{
   --p:0;
@@ -254,7 +305,7 @@ input[type=range]{width:100%;accent-color:var(--g)}
   height:130px;
   border-radius:50%;
   margin:16px auto 8px;
-  background:conic-gradient(var(--g) calc(var(--p)*1deg),#e3eeeb 0);
+  background:conic-gradient(var(--g) calc(var(--p)*1deg),#ece5d3 0);
   display:grid;
   place-items:center;
   transition:background 400ms var(--ease-out);
@@ -265,7 +316,7 @@ input[type=range]{width:100%;accent-color:var(--g)}
   height:130px;
   border-radius:50%;
   margin:16px auto;
-  background:radial-gradient(circle,#99f6e4,#14b8a6);
+  background:radial-gradient(circle,#95d5b2,#2d6a4f);
   display:grid;
   place-items:center;
   color:#fff;
@@ -297,7 +348,7 @@ input[type=range]{width:100%;accent-color:var(--g)}
 
 /* FAQ details */
 details{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:14px;
   padding:14px 18px;
@@ -318,7 +369,7 @@ details p{color:var(--m);margin-top:8px}
   border-radius:50%;
   object-fit:cover;
   border:4px solid #fff;
-  box-shadow:0 8px 28px #0f766e26;
+  box-shadow:0 8px 28px #1b433226;
   margin-bottom:16px;
   transition:var(--transition);
 }
@@ -413,12 +464,94 @@ footer{
 .toast.ok{background:#15803d}
 .toast.bad{background:#b91c1c}
 
+/* ===== تصميم الأقسام الجديد (أشكال أنضف واحترافية) ===== */
+section{padding:64px 0}
+h2{text-align:center;font-size:clamp(26px,4.5vw,34px)}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:var(--accent);margin:12px auto 0}
+.sub{text-align:center;max-width:600px;margin:10px auto 30px}
+
+/* كروت بأيقونات في بلاطة ملوّنة */
+.card{border-radius:24px;border:1px solid var(--line);box-shadow:0 6px 20px #1b43320a}
+.card>.ic{
+  width:64px;height:64px;border-radius:18px;
+  background:color-mix(in srgb,var(--g) 7%,var(--surface));
+  border:1px solid var(--line);
+  display:grid;place-items:center;margin:0 auto 14px;
+}
+.card>.ic svg{width:30px;height:30px}
+#aboutCards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#aboutCards .card{text-align:center;padding:28px 20px;border-top:4px solid transparent}
+#aboutCards .card:hover{border-top-color:var(--g2)}
+
+/* كروت صح ولا غلط: وش كريمي بلمسة دافية، وضهر أخضر غامق */
+.fl{height:220px}
+.fs.f{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);color:var(--ink);font-size:1.05rem}
+.fs.b{background:var(--g);color:#fff;font-weight:400;font-size:14.5px}
+
+/* أسئلة شائعة: سطور نضيفة بعلامة + بدل الكروت الثقيلة */
+details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 6px;margin:0}
+details[open]{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+summary::after{content:"+";font-size:22px;font-weight:600;color:var(--g)}
+details[open] summary::after{content:"−"}
+
+/* آراء المرضى: شريط علوي أخضر فاتح */
+.rvw{border-top:4px solid var(--g2)}
+
+/* دعوة الاستمارة: شريط أخضر غامق كامل */
+#intake .card{
+  background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 70%,#000));
+  color:#fff;border:0;padding:44px 24px;
+}
+#intake .card h2{color:#fff}
+#intake .card .sub{color:#d9e8dc}
+#intake .card>.ic{background:#ffffff1f;border-color:#ffffff33}
+#intake .card>.ic svg{color:#fff}
+#intake .btn{background:#fff;color:var(--g);border-color:#fff}
+#intake .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+/* بطاقة التواصل */
+#contact .card{padding:36px 24px}
+#loc div{display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ===== مؤثرات حركية (كلها transform/opacity - سريعة على الموبايل) ===== */
+/* هيدر: تدرج يتحرك بهدوء + دخول متدرج للعناصر */
+.hero{background-size:170% 170%;animation:heroPan 16s var(--ease-in-out) infinite alternate}
+@keyframes heroPan{from{background-position:0% 0%}to{background-position:100% 70%}}
+.hero .bdg,.hero p,.hero-cta{opacity:0;animation:heroEntry 700ms var(--ease-out) forwards}
+.hero .bdg{animation-delay:90ms}
+.hero p{animation-delay:220ms}
+.hero-cta{animation-delay:340ms}
+
+/* ظل للشريط العلوي عند النزول */
+nav{transition:box-shadow 300ms var(--ease-out)}
+nav.sc{box-shadow:0 4px 20px #1b433216}
+
+/* خط تحت لينكات الشريط العلوي */
+nav .l{position:relative}
+nav .l::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;border-radius:2px;background:var(--g);transition:width 250ms var(--ease-out)}
+nav .l:hover::after{width:100%}
+
+/* الأيقونات تتحرك مع هوفر الكارت */
+.card>.ic{transition:transform 300ms var(--ease-out),background 300ms var(--ease-out)}
+.card:hover>.ic{transform:rotate(-6deg) scale(1.08)}
+#intake .card:hover>.ic{transform:none}
+
+/* كروت صح ولا غلط: ميل خفيف قبل القلب */
+.fl:not(.on):hover .fi{transform:rotateY(12deg)}
+
+/* الأزرار والرقائق */
+.chip:active{transform:scale(.94)}
+.stat-n{transition:transform 300ms var(--ease-out)}
+.stat:hover .stat-n{transform:scale(1.06)}
+
 /* Focus */
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 
 /* Responsive */
 @media(max-width:640px){
   nav .l{display:none}
+  nav .btn{padding:8px 16px;font-size:14px}
+  .logo{font-size:1rem}
   .hero{padding:60px 0 80px}
   section{padding:44px 0}
   .w{padding:0 14px}
@@ -434,96 +567,111 @@ footer{
 </style>
 </head>
 <body>
-<nav><div class="w"><a class="logo" href="#" data-k="nav.logo">Life Style Not Diet Style</a><a class="l sp" href="#about" data-k="nav.about">عن الدكتورة</a><a class="l" href="#tools" data-k="nav.tools">الأدوات</a><a class="l" href="#faq" data-k="nav.faq">أسئلة</a><a class="soc s" id="navFb" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" href="/form" data-k="nav.cta">ابعت بياناتك</a></div></nav>
+<nav><div class="w"><a class="logo" href="#" data-k="nav.logo">Life Style Not Diet Style</a><a class="l sp" href="#about" data-k="nav.about" data-en="About">عن الدكتورة</a><a class="l" href="#tools" data-k="nav.tools" data-en="Tools">الأدوات</a><a class="l" href="#faq" data-k="nav.faq" data-en="FAQ">أسئلة</a><button class="langbtn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="soc s" id="navFb" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="btn" href="/form" data-k="nav.cta" data-en="Send your info">ابعت بياناتك</a></div></nav>
 
 <header class="hero"><div class="w">
-<span class="bdg" data-k="hero.badge">عيادة د/ علا خالد</span>
+<span class="bdg" data-k="hero.badge" data-en="Dr. Ola Khaled's Clinic">عيادة د/ علا خالد</span>
 <h1 data-k="hero.title" data-html>Life Style <em>Not</em> Diet Style</h1>
-<p data-k="hero.description">مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
-<a class="btn" href="/form" data-k="hero.cta">ابدأ بالاستمارة</a><a class="btn o" href="#tools" data-k="hero.cta2">جرّب الأدوات التفاعلية</a>
+<p data-k="hero.description" data-en="Not a temporary diet and back to square one… we build with you a healthy lifestyle and natural treatment that fits your day, your food and your body.">مش دايت مؤقت وبعدين ترجع زي الأول… إحنا بنبني معاك أسلوب حياة وعلاج طبيعي يناسب يومك وأكلك وجسمك.</p>
+<div class="hero-cta">
+<a class="btn big-cta" href="/form" data-k="hero.cta" data-en="Start the intake form">ابدأ بالاستمارة</a>
+<a class="hero-link" href="#tools" data-k="hero.cta2" data-en="Try the interactive tools">جرّب الأدوات التفاعلية</a>
+</div>
+<div class="price-line" id="priceLine" hidden><span data-k="booking.price"></span> · <a href="/form" data-k="booking.link" data-en="Book online">احجز أونلاين</a></div>
 </div></header>
 
-<section id="about"><div class="w">
-<h2 class="rv" data-k="about.title">عن د/ علا خالد</h2>
-<p class="sub rv" data-k="about.subtitle">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
-<div id="ab"></div>
-<div class="grid" id="aboutCards">
-<div class="card rv"><span class="ic">🥗</span><h3 data-c="1">تغذية ونمط حياة</h3><p data-c="1">خطة أكل مرنة بتناسب ظروفك، بدل جداول جامدة صعب تكمل عليها.</p></div>
-<div class="card rv"><span class="ic">🧘</span><h3 data-c="2">علاج طبيعي وتمارين</h3><p data-c="2">حركة وتمارين وتنفس وراحة، عشان الجسم يتحسن من جواه.</p></div>
-<div class="card rv"><span class="ic">🩺</span><h3 data-c="3">الأمراض المزمنة</h3><p data-c="3">مرافقة لحالات زي السكر والضغط والغدة والكوليسترول جنب علاج الطبيب.</p></div>
-<div class="card rv"><span class="ic">📈</span><h3 data-c="4">متابعة وتعديل</h3><p data-c="4">بنتابع التقدم ونعدّل الخطة معاك خطوة بخطوة.</p></div>
+<!-- تنبيه: أرقام توضيحية مؤقتة. غيّر data-n والنص بالأرقام الحقيقية قبل النشر (ابحث عن data-n) -->
+<section id="stats" aria-label="أرقام سريعة"><div class="w"><div class="stats">
+<div class="stat rv"><b class="stat-n"><span class="cnt" data-n="10">0</span><span class="suf">+</span></b><span data-k="stats.1.label" data-en="Years of experience">سنة خبرة</span></div>
+<div class="stat rv"><b class="stat-n"><span class="cnt" data-n="500">0</span><span class="suf">+</span></b><span data-k="stats.2.label" data-en="Personally followed cases">حالة متابعة فردية</span></div>
+<div class="stat rv"><b class="stat-n"><span class="cnt" data-n="4">0</span></b><span data-k="stats.3.label" data-en="Free interactive tools">أدوات تفاعلية مجانية</span></div>
+<div class="stat rv"><b class="stat-n"><span class="cnt" data-n="96">0</span><span class="suf">%</span></b><span data-k="stats.4.label" data-en="Sticking to the plan">نسبة الالتزام بالخطة</span></div>
 </div></div></section>
 
-<section id="tools" style="background:#eaf6f2"><div class="w">
-<h2 class="rv" data-k="tools.title">أدوات تفاعلية</h2>
-<p class="sub rv" data-k="tools.sub">جرّب بنفسك. الأرقام تقديرية وتوعوية ولا تغني عن استشارة الدكتورة.</p>
+<section id="about"><div class="w">
+<h2 class="rv" data-k="about.title" data-en="About Dr. Ola Khaled">عن د/ علا خالد</h2>
+<p class="sub rv" data-k="about.subtitle" data-en="She follows every case personally and builds a plan around your lab results, your work, your favorite food and your daily habits. No deprivation, no magic promises.">بتتابع كل حالة بشكل شخصي، وبتبني خطة تراعي تحاليلك وشغلك وأكلك المفضل وعاداتك اليومية، من غير حرمان ومن غير وعود سحرية.</p>
+<div id="ab"></div>
+<div class="grid" id="aboutCards">
+<div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19c3-5 7-9 11-11"/></svg></span><h3 data-c="1" data-en="Nutrition and lifestyle">تغذية ونمط حياة</h3><p data-c="1" data-en="A flexible eating plan that fits your life, instead of rigid meal tables you can't stick to.">خطة أكل مرنة بتناسب ظروفك، بدل جداول جامدة صعب تكمل عليها.</p></div>
+<div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span><h3 data-c="2" data-en="Physical therapy and exercise">علاج طبيعي وتمارين</h3><p data-c="2" data-en="Movement, exercises, breathing and rest, so your body improves from within.">حركة وتمارين وتنفس وراحة، عشان الجسم يتحسن من جواه.</p></div>
+<div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span><h3 data-c="3" data-en="Chronic conditions">الأمراض المزمنة</h3><p data-c="3" data-en="Support for cases like diabetes, blood pressure, thyroid and cholesterol, alongside your doctor's treatment.">مرافقة لحالات زي السكر والضغط والغدة والكوليسترول جنب علاج الطبيب.</p></div>
+<div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 15l3.5-4.5 3 3L19 8"/></svg></span><h3 data-c="4" data-en="Follow-up and adjustment">متابعة وتعديل</h3><p data-c="4" data-en="We track progress and adjust the plan with you step by step.">بنتابع التقدم ونعدّل الخطة معاك خطوة بخطوة.</p></div>
+</div></div></section>
+
+<section id="tools" style="background:#f3eedf"><div class="w">
+<h2 class="rv" data-k="tools.title" data-en="Interactive tools">أدوات تفاعلية</h2>
+<p class="sub rv" data-k="tools.sub" data-en="Try them yourself. Numbers are estimates for awareness and never replace a consultation.">جرّب بنفسك. الأرقام تقديرية وتوعوية ولا تغني عن استشارة الدكتورة.</p>
 <div class="grid">
 <div class="card rv" style="grid-column:1/-1">
-<h3 data-k="tools.calc.title">⚖️ حاسبة الوزن والمياه</h3>
+<h3 data-k="tools.calc.title" data-en="Weight and water calculator">حاسبة الوزن والمياه</h3>
 <div class="grid">
-<div><label for="bh">الطول: <b id="bhv"></b> سم</label><input type="range" id="bh" name="height" min="130" max="210" value="165">
-<label for="bw">الوزن: <b id="bwv"></b> كجم</label><input type="range" id="bw" name="weight" min="35" max="160" value="70"></div>
+<div><label for="bh"><span data-en="Height">الطول</span>: <b id="bhv"></b> <span data-en="cm">سم</span></label><input type="range" id="bh" name="height" min="130" max="210" value="165">
+<label for="bw"><span data-en="Weight">الوزن</span>: <b id="bwv"></b> <span data-en="kg">كجم</span></label><input type="range" id="bw" name="weight" min="35" max="160" value="70"></div>
 <div><div class="big"><span id="bv"></span> <small style="font-size:16px;color:var(--m)">BMI</small></div><b id="bc"></b>
 <div class="bar"><span class="mk" id="mk"></span></div></div>
-<div class="wt"><div class="gl"><i id="gf"></i></div><div>مياه يوميًا تقريبًا<div class="big"><span id="wl"></span> لتر</div><small>حوالي <span id="wg"></span> كوب</small></div></div>
+<div class="wt"><div class="gl"><i id="gf"></i></div><div><span data-en="Approx. daily water">مياه يوميًا تقريبًا</span><div class="big"><span id="wl"></span> <span data-en="L">لتر</span></div><small><span data-en="about">حوالي</span> <span id="wg"></span> <span data-en="cups">كوب</span></small></div></div>
 </div></div>
 
-<div class="card rv" style="text-align:center"><h3 data-k="tools.habits.title">✅ فحص عاداتك النهارده</h3><p class="note" style="margin:0" data-k="tools.habits.note">اضغط على اللي عملته</p>
+<div class="card rv" style="text-align:center"><h3 data-k="tools.habits.title" data-en="Check today's habits">فحص عاداتك النهارده</h3><p class="note" style="margin:0" data-k="tools.habits.note" data-en="Tap what you did">اضغط على اللي عملته</p>
 <div class="chips" id="hbs" style="justify-content:center;margin-top:10px">
-<button type="button" class="chip">نمت 7 ساعات أو أكتر</button><button type="button" class="chip">شربت مياه كفاية</button><button type="button" class="chip">مشيت 30 دقيقة</button><button type="button" class="chip">أكلت خضار وفاكهة</button><button type="button" class="chip">تجنبت المشروبات المحلاة</button><button type="button" class="chip">قللت الموبايل قبل النوم</button>
+<button type="button" class="chip" data-en="Slept 7+ hours">نمت 7 ساعات أو أكتر</button><button type="button" class="chip" data-en="Drank enough water">شربت مياه كفاية</button><button type="button" class="chip" data-en="Walked 30 minutes">مشيت 30 دقيقة</button><button type="button" class="chip" data-en="Ate vegetables and fruit">أكلت خضار وفاكهة</button><button type="button" class="chip" data-en="Avoided sugary drinks">تجنبت المشروبات المحلاة</button><button type="button" class="chip" data-en="Less phone before bed">قللت الموبايل قبل النوم</button>
 </div>
-<div class="ring" id="ring"><b id="rv" aria-live="polite">0%</b></div><b id="hm">ابدأ بعادة واحدة صغيرة</b></div>
+<div class="ring" id="ring"><b id="rv" aria-live="polite">0%</b></div><b id="hm" data-en="Start with one small habit">ابدأ بعادة واحدة صغيرة</b></div>
 
-<div class="card rv" style="text-align:center"><h3 data-k="tools.breath.title">🌬️ تمرين تنفّس هادي</h3><p class="note" style="margin:0" data-k="tools.breath.note">شهيق 4 · حبس 4 · زفير 6</p>
+<div class="card rv" style="text-align:center"><h3 data-k="tools.breath.title" data-en="Calm breathing exercise">تمرين تنفّس هادي</h3><p class="note" style="margin:0" data-k="tools.breath.note" data-en="Inhale 4 · Hold 4 · Exhale 6">شهيق 4 · حبس 4 · زفير 6</p>
 <div class="bc" id="bcv">جاهز</div><button class="btn" id="bgo" type="button">ابدأ</button></div>
 </div>
 
-<h2 class="rv" style="margin-top:44px" data-k="myths.title">صح ولا غلط؟</h2><p class="sub rv" data-k="myths.sub">اضغط على الكارت واعرف الحقيقة.</p>
+<h2 class="rv" style="margin-top:44px" data-k="myths.title" data-en="Myth or fact?">صح ولا غلط؟</h2><p class="sub rv" data-k="myths.sub" data-en="Tap a card to see the truth.">اضغط على الكارت واعرف الحقيقة.</p>
 <div class="grid" id="myths">
-<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">الدايت القاسي أسرع وأحسن؟</div><div class="fs b">النزول السريع غالبًا مياه وعضل، والوزن بيرجع. التغيير التدريجي بيثبت أكتر.</div></div></div>
-<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">الأكل بعد الساعة 8 بيتحول دهون؟</div><div class="fs b">المهم إجمالي اليوم وجودة الأكل، مش الساعة لوحدها.</div></div></div>
-<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">المشي مالوش لازمة من غير جيم؟</div><div class="fs b">المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم.</div></div></div>
-<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f">الكربوهيدرات عدوّك؟</div><div class="fs b">المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن.</div></div></div>
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f" data-en="Is a strict crash diet faster and better?">الدايت القاسي أسرع وأحسن؟</div><div class="fs b" data-en="Rapid loss is mostly water and muscle, and the weight comes back. Gradual change lasts longer.">النزول السريع غالبًا مياه وعضل، والوزن بيرجع. التغيير التدريجي بيثبت أكتر.</div></div></div>
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f" data-en="Does eating after 8 PM turn into fat?">الأكل بعد الساعة 8 بيتحول دهون؟</div><div class="fs b" data-en="What matters is your total day and food quality, not the clock alone.">المهم إجمالي اليوم وجودة الأكل، مش الساعة لوحدها.</div></div></div>
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f" data-en="Is walking useless without a gym?">المشي مالوش لازمة من غير جيم؟</div><div class="fs b" data-en="Regular walking makes a real difference for blood sugar, blood pressure, mood and sleep.">المشي المنتظم بيفرق في السكر والضغط والمزاج والنوم.</div></div></div>
+<div class="fl rv" role="button" tabindex="0" aria-pressed="false"><div class="fi"><div class="fs f" data-en="Are carbs your enemy?">الكربوهيدرات عدوّك؟</div><div class="fs b" data-en="Type and amount are what matter. Whole grains are part of a balanced diet.">المهم النوع والكمية. الحبوب الكاملة جزء من نظام متوازن.</div></div></div>
 </div>
 </div></section>
 
 <section id="intake"><div class="w" style="max-width:720px"><div class="card rv" style="text-align:center;padding:36px 22px">
-<span class="ic">📝</span><h2 data-k="intake.title">جاهز تبدأ رحلتك؟</h2>
-<p class="sub" data-k="intake.sub">املأ استمارة البيانات التفصيلية عشان د/ علا تجهز لك خطة تناسبك بالظبط.</p>
-<a class="btn" href="/form" style="font-size:18px;padding:13px 34px" data-k="intake.cta">افتح الاستمارة</a>
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h4"/></svg></span><h2 data-k="intake.title" data-en="Ready to start your journey?">جاهز تبدأ رحلتك؟</h2>
+<p class="sub" data-k="intake.sub" data-en="Fill in the detailed intake form so Dr. Ola can prepare a plan that fits you exactly.">املأ استمارة البيانات التفصيلية عشان د/ علا تجهز لك خطة تناسبك بالظبط.</p>
+<a class="btn" href="/form" style="font-size:18px;padding:13px 34px" data-k="intake.cta" data-en="Open the form">افتح الاستمارة</a>
 </div></div></section>
 
 <section id="faq" style="padding-top:0"><div class="w" style="max-width:720px">
-<h2 class="rv" data-k="faq.title">أسئلة شائعة</h2><p class="sub rv" data-k="faq.sub"></p>
+<h2 class="rv" data-k="faq.title" data-en="Frequently asked questions">أسئلة شائعة</h2><p class="sub rv" data-k="faq.sub"></p>
 <div id="faqList">
-<details class="rv"><summary>هل لازم أسيب أكلي المفضل؟</summary><p>لأ. الخطة بتتبني حوالين أكلك وعاداتك، مع تعديلات تدريجية.</p></details>
-<details class="rv"><summary>الاستمارة بتتبعت لمين؟</summary><p>بتوصل للدكتورة مباشرة، وبتتستخدم لتجهيز خطتك.</p></details>
-<details class="rv"><summary>الأدوات اللي فوق بتشخّص؟</summary><p>لأ، دي أدوات توعوية بسيطة ومش بديل عن الكشف والاستشارة.</p></details>
+<details class="rv"><summary data-en="Do I have to give up my favorite food?">هل لازم أسيب أكلي المفضل؟</summary><p data-en="No. The plan is built around your food and habits, with gradual adjustments.">لأ. الخطة بتتبني حوالين أكلك وعاداتك، مع تعديلات تدريجية.</p></details>
+<details class="rv"><summary data-en="Who receives the intake form?">الاستمارة بتتبعت لمين؟</summary><p data-en="It goes directly to Dr. Ola and is used to prepare your plan.">بتوصل للدكتورة مباشرة، وبتتستخدم لتجهيز خطتك.</p></details>
+<details class="rv"><summary data-en="Do the tools above diagnose?">الأدوات اللي فوق بتشخّص؟</summary><p data-en="No, they are simple awareness tools and not a substitute for an examination or consultation.">لأ، دي أدوات توعوية بسيطة ومش بديل عن الكشف والاستشارة.</p></details>
 </div>
 </div></section>
 
-<section id="rev" style="padding-top:0"><div class="w"><h2 data-k="reviews.title">آراء المرضى</h2><p class="sub" data-k="reviews.sub">بإذن أصحابها.</p><div class="grid" id="rl">
-<div class="card rv rvw"><p>الحمدلله حالاتي تحسنت جداً مع د/ علا، والنظام مرن ومبني على أكلي الحقيقي.</p><b>سارة م.</b></div>
-<div class="card rv rvw"><p>تمارين العلاج الطبيعي مع الدكتورة ساعدتني في ظهور الكتف والظهر بوقتي.</p><b>أحمد ت.</b></div>
-<div class="card rv rvw"><p>السكري ما عاد يسيطر عليّ بفضل الخطة اللي وضعتها لي د/ علا.</p><b>منة الله ع.</b></div>
+<section id="rev" style="padding-top:0"><div class="w"><h2 class="rv" data-k="reviews.title" data-en="Patient reviews">آراء المرضى</h2><p class="sub rv" data-k="reviews.sub" data-en="Shared with their permission.">بإذن أصحابها.</p><div class="grid" id="rl">
+<div class="card rv rvw"><p data-en="Thank God, my condition improved a lot with Dr. Ola, and the plan is flexible and based on my real food.">الحمدلله حالاتي تحسنت جداً مع د/ علا، والنظام مرن ومبني على أكلي الحقيقي.</p><b data-en="Sara M.">سارة م.</b></div>
+<div class="card rv rvw"><p data-en="The physical therapy exercises with Dr. Ola helped bring out my shoulder and back muscles on time.">تمارين العلاج الطبيعي مع الدكتورة ساعدتني في ظهور الكتف والظهر بوقتي.</p><b data-en="Ahmed T.">أحمد ت.</b></div>
+<div class="card rv rvw"><p data-en="My diabetes no longer controls me thanks to the plan Dr. Ola made for me.">السكري ما عاد يسيطر عليّ بفضل الخطة اللي وضعتها لي د/ علا.</p><b data-en="Mennatallah A.">منة الله ع.</b></div>
 </div></div></section>
 
 <section id="contact" style="padding-top:0"><div class="w" style="max-width:720px"><div class="card rv" style="text-align:center;padding:32px 22px">
-<span class="ic">📞</span><h2 data-k="contact.title">تواصل معانا</h2><p class="sub" data-k="contact.sub">للحجز والاستفسار</p>
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><h2 data-k="contact.title" data-en="Contact us">تواصل معانا</h2><p class="sub" data-k="contact.sub" data-en="Booking and inquiries">للحجز والاستفسار</p>
 <a href="tel:+201110912456" class="big" data-tel data-k="contact.phone" style="display:block;direction:ltr">01110912456</a>
 <div id="loc" class="note" style="margin-top:10px;font-size:15px">
-<div>📍 <span data-k="contact.address">مصر، القاهرة، التجمع الخامس، الحي الخامس، بجوار البنوك</span></div>
-<div>🕒 <span data-k="contact.hours">السبت إلى الخميس من 12 مساءً إلى 8 مساءً، الجمعة إجازة</span></div>
-<div id="locMap" hidden><a id="locMapA" href="#" target="_blank" rel="noopener" style="color:var(--g);font-weight:600" data-k="contact.maptext">افتح الموقع على الخريطة</a></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span data-k="contact.address" data-en="Egypt, Cairo, Fifth Settlement, Fifth District, next to the banks">مصر، القاهرة، التجمع الخامس، الحي الخامس، بجوار البنوك</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg> <span data-k="contact.hours" data-en="Saturday to Thursday, 12 PM to 8 PM; closed on Fridays">السبت إلى الخميس من 12 مساءً إلى 8 مساءً، الجمعة إجازة</span></div>
+<div id="locMap" hidden><a id="locMapA" href="#" target="_blank" rel="noopener" style="color:var(--g);font-weight:600" data-k="contact.maptext" data-en="Open the location on the map">افتح الموقع على الخريطة</a></div>
 </div>
 <div class="pills" style="justify-content:center;align-items:center;margin-top:18px">
-<a class="btn" href="tel:+201110912456" data-tel data-k="contact.call">اتصل الآن</a>
-<a class="btn" data-wa href="https://wa.me/201110912456" target="_blank" rel="noopener" style="background:#25d366;border-color:#25d366" data-k="contact.wa">واتساب</a>
+<a class="btn" href="tel:+201110912456" data-tel data-k="contact.call" data-en="Call now">اتصل الآن</a>
+<a class="btn" data-wa href="https://wa.me/201110912456" target="_blank" rel="noopener" style="background:#25d366;border-color:#25d366" data-k="contact.wa" data-en="WhatsApp">واتساب</a>
 <a class="soc" id="ctFb" href="https://www.facebook.com/drolakhaled36" target="_blank" rel="noopener" aria-label="صفحة د/ علا خالد على فيسبوك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
 </div></div></div></section>
 
-<footer><div data-k="footer.copy">© Life Style Not Diet Style · د/ علا خالد</div><a href="tel:+201110912456" data-tel data-k="contact.phone" style="direction:ltr;display:inline-block">01110912456</a><div data-k="footer.note">المحتوى توعوي ولا يغني عن استشارة الطبيب</div><a href="/privacy" style="text-decoration:underline">سياسة الخصوصية</a></footer>
-<a class="wa" id="wa" data-wa href="https://wa.me/201110912456" style="display:block">واتساب</a>
+<footer><div data-k="footer.copy" data-en="© Life Style Not Diet Style · Dr. Ola Khaled">© Life Style Not Diet Style · د/ علا خالد</div><a href="tel:+201110912456" data-tel data-k="contact.phone" style="direction:ltr;display:inline-block">01110912456</a><div data-k="footer.note" data-en="Educational content and not a substitute for medical advice">المحتوى توعوي ولا يغني عن استشارة الطبيب</div><a href="/privacy" style="text-decoration:underline" data-en="Privacy policy">سياسة الخصوصية</a></footer>
+<div class="fabs">
+<a class="fab book" href="/form" aria-label="احجز أو املأ الاستمارة" title="احجز أو املأ الاستمارة"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h4"/></svg></a>
+<a class="fab wa-fab" data-wa href="https://wa.me/201110912456" target="_blank" rel="noopener" aria-label="تواصل واتساب" title="واتساب"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+</div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -532,26 +680,33 @@ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
 const reveal=el=>io.observe(el);
 $$(".rv").forEach(reveal);
+/* ظهور متدرج للكروت المتجاورة */
+$$(".grid").forEach(g=>Array.from(g.children).forEach((c,i)=>{if(c.classList.contains("rv"))c.style.transitionDelay=Math.min(i*70,420)+"ms"}));
+/* ظل الشريط العلوي */
+const navEl=document.querySelector("nav");
+addEventListener("scroll",()=>navEl.classList.toggle("sc",scrollY>8),{passive:true});
 
 /* حاسبة BMI والمياه */
+const isEn=()=>document.documentElement.lang==="en";
 function calc(){const h=+$("#bh").value,w=+$("#bw").value,b=w/((h/100)**2),l=w*.033;
 $("#bhv").textContent=h;$("#bwv").textContent=w;$("#bv").textContent=b.toFixed(1);
-$("#bc").textContent=b<18.5?"أقل من الطبيعي":b<25?"وزن صحي 👍":b<30?"زيادة وزن":"سمنة";
+$("#bc").textContent=b<18.5?(isEn()?"Below normal":"أقل من الطبيعي"):b<25?(isEn()?"Healthy weight":"وزن صحي"):b<30?(isEn()?"Overweight":"زيادة وزن"):(isEn()?"Obese":"سمنة");
 $("#mk").style.left=Math.min(97,Math.max(0,(b-15)/25*100))+"%";
 $("#wl").textContent=l.toFixed(1);$("#wg").textContent=Math.round(l*4);$("#gf").style.height=Math.min(100,l/4*100)+"%"}
 $("#bh").oninput=$("#bw").oninput=calc;calc();
 
 /* عادات (الأزرار نفسها ممكن تتعدل من لوحة التحكم) */
-function habitsReset(){$("#ring").style.setProperty("--p",0);$("#rv").textContent="0%";$("#hm").textContent="ابدأ بعادة واحدة صغيرة"}
+function habitsMsg(p){return p>=80?(isEn()?"Excellent! Keep it up":"ممتاز! كمّل على كده"):p>=50?(isEn()?"Good, add one more habit tomorrow":"كويس، زوّد عادة واحدة بكرة"):(isEn()?"Start with one small habit":"ابدأ بعادة واحدة صغيرة")}
+function habitsReset(){$("#ring").style.setProperty("--p",0);$("#rv").textContent="0%";$("#hm").textContent=habitsMsg(0)}
 $("#hbs").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");
  const total=$$("#hbs .chip").length||1,p=Math.round($$("#hbs .on").length/total*100);
  $("#ring").style.setProperty("--p",p);$("#rv").textContent=p+"%";
- $("#hm").textContent=p>=80?"ممتاز! كمّل على كده 👏":p>=50?"كويس، زوّد عادة واحدة بكرة":"ابدأ بعادة واحدة صغيرة"};
+ $("#hm").textContent=habitsMsg(p)};
 
 /* تنفس */
-let br=0;const ph=[["شهيق",4,1.3],["حبس",4,1.3],["زفير",6,.8]];
-function step(i){if(!br)return;const[p,s,k]=ph[i%3],c=$("#bcv");c.style.transitionDuration=s+"s";c.style.transform="scale("+k+")";c.textContent=p;setTimeout(()=>step(i+1),s*1000)}
-$("#bgo").onclick=function(){br=!br;this.textContent=br?"إيقاف":"ابدأ";if(br)step(0);else{const c=$("#bcv");c.style.transform="scale(.8)";c.textContent="جاهز"}};
+let br=0;const ph=[["شهيق","Inhale",4,1.3],["حبس","Hold",4,1.3],["زفير","Exhale",6,.8]];
+function step(i){if(!br)return;const[a,e2,s,k]=ph[i%3],c=$("#bcv");c.style.transitionDuration=s+"s";c.style.transform="scale("+k+")";c.textContent=isEn()?e2:a;setTimeout(()=>step(i+1),s*1000)}
+$("#bgo").onclick=function(){br=!br;this.textContent=br?(isEn()?"Stop":"إيقاف"):(isEn()?"Start":"ابدأ");if(br)step(0);else{const c=$("#bcv");c.style.transform="scale(.8)";c.textContent=isEn()?"Ready":"جاهز"}};
 
 /* صح ولا غلط: قلب الكارت بالضغط أو بالكيبورد */
 const flip=el=>{const on=el.classList.toggle("on");el.setAttribute("aria-pressed",on)};
@@ -607,9 +762,33 @@ function applySettings(S){
   if(n)n.style.display=S["sections."+k]==="hide"?"none":""});
 }
 
+/* عدّاد الأرقام في شريط الإحصائيات */
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
+ const n=+x.target.dataset.n||0,t0=performance.now(),d=1200;
+ (function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);x.target.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.4});
+$$(".cnt").forEach(el=>cio.observe(el));
+
+/* تبديل اللغة عربي / English (القوائم والعناوين الرئيسية) */
+const langBtn=$("#langBtn");
+function setLang(en){
+ document.documentElement.lang=en?"en":"ar";
+ document.documentElement.dir=en?"ltr":"rtl";
+ $$("[data-en]").forEach(n=>{if(!n.dataset.ar)n.dataset.ar=n.textContent;n.textContent=en?n.dataset.en:n.dataset.ar});
+ if(langBtn)langBtn.textContent=en?"ع":"EN";
+ try{localStorage.setItem("lang",en?"en":"ar")}catch(e){}
+ calc();
+ if(!br){const c=$("#bcv");if(c)c.textContent=en?"Ready":"جاهز"}
+ const bg=$("#bgo");if(bg)bg.textContent=br?(en?"Stop":"إيقاف"):(en?"Start":"ابدأ");
+ const t=$$("#hbs .chip").length||1,hm=$("#hm");if(hm)hm.textContent=habitsMsg(Math.round($$("#hbs .on").length/t*100));
+}
+if(langBtn)langBtn.onclick=()=>setLang(document.documentElement.lang==="ar");
+try{if(localStorage.getItem("lang")==="en")setLang(true)}catch(e){}
+
 fetch("/api/settings",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(list=>{
  if(!Array.isArray(list)||!list.length)return;
- const S={};list.forEach(s=>S[s.key]=s.value);applySettings(S)}).catch(()=>{});
+ const S={};list.forEach(s=>S[s.key]=s.value);applySettings(S);
+ const pl=$("#priceLine");if(pl&&S["booking.price"])pl.hidden=false}).catch(()=>{});
 
 /* زر العودة للأعلى */
 const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.setAttribute("aria-label","العودة للأعلى");btt.innerHTML="↑";document.body.append(btt);

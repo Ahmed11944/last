@@ -1231,6 +1231,7 @@ function saveAll() {
     .then((x) => {
       if (!x.ok) throw new Error(x.j.error || "فشل الحفظ");
       items.forEach((it) => { if (it.value === "") delete settings[it.key]; else settings[it.key] = it.value; });
+      try { const c = {}; [["primary", "--g"], ["secondary", "--g2"], ["bg", "--bg"], ["surface", "--surface"], ["ink", "--ink"], ["muted", "--m"]].forEach((a) => { const v = settings["theme." + a[0]]; if (/^#[0-9a-f]{6}$/i.test(v || "")) c[a[1]] = v; }); localStorage.setItem("theme.v1", JSON.stringify(c)); } catch (e) {}
       draft = {}; draftLists = {};
       toast("تم الحفظ. التعديلات ظاهرة في الموقع دلوقتي", "ok");
     })

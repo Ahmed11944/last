@@ -28,6 +28,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"عيادة د/ علا خالد - Life Style Not Diet Style","telephone":"+201110912456","url":"https://life-style-not-diet-style.vercel.app/","sameAs":["https://www.facebook.com/drolakhaled36"],"image":"https://life-style-not-diet-style.vercel.app/og-image.jpg","description":"أسلوب حياة صحي مش دايت مؤقت. أدوات تفاعلية واستمارة بيانات للحجز."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+/* ألوان محفوظة: بتتطبق قبل أول رسم عشان مفيش وميض. أول زيارة بس بتستنى الإعدادات لحظة */
+(function(){var d=document.documentElement,H=/^#[0-9a-f]{6}$/i,t=null;
+try{t=JSON.parse(localStorage.getItem("theme.v1")||"null")}catch(e){}
+if(t&&typeof t==="object"){for(var k in t){if(/^--(g|g2|bg|surface|ink|m)$/.test(k)&&H.test(t[k]))d.style.setProperty(k,t[k])}
+ if(H.test(t["--g"])){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t["--g"])}}
+else{d.classList.add("thm-wait");setTimeout(function(){d.classList.remove("thm-wait")},3000)}})();
+</script>
+<style>html.thm-wait body{opacity:0}body{transition:opacity .25s ease}</style>
 <style>
 :root{
   /* باليت هادية: كريمي + أخضر غامق + لمسة دافية (تتغير كلها من لوحة التحكم) */
@@ -860,10 +869,17 @@ function applyContact(phone,wa){
 }
 function fill(box,items,make){box.replaceChildren();items.forEach(i=>{const n=make(i);box.append(n);reveal(n)})}
 
+const THEME_MAP=[["primary","--g"],["secondary","--g2"],["bg","--bg"],["surface","--surface"],["ink","--ink"],["muted","--m"]];
+function applyTheme(S){
+ const root=document.documentElement.style,cache={};
+ THEME_MAP.forEach(([k,v])=>{
+  if(HEX.test(S["theme."+k]||"")){root.setProperty(v,S["theme."+k]);cache[v]=S["theme."+k]}
+  else root.removeProperty(v)});
+ try{localStorage.setItem("theme.v1",JSON.stringify(cache))}catch(e){}
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",cache["--g"]||"#1b4332");
+ document.documentElement.classList.remove("thm-wait");
+}
 function applySettings(S){
- const root=document.documentElement.style;
- [["primary","--g"],["secondary","--g2"],["bg","--bg"],["surface","--surface"],["ink","--ink"],["muted","--m"]].forEach(([k,v])=>{
-  if(HEX.test(S["theme."+k]||""))root.setProperty(v,S["theme."+k])});
 
  $$("[data-k]").forEach(n=>{const k=n.dataset.k,v=S[k],ve=S[k+".en"];
   if(ve!=null&&ve!=="")n.dataset.en=ve;
@@ -1005,11 +1021,13 @@ function setLang(en){
 if(langBtn)langBtn.onclick=()=>setLang(document.documentElement.lang==="ar");
 try{if(localStorage.getItem("lang")==="en")setLang(true)}catch(e){}
 
-fetch("/api/settings",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(list=>{
+let setOK=true;
+fetch("/api/settings",{cache:"no-store"}).then(r=>{setOK=r.ok;return r.ok?r.json():[]}).then(list=>{
  const S={};if(Array.isArray(list))list.forEach(s=>{if(s&&s.key!=null)S[s.key]=s.value});
+ if(setOK)applyTheme(S);else document.documentElement.classList.remove("thm-wait");
  if(Object.keys(S).length){applySettings(S);setLang(isEn());
   const pl=$("#priceLine");if(pl&&S["booking.price"])pl.hidden=false}
- applyLiveStats(S)}).catch(()=>{applyLiveStats({})});
+ applyLiveStats(S)}).catch(()=>{document.documentElement.classList.remove("thm-wait");applyLiveStats({})});
 
 /* زر العودة للأعلى */
 const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.setAttribute("aria-label","العودة للأعلى");btt.innerHTML="↑";document.body.append(btt);

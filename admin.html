@@ -1003,15 +1003,23 @@ function slotHtml(n) {
     <label class="toggle consent-t"><input type="checkbox" data-fk="${p}ok" data-check="1" ${on ? "checked" : ""}><span class="toggle-slider"></span>عندي موافقة كتابية من المريض على نشر الصورتين</label>
     <span class="field-hint">الحالة مش هتظهر في الموقع غير لما الموافقة تكون متأكدة والصورتين موجودتين.</span></div>`;
 }
+const LIVE_RULES = [["done", "الحالات اللي تمت متابعتها فعلًا (حالة: تمت المتابعة)"], ["started", "الحالات اللي بدأت متابعة (تم التواصل + تمت المتابعة)"], ["all", "كل الاستمارات المستلمة"]];
 function statHtml(n) {
   const kv = "stats." + n + ".value", ks = "stats." + n + ".suffix", kl = "stats." + n + ".label";
   const sv = effective(ks) || "none";
+  let live = "";
+  if (n === 2) {
+    const rule = effective("stats.2.rule") || "done";
+    live = `<div class="field"><label>مين يتحسب في الرقم ده؟</label><select data-fk="stats.2.rule">${LIVE_RULES.map((o) => `<option value="${o[0]}"${rule === o[0] ? " selected" : ""}>${esc(o[1])}</option>`).join("")}</select></div>
+      <div class="field"><label>رقم أساس يبدأ منه العدّاد (اختياري)</label><input type="number" min="0" max="999999999" data-fk="stats.2.base" value="${esc(effective("stats.2.base"))}" dir="ltr"></div>
+      <span class="field-hint">الرقم في الموقع = الأساس + عدد الحالات المحسوبة من الاستمارات، وبيتحدّث لوحده كل ما تغيّري حالة استمارة. حقل "الرقم" فوق الموقع بيتجاهله في الرقم ده.</span>`;
+  }
   return `<div class="stat-edit"><div class="stat-edit-h">رقم ${n}</div>
     <div class="stat-row">
       <div class="field"><label>الرقم</label><input type="number" min="0" max="999999999" data-fk="${kv}" value="${esc(effective(kv))}" dir="ltr"></div>
       <div class="field"><label>الرمز بعد الرقم</label><select data-fk="${ks}"><option value="none"${sv === "none" ? " selected" : ""}>بدون</option><option value="+"${sv === "+" ? " selected" : ""}>+</option><option value="%"${sv === "%" ? " selected" : ""}>%</option></select></div>
     </div>
-    <div class="field"><label>الوصف</label><div class="bi"><div><span class="lang-tag">عربي</span>${fieldInput(kl, {}, effective(kl), false)}</div><div><span class="lang-tag">English</span>${fieldInput(kl + ".en", {}, effective(kl + ".en"), true)}</div></div></div></div>`;
+    <div class="field"><label>الوصف</label><div class="bi"><div><span class="lang-tag">عربي</span>${fieldInput(kl, {}, effective(kl), false)}</div><div><span class="lang-tag">English</span>${fieldInput(kl + ".en", {}, effective(kl + ".en"), true)}</div></div></div>${live}</div>`;
 }
 function photoHtml() {
   const v = effective("photo");
@@ -1195,7 +1203,7 @@ function validate(key, v) {
   if ((key === "contact.phone" || key === "contact.whatsapp") && v && v.replace(/\D/g, "").length < 6) return "رقم التليفون غير صالح";
   if (/^results\.\d\.(before|after)$/.test(key) && v && !/^data:image\/(jpeg|png|webp);base64,/.test(v)) return "الصورة غير صالحة";
   if (key === "seo.image" && v && !/^https:\/\//i.test(v)) return "رابط الصورة لازم يبدأ بـ https://";
-  if (/^stats\.\d\.value$/.test(key) && v !== "" && !/^\d{1,9}$/.test(v)) return "الرقم في شريط الأرقام لازم يكون أرقام بس";
+  if (/^stats\.\d\.(value|base)$/.test(key) && v !== "" && !/^\d{1,9}$/.test(v)) return "الرقم في شريط الأرقام لازم يكون أرقام بس";
   return "";
 }
 function saveAll() {

@@ -196,6 +196,19 @@ nav .btn{white-space:nowrap}
 .fab.wa-fab:hover{box-shadow:0 10px 26px #25d36655}
 @keyframes pulse{0%,100%{box-shadow:0 8px 22px #0003,0 0 0 0 #25d36655}50%{box-shadow:0 8px 22px #0003,0 0 0 12px #25d36600}}
 @media(prefers-reduced-motion:reduce){.fab.wa-fab{animation:none}}
+.fab .fbl{display:none}
+@media(max-width:640px){
+  /* على الموبايل: شريط سفلي ثابت بدل الدواير العائمة عشان ميتغطّاش نص */
+  .fabs{left:0;right:0;bottom:0;flex-direction:row;gap:8px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px #00000014;z-index:60}
+  .fab{width:auto;height:42px;flex:1;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:700;box-shadow:none}
+  .fab svg{width:20px;height:20px}
+  .fab .fbl{display:inline}
+  .fab:hover{transform:none}
+  .fab.wa-fab{animation:none}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .btt{bottom:calc(68px + env(safe-area-inset-bottom,0px));right:10px;width:40px;height:40px;font-size:19px}
+  .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+}
 
 /* زر اللغة */
 .langbtn{
@@ -600,6 +613,10 @@ nav .l:hover::after{width:100%}
 }
 .rvw p::before{content:"“"}.rvw p::after{content:"”"}.rvw b::before{content:"— "}
 #loc>div{margin-bottom:2px}
+@media(max-width:640px){
+  .hero{padding-bottom:24px}
+  #stats{padding:12px 0}
+}
 </style>
 </head>
 <body>
@@ -616,10 +633,10 @@ nav .l:hover::after{width:100%}
 <div class="price-line" id="priceLine" hidden><span data-k="booking.price"></span> · <a href="/form" data-k="booking.link" data-en="Book online">احجز أونلاين</a></div>
 </div></header>
 
-<!-- تنبيه: أرقام توضيحية مؤقتة. غيّر data-n والنص بالأرقام الحقيقية قبل النشر (ابحث عن data-n) -->
+<!-- تنبيه: أرقام توضيحية مؤقتة. غيّر data-n والنص بالأرقام الحقيقية قبل النشر (ابحث عن data-n). الرقم التاني (حالات المتابعة) بيتحسب تلقائيًا من الأدمن حسب حالة الاستمارة -->
 <section id="stats" aria-label="أرقام سريعة"><div class="w"><div class="stats">
 <div class="stat rv"><b class="stat-n"><span class="cnt" data-n="10">0</span><span class="suf">+</span></b><span data-k="stats.1.label" data-en="Years of experience">سنة خبرة</span></div>
-<div class="stat rv"><b class="stat-n"><span class="cnt" data-n="500">0</span><span class="suf">+</span></b><span data-k="stats.2.label" data-en="Personally followed cases">حالة متابعة فردية</span></div>
+<div class="stat rv"><b class="stat-n"><span class="cnt" data-n="0" data-live="intakes">0</span><span class="suf">+</span></b><span data-k="stats.2.label" data-en="Personally followed cases">حالة متابعة فردية</span></div>
 <div class="stat rv"><b class="stat-n"><span class="cnt" data-n="4">0</span></b><span data-k="stats.3.label" data-en="Free interactive tools">أدوات تفاعلية مجانية</span></div>
 <div class="stat rv"><b class="stat-n"><span class="cnt" data-n="96">0</span><span class="suf">%</span></b><span data-k="stats.4.label" data-en="Sticking to the plan">نسبة الالتزام بالخطة</span></div>
 </div></div></section>
@@ -738,8 +755,8 @@ nav .l:hover::after{width:100%}
 
 <footer><div data-k="footer.copy" data-en="© Life Style Not Diet Style · Dr. Ola Khaled">© Life Style Not Diet Style · د/ علا خالد</div><a href="tel:+201110912456" data-tel data-k="contact.phone" style="direction:ltr;display:inline-block">01110912456</a><div data-k="footer.note" data-en="Educational content and not a substitute for medical advice">المحتوى توعوي ولا يغني عن استشارة الطبيب</div><a href="/privacy" style="text-decoration:underline" data-en="Privacy policy">سياسة الخصوصية</a></footer>
 <div class="fabs">
-<a class="fab book" href="/form" aria-label="احجز أو املأ الاستمارة" title="احجز أو املأ الاستمارة"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h4"/></svg></a>
-<a class="fab wa-fab" data-wa href="https://wa.me/201110912456" target="_blank" rel="noopener" aria-label="تواصل واتساب" title="واتساب"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<a class="fab book" href="/form" aria-label="احجز أو املأ الاستمارة" title="احجز أو املأ الاستمارة"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h4"/></svg><span class="fbl" data-en="Book">احجز موعد</span></a>
+<a class="fab wa-fab" data-wa href="https://wa.me/201110912456" target="_blank" rel="noopener" aria-label="تواصل واتساب" title="واتساب"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="fbl" data-en="WhatsApp">واتساب</span></a>
 </div>
 
 <script>
@@ -934,9 +951,22 @@ rio.observe($("#results"));
 /* عدّاد الأرقام في شريط الإحصائيات */
 const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
  const t0=performance.now(),d=1200;
- (function tick(t){const n=+x.target.dataset.n||0,p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);x.target.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(tick)})(t0);
+ (function tick(t){if(x.target.dataset.live==="1"){x.target.textContent=x.target.dataset.n;return}const n=+x.target.dataset.n||0,p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);x.target.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(tick)})(t0);
 }),{threshold:.4});
 $$(".cnt").forEach(el=>cio.observe(el));
+
+/* عدّاد حالات المتابعة: بياخد الرقم من /api/public-stats حسب اللي الدكتورة تحسبه في الأدمن */
+function applyLiveStats(S){
+ const c=$("#stats .cnt[data-live='intakes']");if(!c)return;
+ const raw=(S&&S["stats.2.base"])||"",base=Math.max(0,parseInt(raw,10)||0);
+ const rule=["done","started","all"].indexOf((S&&S["stats.2.rule"])||"")>=0?S["stats.2.rule"]:"done";
+ const paint=(n)=>{c.dataset.n=n;c.dataset.live="1";c.textContent=n;
+  const f=c.parentNode&&c.parentNode.querySelector(".suf");if(f&&n===0)f.textContent=""};
+ fetch("/api/public-stats",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.ok||typeof j[rule]!=="number")return paint(base);
+  paint(base+j[rule]);
+ }).catch(()=>paint(base));
+}
 
 /* تبديل اللغة عربي / English (القوائم والعناوين الرئيسية) */
 const langBtn=$("#langBtn");
@@ -955,9 +985,10 @@ if(langBtn)langBtn.onclick=()=>setLang(document.documentElement.lang==="ar");
 try{if(localStorage.getItem("lang")==="en")setLang(true)}catch(e){}
 
 fetch("/api/settings",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(list=>{
- if(!Array.isArray(list)||!list.length)return;
- const S={};list.forEach(s=>S[s.key]=s.value);applySettings(S);setLang(isEn());
- const pl=$("#priceLine");if(pl&&S["booking.price"])pl.hidden=false}).catch(()=>{});
+ const S={};if(Array.isArray(list))list.forEach(s=>{if(s&&s.key!=null)S[s.key]=s.value});
+ if(Object.keys(S).length){applySettings(S);setLang(isEn());
+  const pl=$("#priceLine");if(pl&&S["booking.price"])pl.hidden=false}
+ applyLiveStats(S)}).catch(()=>{applyLiveStats({})});
 
 /* زر العودة للأعلى */
 const btt=document.createElement("button");btt.className="btt";btt.title="العودة للأعلى";btt.setAttribute("aria-label","العودة للأعلى");btt.innerHTML="↑";document.body.append(btt);

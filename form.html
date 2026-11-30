@@ -101,6 +101,10 @@
   .top b { font-weight: 800; font-size: 1.05rem; }
   .top a { color: #fff; text-decoration: none; background: #ffffff2b; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; font-weight: 600; }
   .top a:hover { background: #ffffff40; }
+  .topr { display: flex; align-items: center; gap: 8px; }
+  .top .langbtn { background: #ffffff2b; color: #fff; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; font-weight: 700; line-height: 1.75; }
+  .top .langbtn:hover { background: #ffffff40; transform: none; box-shadow: none; }
+  html[dir=ltr] .nav-buttons { flex-direction: row; }
 
   /* Multi-step form entry (Emil: @starting-style preference, ease-out, <300ms) */
   .step { display: none; }
@@ -161,7 +165,7 @@
 </style>
 </head>
 <body>
-<div class="top"><div><b>Life Style Not Diet Style</b><a href="/">الرئيسية ←</a></div></div>
+<div class="top"><div><b>Life Style Not Diet Style</b><span class="topr"><button type="button" class="langbtn" id="langBtn" aria-label="Switch language">EN</button><a href="/" id="homeLink">الرئيسية ←</a></span></div></div>
 <div class="w">
 <div id="app"></div>
 </div>
@@ -184,6 +188,62 @@ const esc = function(s) {
 };
 
 const app = document.getElementById("app");
+/* ---------- Language (AR / EN) ---------- */
+var EN = {"استمارة بيانات المريض": "Patient intake form", "من فضلك املأ البيانات بدقة لتجهيز برنامج مناسب لحالتك.": "Please fill in your details accurately so we can prepare a plan that fits your case.", "البيانات الأساسية": "Basic information", "الاسم بالكامل": "Full name", "رقم التليفون": "Phone number", "السن": "Age", "النوع": "Sex", "اختر": "Select", "ذكر": "Male", "أنثى": "Female", "الطول (سم)": "Height (cm)", "الوزن (كجم)": "Weight (kg)", "الوظيفة": "Job", "نعم": "Yes", "لا": "No", "طبيعة الشغل": "Type of work", "مكتبي": "Desk job", "حركي": "Active job", "بتمشي لشغلك؟": "Do you walk to work?", "مدة المشي للشغل (بالساعات)": "Walking time to work (hours)", "الحالة الصحية": "Health status", "الشكوى الرئيسية": "Main complaint", "الأمراض المزمنة": "Chronic diseases", "سكر": "Diabetes", "ضغط": "Blood pressure", "كوليسترول/دهون": "Cholesterol/lipids", "غدة درقية": "Thyroid", "تكيسات المبايض": "PCOS", "أمراض قلب": "Heart disease", "أنيميا": "Anemia", "كلى": "Kidney", "كبد": "Liver", "قولون عصبي": "IBS", "سمنة": "Obesity", "هشاشة عظام": "Osteoporosis", "نقرس": "Gout", "حساسية صدر/ربو": "Chest allergy/asthma", "نوع السكر": "Diabetes type", "النوع الأول": "Type 1", "النوع الثاني": "Type 2", "السكر التراكمي (%)": "HbA1c (%)", "تحاليل السكر": "Blood sugar tests", "صائم": "Fasting", "فاطر": "Post-meal", "السكر الصائم (mg/dL)": "Fasting blood sugar (mg/dL)", "السكر الفاطر (mg/dL)": "Post-meal blood sugar (mg/dL)", "قياس الضغط الحالي (mmHg)": "Current blood pressure (mmHg)", "الانقباضي (العلوي) مثل 120": "Systolic (upper), e.g. 120", "الانبساطي (السفلي) مثل 80": "Diastolic (lower), e.g. 80", "تحليل الكوليسترول (mg/dL)": "Cholesterol test (mg/dL)", "الكوليسترول الكلي": "Total cholesterol", "الضار LDL": "LDL (bad)", "النافع HDL": "HDL (good)", "الدهون الثلاثية": "Triglycerides", "تحليل الغدة الدرقية": "Thyroid test", "تحليل الأنيميا": "Anemia test", "الهيموجلوبين Hb (g/dL)": "Hemoglobin Hb (g/dL)", "الفيريتين (ng/mL)": "Ferritin (ng/mL)", "الحديد (µg/dL)": "Iron (µg/dL)", "فيتامين B12 (pg/mL)": "Vitamin B12 (pg/mL)", "أمراض أخرى": "Other conditions", "الأدوية الحالية": "Current medications", "هل أحد من العائلة يعاني من أمراض مزمنة؟": "Does anyone in your family have chronic diseases?", "نوع المرض": "Type of disease", "من هو الشخص؟ (مثل الأب، الأم، الأخ)": "Who is the person? (e.g. father, mother, brother)", "عمليات جراحية / إصابات سابقة": "Previous surgeries / injuries", "حمل أو رضاعة (للسيدات)": "Pregnancy or breastfeeding (women)", "لا ينطبق": "Not applicable", "حامل": "Pregnant", "مرضعة": "Breastfeeding", "العادات الغذائية": "Eating habits", "حساسية الأكل": "Food allergies", "لاكتوز (لبن)": "Lactose (milk)", "جلوتين (قمح)": "Gluten (wheat)", "مكسرات": "Nuts", "بيض": "Eggs", "أسماك/مأكولات بحرية": "Fish/seafood", "فول سوداني": "Peanuts", "لبن": "Milk", "جبنة": "Cheese", "زبادي": "Yogurt", "آيس كريم": "Ice cream", "منتجات ألبان أخرى": "Other dairy products", "عيش": "Bread", "مكرونة": "Pasta", "بسكويت/معجنات": "Biscuits/pastries", "شوربة/صلصات فيها دقيق": "Soups/sauces containing flour", "لوز": "Almonds", "فستق": "Pistachios", "جوز": "Walnuts", "بندق": "Hazelnuts", "كاجو": "Cashews", "بياض البيض": "Egg white", "صفار البيض": "Egg yolk", "كيك/مايونيز": "Cake/mayonnaise", "جمبري": "Shrimp", "سمك": "Fish", "كابوريا": "Crab", "سبيط/كاليماري": "Squid/calamari", "فول سوداني نيء": "Raw peanuts", "زبدة فول سوداني": "Peanut butter", "سناكس/حلويات بفول سوداني": "Snacks/sweets with peanuts", "الأعراض": "Symptoms", "مثل: حكة، تورم، إسهال، ضيق تنفس...": "e.g. itching, swelling, diarrhea, shortness of breath...", "أكل تحبه": "Foods you like", "مثل: كشري، دجاج، فواكه...": "e.g. koshari, chicken, fruit...", "أكل لا تحبه أو تتجنبه": "Foods you dislike or avoid", "عدد الوجبات في اليوم": "Meals per day", "كمية المياه يوميًا": "Daily water intake", "أقل من لتر": "Less than 1 liter", "1-2 لتر": "1-2 liters", "2-3 لتر": "2-3 liters", "أكثر من 3 لتر": "More than 3 liters", "مستوى النشاط": "Activity level", "خامل (جلوس معظم اليوم)": "Sedentary (sitting most of the day)", "نشاط خفيف": "Light activity", "نشاط متوسط": "Moderate activity", "نشاط عالي": "High activity", "ساعات النوم": "Hours of sleep", "الهدف": "Goal", "إنقاص وزن": "Lose weight", "زيادة وزن": "Gain weight", "تثبيت وزن": "Maintain weight", "دعم التعافي من إصابة": "Support injury recovery", "تحسين الصحة العامة": "Improve general health", "ملاحظات إضافية": "Additional notes", "فطار": "Breakfast", "سناك صباحي": "Morning snack", "غداء": "Lunch", "سناك عصر": "Afternoon snack", "عشاء": "Dinner", "سناك قبل النوم": "Bedtime snack", "موعدها": "Time", "موافقة على استخدام البيانات": "Consent to use your data", "بياناتك تستخدم لتجهيز خطة مناسبة لحالتك، ولن تُشارك مع أي جهات إعلانية.": "Your data is used to prepare a plan that fits your case and will not be shared with any advertisers.", "أوافق على استخدام بياناتي في العيادة": "I agree to the clinic using my data", "لازم توافق أولًا لاستكمال الإرسال": "You must agree first to submit", "السابق": "Previous", "التالي": "Next", "إرسال المعلومات": "Submit", "جاري الإرسال...": "Sending...", "تم إرسال بياناتك بنجاح، هنتواصل معاك قريبًا": "Your data was sent successfully. We will contact you soon.", "تم إرسال بياناتك بنجاح ✓": "Your data was sent successfully ✓", "هيتم التواصل معاك قريبًا.": "We will contact you soon.", "رجوع للصفحة الرئيسية": "Back to home", "حصل خطأ، حاول تاني": "Something went wrong, please try again", "تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني": "Could not reach the server. Check your internet and try again.", "اكتب الاسم ورقم التليفون أولاً": "Please enter your name and phone number first", "الاسم": "name", "التليفون": "phone number", "الطول": "height", "الوزن": "weight", "عدد الوجبات": "number of meals", "كمية المياه": "water intake"};
+var LANG = "ar";
+try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
+function t(s) { return (LANG === "en" && EN.hasOwnProperty(s)) ? EN[s] : s; }
+function trStr(s) {
+  var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim();
+  if (!core) return s;
+  if (EN.hasOwnProperty(core)) return lead + EN[core] + trail;
+  var m = core.match(/^الوجبة (\d+) — النوع$/);
+  if (m) return lead + "Meal " + m[1] + " — type" + trail;
+  if (core.indexOf(" — ") > 0) {
+    var parts = core.split(" — ");
+    if (parts.length === 2) {
+      var a = EN.hasOwnProperty(parts[0]) ? EN[parts[0]] : parts[0];
+      var b = parts[1] === "الأكل المسبب" ? "trigger foods" : parts[1];
+      return lead + a + " — " + b + trail;
+    }
+  }
+  return s;
+}
+/* Translate visible text only. Option values / checkbox values stay Arabic (payload unchanged). */
+function translateDom(root) {
+  if (LANG !== "en") return;
+  root.querySelectorAll("option").forEach(function(o) {
+    if (!o.hasAttribute("value")) o.setAttribute("value", o.textContent);
+  });
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, nodes = [];
+  while ((n = w.nextNode())) nodes.push(n);
+  nodes.forEach(function(x) { x.nodeValue = trStr(x.nodeValue); });
+  root.querySelectorAll("[placeholder]").forEach(function(e) { e.setAttribute("placeholder", t(e.getAttribute("placeholder"))); });
+}
+function applyChrome() {
+  var en = LANG === "en";
+  document.documentElement.lang = en ? "en" : "ar";
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  document.title = en ? "Patient intake form | Dr. Ola Khaled" : "استمارة بيانات المريض | د/ علا خالد";
+  var lb = document.getElementById("langBtn"); if (lb) lb.textContent = en ? "ع" : "EN";
+  var hl = document.getElementById("homeLink"); if (hl) hl.textContent = en ? "\u2190 Home" : "الرئيسية \u2190";
+}
+var doneState = false;
+function setLang(en) {
+  var keep = null;
+  if (!doneState && document.getElementById("cs")) { keep = collect(); }
+  LANG = en ? "en" : "ar";
+  try { localStorage.setItem("lang", LANG); } catch (e) {}
+  applyChrome();
+  if (doneState) { showDone(); return; }
+  if (keep) savedData = keep;
+  render();
+}
+document.getElementById("langBtn").onclick = function() { setLang(LANG !== "en"); };
+window.addEventListener("storage", function(e) {
+  if (e.key === "lang" && (e.newValue === "en") !== (LANG === "en")) setLang(e.newValue === "en");
+});
+
 let savedData = null, currentStep = 0;
 const STEPS = 5;
 
@@ -406,6 +466,7 @@ function buildSteps(data) {
 
 function render() {
   app.innerHTML = buildSteps(savedData);
+  translateDom(app);
   bindForm();
 }
 
@@ -428,7 +489,7 @@ function validateStep(idx) {
       if (el && !el.value) {
         el.focus();
         msg.style.color = "#b91c1c";
-        msg.textContent = "لازم تكمل " + checks[c].label;
+        msg.textContent = LANG === "en" ? "Please fill in: " + t(checks[c].label) : "لازم تكمل " + checks[c].label;
         msg.style.display = "block";
         return false;
       }
@@ -447,7 +508,7 @@ function validateStep(idx) {
       if (el && !el.value) {
         el.focus();
         msg.style.color = "#b91c1c";
-        msg.textContent = "لازم تكمل " + checks[c].label;
+        msg.textContent = LANG === "en" ? "Please fill in: " + t(checks[c].label) : "لازم تكمل " + checks[c].label;
         msg.style.display = "block";
         return false;
       }
@@ -522,6 +583,7 @@ function bindForm() {
         html += '</select><div id="mtb' + i + '" class="hide"><label>موعدها</label><input type="time" name="mt' + i + '"></div></div>';
       }
       mealTimes.innerHTML = html;
+      translateDom(mealTimes);
       mealTimes.querySelectorAll("select").forEach(function(sel) {
         sel.addEventListener("change", function() {
           var idx = this.name.replace("mty", "");
@@ -554,7 +616,7 @@ function bindForm() {
       if (!o.name || !o.phone) {
         var msg = document.getElementById("msg");
         msg.style.color = "#b91c1c";
-        msg.textContent = "اكتب الاسم ورقم التليفون أولاً";
+        msg.textContent = t("اكتب الاسم ورقم التليفون أولاً");
         msg.style.display = "block";
         document.getElementById("name").focus();
         return;
@@ -627,6 +689,11 @@ function showToast(text,kind){
 }
 
 var sending = false;
+function showDone() {
+  app.innerHTML = '<div class="c" style="text-align:center"><h2 class="ok">تم إرسال بياناتك بنجاح ✓</h2><p class="s">هيتم التواصل معاك قريبًا.</p><a href="/" style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--g') || '#0f766e') + ';font-weight:600">رجوع للصفحة الرئيسية</a></div>';
+  translateDom(app);
+  window.scrollTo(0, 0);
+}
 function sendData(o) {
   if (sending) return;
   sending = true;
@@ -634,7 +701,7 @@ function sendData(o) {
   if (btn) btn.disabled = true;
   var msg = document.getElementById("msg");
   msg.style.color = "";
-  msg.textContent = "جاري الإرسال...";
+  msg.textContent = t("جاري الإرسال...");
   msg.style.display = "block";
   fetch("/api/submit", {
     method: "POST",
@@ -646,20 +713,20 @@ function sendData(o) {
     sending = false;
     if (btn) btn.disabled = false;
     if (x.ok) {
-      showToast("تم إرسال بياناتك بنجاح، هنتواصل معاك قريبًا","ok");
-      setTimeout(function(){ app.innerHTML = '<div class="c" style="text-align:center"><h2 class="ok">تم إرسال بياناتك بنجاح ✓</h2><p class="s">هيتم التواصل معاك قريبًا.</p><a href="/" style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--g') || '#0f766e') + ';font-weight:600">رجوع للصفحة الرئيسية</a></div>'; window.scrollTo(0, 0); }, 800);
+      showToast(t("تم إرسال بياناتك بنجاح، هنتواصل معاك قريبًا"),"ok");
+      setTimeout(function(){ doneState = true; showDone(); }, 800);
     } else {
-      showToast(x.j.error || "حصل خطأ، حاول تاني","bad");
+      showToast(x.j.error || t("حصل خطأ، حاول تاني"),"bad");
       msg.style.color = "#b91c1c";
-      msg.textContent = x.j.error || "حصل خطأ، حاول تاني";
+      msg.textContent = x.j.error || t("حصل خطأ، حاول تاني");
       msg.style.display = "block";
     }
   }).catch(function() {
     sending = false;
     if (btn) btn.disabled = false;
-    showToast("تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني","bad");
+    showToast(t("تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني"),"bad");
     msg.style.color = "#b91c1c";
-    msg.textContent = "تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني";
+    msg.textContent = t("تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني");
     msg.style.display = "block";
   });
 }
@@ -749,6 +816,7 @@ function printView(r) {
 }
 
 window.render = render;
+applyChrome();
 render();
 
 </script>
